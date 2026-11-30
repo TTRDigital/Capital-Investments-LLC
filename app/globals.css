@@ -191,6 +191,11 @@ html[data-reveal-ready] [data-reveal]:not([data-in]) {
     opacity 0.7s var(--ease-out-expo),
     transform 0.7s var(--ease-out-expo);
 }
+/* TTR OS pages (components/sections/ContentPage.tsx): nothing waits for a scroll to show. */
+html[data-reveal-ready] [data-no-reveal] [data-reveal]:not([data-in]) {
+  opacity: 1;
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
   html[data-reveal-ready] [data-reveal]:not([data-in]) {
     opacity: 1;

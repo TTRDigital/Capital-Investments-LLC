@@ -12,7 +12,8 @@ import { Faq } from "@/components/sections/Interactive";
  * photo hero with breadcrumbs, the home page's trust points, the text as section blocks (the first beside the
  * matching service page's photo), a consultation band, FAQ, and the home page's service cards.
  * Every word, photo and component is the site's own. The page's text is never faded in on scroll, so it is
- * visible to visitors and search engines without waiting for JavaScript or scrolling.
+ * visible to visitors and search engines without waiting for JavaScript or scrolling; the reused sections'
+ * fade-in is switched off here too (data-no-reveal, app/globals.css).
  */
 
 const bodyClass = "font-sans text-[15px] leading-[1.8] text-black/80 md:text-[16px]";
@@ -42,14 +43,14 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
     : null;
 
   return (
-    <>
+    <div data-no-reveal>
       <Hero s={p.hero} crumbs={crumbs} />
 
       {p.trust.length ? (
-        <section className="py-[25px] md:py-[30px]">
-          <ul className="container-box grid gap-[12px] font-sans text-[14px] leading-[1.5] text-black sm:grid-cols-2 lg:grid-cols-5 lg:gap-[20px] md:text-[15px]">
+        <section className="py-[20px] md:py-[30px]">
+          <ul className="container-box grid gap-[8px] font-sans text-[14px] leading-[1.5] text-black sm:grid-cols-2 lg:grid-cols-5 lg:gap-[20px] md:text-[15px]">
             {p.trust.map((t, i) => (
-              <li key={i} className="flex items-start gap-[10px] rounded-[10px] bg-cream-2 px-[15px] py-[12px]">
+              <li key={i} className="flex items-start gap-[10px] rounded-[10px] bg-cream-2 px-[15px] py-[9px] md:py-[12px]">
                 <CheckCircle className="mt-[2px] h-[18px] w-[18px] shrink-0 text-copper" />
                 <span>{t}</span>
               </li>
@@ -60,7 +61,7 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
 
       {first ? (
         <section className="py-[30px] md:py-[50px]">
-          <div className={`container-box grid items-center gap-[25px] ${p.sidePhoto ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[60px]" : ""}`}>
+          <div className={`container-box grid grid-cols-1 items-center gap-[25px] ${p.sidePhoto ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[60px]" : ""}`}>
             <Text b={first} className={p.sidePhoto ? "" : "mx-auto w-full max-w-[920px]"} />
             {p.sidePhoto ? <Picture img={p.sidePhoto} sizes="(min-width: 768px) 40vw, 100vw" className="h-auto w-full rounded-[20px]" /> : null}
           </div>
@@ -87,6 +88,6 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
       ))}
 
       {services ? <CardGrid s={services} /> : null}
-    </>
+    </div>
   );
 }

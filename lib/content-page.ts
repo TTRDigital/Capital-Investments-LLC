@@ -98,7 +98,8 @@ export function contentPageParts(page: Page, pages: Page[]): ContentPageParts {
       _type: "hero",
       heading: hero?.heading || page.title,
       image: hero?.image ?? serviceHero?.image,
-      overlay: hero?.image ? hero.overlay : (serviceHero?.overlay ?? 0.4),
+      // A borrowed photo gets at least the 0.4 overlay the property management page uses on the same photo, so the white title reads.
+      overlay: hero?.image ? hero.overlay : Math.max(serviceHero?.overlay ?? 0.4, 0.4),
       position: hero?.image ? hero.position : serviceHero?.position,
       breadcrumbs: true,
       align: hero?.align,
