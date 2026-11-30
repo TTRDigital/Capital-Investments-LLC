@@ -1,57 +1,72 @@
-import type { CardGridSection, CtaSection, Page, SiteSettings } from "@/lib/types";
+import Link from "next/link";
+import type { CtaSection, Page, SiteSettings } from "@/lib/types";
 import { contentPageParts, type Block } from "@/lib/content-page";
-import { Picture } from "@/components/ui/Picture";
 import { Rich } from "@/components/ui/Rich";
-import { CheckCircle } from "@/components/ui/Icons";
+import { ArrowUpRight, CheckCircle, MinusSquare, PlusSquare } from "@/components/ui/Icons";
 import { Title } from "@/components/sections/parts";
-import { CardGrid, Cta, Hero } from "@/components/sections/Basic";
-import { Faq } from "@/components/sections/Interactive";
+import { Cta, Hero } from "@/components/sections/Basic";
 
 /*
- * Designed template for pages TTR OS writes as plain text (TTR-3312), laid out like the service pages:
- * photo hero with breadcrumbs, the home page's trust points, the text as section blocks (the first beside the
- * matching service page's photo), a consultation band, FAQ, and the home page's service cards.
- * Every word, photo and component is the site's own. The page's text is never faded in on scroll, so it is
- * visible to visitors and search engines without waiting for JavaScript or scrolling; the reused sections'
- * fade-in is switched off here too (data-no-reveal, app/globals.css).
+ * Template for pages TTR OS writes as plain text (TTR-3312). Content first and calm (Kia, Nov 30): the site's own
+ * photo hero, the home page's trust points as a strip, then one readable centred column: the opening answer in a
+ * subtle card, sections split by quiet dividers, the FAQ as an accordion, the home page's services as simple
+ * text cards, and one contact band near the end. No photos in the body unless the page's own text has them.
+ * Every word and component is the site's own. Nothing fades in on scroll (data-no-reveal, app/globals.css), so
+ * all of it is visible to visitors and search engines at once.
  */
 
-const bodyClass = "font-sans text-[15px] leading-[1.8] text-black/80 md:text-[16px]";
-const subheadClass = "!mt-[25px] font-serif text-[20px] font-bold leading-[1.3] text-black md:text-[24px]";
+const COLUMN = "mx-auto w-full max-w-[700px] px-[16px]";
+const bodyClass = "space-y-[18px] font-sans text-[16px] leading-[1.75] text-black/80 md:text-[17px]";
+const subheadClass = "!mt-[32px] font-serif text-[20px] font-bold leading-[1.35] text-black md:text-[22px]";
+const listClass = "list-disc space-y-[8px] pl-[22px] marker:text-copper";
 
-function Text({ b, className = "" }: { b: Block; className?: string }) {
+function Heading({ text }: { text: string }) {
+  return <Title text={text} size="intro" align="left" className="!text-left md:!text-[30px]" />;
+}
+
+/** A text block. The opening block shows its first plain paragraph as a subtle card. */
+function TextBlock({ b, opening }: { b: Block; opening: boolean }) {
+  const lead = opening ? b.body.findIndex((p) => p.trim() && !/^(## |- |\d+\.\s)/.test(p.trim())) : -1;
+  const before = lead > 0 ? b.body.slice(0, lead) : [];
+  const after = lead >= 0 ? b.body.slice(lead + 1) : b.body;
   return (
-    <div className={className}>
-      {b.heading ? <Title text={b.heading} size="intro" align="left" className="!text-left" /> : null}
-      <Rich paras={b.body} className={`${b.heading ? "mt-[20px]" : ""} ${bodyClass}`} headingClass={subheadClass} listClass="list-disc pl-[22px]" />
+    <div>
+      {b.heading ? <Heading text={b.heading} /> : null}
+      <Rich paras={before} className={`${b.heading ? "mt-[20px]" : ""} ${bodyClass}`} headingClass={subheadClass} listClass={listClass} />
+      {lead >= 0 ? (
+        <Rich
+          paras={[b.body[lead]]}
+          className={`${b.heading || before.length ? "mt-[20px]" : ""} rounded-[14px] border border-[#f3e6dc] bg-cream-2 px-[20px] py-[18px] font-sans text-[17px] leading-[1.7] text-black md:px-[28px] md:py-[24px] md:text-[18px]`}
+        />
+      ) : null}
+      <Rich paras={after} className={`${b.heading || lead >= 0 ? "mt-[20px]" : ""} ${bodyClass}`} headingClass={subheadClass} listClass={listClass} />
     </div>
   );
 }
 
+const Divider = () => <hr className="my-[40px] border-0 border-t border-black/10 md:my-[48px]" />;
+
 export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pages: Page[]; settings: SiteSettings; crumbs: { label: string; href?: string }[] }) {
   const p = contentPageParts(page, pages);
-  const [first, ...rest] = p.blocks;
-  // The page's own call to action when it has one, otherwise the footer's consultation heading and text.
-  const ctas: CtaSection[] = p.ctas.length
-    ? p.ctas
-    : settings.consultationHeading
-      ? [{ _type: "cta", heading: settings.consultationHeading, text: settings.consultationText ? [settings.consultationText] : [], button: { label: "Let's Chat", href: "#chat" } }]
-      : [];
-  const midAt = rest.length >= 2 ? Math.ceil(rest.length / 2) : rest.length;
-  const services: CardGridSection | null = p.services.length
-    ? { _type: "cardGrid", heading: p.servicesHeading, text: [], items: p.services, columns: 3 }
-    : null;
+  // One contact band: the page's own call to action when it has one, otherwise the footer's consultation heading and text.
+  const cta: CtaSection | null =
+    p.ctas[0] ??
+    (settings.consultationHeading ? { _type: "cta", heading: settings.consultationHeading, text: settings.consultationText ? [settings.consultationText] : [], button: { label: "Let's Chat", href: "#chat" } } : null);
+  const faqs = p.faqs.flatMap((f) => f.items);
+  const faqHeading = p.faqs[0]?.heading;
+  // The opening answer: the first block with a plain paragraph.
+  const opening = p.blocks.findIndex((b) => b.body.some((x) => x.trim() && !/^(## |- |\d+\.\s)/.test(x.trim())));
 
   return (
     <div data-no-reveal>
       <Hero s={p.hero} crumbs={crumbs} />
 
       {p.trust.length ? (
-        <section className="py-[20px] md:py-[30px]">
-          <ul className="container-box grid gap-[8px] font-sans text-[14px] leading-[1.5] text-black sm:grid-cols-2 lg:grid-cols-5 lg:gap-[20px] md:text-[15px]">
+        <section className="border-b border-black/10 py-[18px]">
+          <ul className="container-box flex flex-col gap-y-[8px] font-sans md:flex-row md:flex-wrap md:justify-center md:gap-x-[28px] md:gap-y-[10px] text-[14px] leading-[1.45] text-black/80">
             {p.trust.map((t, i) => (
-              <li key={i} className="flex items-start gap-[10px] rounded-[10px] bg-cream-2 px-[15px] py-[9px] md:py-[12px]">
-                <CheckCircle className="mt-[2px] h-[18px] w-[18px] shrink-0 text-copper" />
+              <li key={i} className="flex items-start gap-[8px]">
+                <CheckCircle className="mt-[2px] h-[16px] w-[16px] shrink-0 text-copper" />
                 <span>{t}</span>
               </li>
             ))}
@@ -59,35 +74,57 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
         </section>
       ) : null}
 
-      {first ? (
-        <section className="py-[30px] md:py-[50px]">
-          <div className={`container-box grid grid-cols-1 items-center gap-[25px] ${p.sidePhoto ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[60px]" : ""}`}>
-            <Text b={first} className={p.sidePhoto ? "" : "mx-auto w-full max-w-[920px]"} />
-            {p.sidePhoto ? <Picture img={p.sidePhoto} sizes="(min-width: 768px) 40vw, 100vw" className="h-auto w-full rounded-[20px]" /> : null}
+      <article className={`${COLUMN} py-[40px] md:py-[64px]`}>
+        {p.blocks.map((b, i) => (
+          <div key={i}>
+            {/* No divider under a block that is only a heading: it introduces the next one. */}
+            {i > 0 && p.blocks[i - 1].body.length ? <Divider /> : i > 0 ? <div className="h-[24px]" /> : null}
+            <TextBlock b={b} opening={i === opening} />
           </div>
-        </section>
-      ) : null}
+        ))}
 
-      {rest.map((b, i) => (
-        <div key={i}>
-          <section className={`py-[40px] md:py-[60px] ${i % 2 === 0 ? "bg-cream-2" : ""}`}>
-            <div className="container-box">
-              <Text b={b} className="mx-auto max-w-[920px]" />
+        {faqs.length ? (
+          <>
+            <Divider />
+            {faqHeading ? <Heading text={faqHeading} /> : null}
+            <div className="mt-[20px] divide-y divide-black/10 border-y border-black/10">
+              {faqs.map((f, i) => (
+                <details key={i} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-[16px] py-[18px] font-sans text-[16px] font-semibold leading-[1.45] text-black md:text-[17px]">
+                    <span>{f.question}</span>
+                    <PlusSquare className="acc-plus h-[16px] w-[16px] shrink-0 text-[#d5b49e]" />
+                    <MinusSquare className="acc-minus h-[16px] w-[16px] shrink-0 text-copper" />
+                  </summary>
+                  <Rich paras={f.answer} className={`pb-[20px] ${bodyClass}`} listClass={listClass} />
+                </details>
+              ))}
             </div>
-          </section>
-          {i + 1 === midAt && ctas[0] ? <Cta s={ctas[0]} /> : null}
-        </div>
-      ))}
-      {rest.length === 0 && ctas[0] ? <Cta s={ctas[0]} /> : null}
-      {ctas.slice(1).map((c, i) => (
-        <Cta key={i} s={c} />
-      ))}
+          </>
+        ) : null}
 
-      {p.faqs.map((f, i) => (
-        <Faq key={i} s={f} />
-      ))}
+        {p.services.length ? (
+          <>
+            <Divider />
+            {p.servicesHeading ? <Heading text={p.servicesHeading} /> : null}
+            <ul className="mt-[20px] grid gap-[12px] sm:grid-cols-2">
+              {p.services.map((s, i) => (
+                <li key={i}>
+                  {s.href ? (
+                    <Link href={s.href} className="flex h-full items-start justify-between gap-[12px] rounded-[12px] border border-black/10 px-[18px] py-[16px] font-sans text-[15px] font-semibold leading-[1.4] text-black transition-colors hover:border-copper hover:text-copper">
+                      <span>{s.title}</span>
+                      <ArrowUpRight className="mt-[3px] h-[14px] w-[14px] shrink-0 text-copper" />
+                    </Link>
+                  ) : (
+                    <span className="block h-full rounded-[12px] border border-black/10 px-[18px] py-[16px] font-sans text-[15px] font-semibold leading-[1.4] text-black">{s.title}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </article>
 
-      {services ? <CardGrid s={services} /> : null}
+      {cta ? <Cta s={cta} /> : null}
     </div>
   );
 }

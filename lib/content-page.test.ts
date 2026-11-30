@@ -66,7 +66,6 @@ test("the template borrows the site's own photo, trust points and service cards"
   assert.deepEqual(parts.hero.image, serviceHero?._type === "hero" ? serviceHero.image : undefined);
   assert.equal(parts.hero.breadcrumbs, true);
   assert.ok((parts.hero.overlay ?? 0) >= 0.4);
-  assert.ok(parts.sidePhoto?.src);
   assert.equal(parts.services[0].href, "/services/valuation-consultation/");
   assert.equal(parts.services.length, 5);
   assert.ok(parts.trust.length > 0);

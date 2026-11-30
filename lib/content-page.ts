@@ -1,4 +1,4 @@
-import type { ArticleSection, CtaSection, FaqSection, HeroSection, Img, Item, Page, Section } from "./types.ts";
+import type { ArticleSection, CtaSection, FaqSection, HeroSection, Item, Page, Section } from "./types.ts";
 
 /*
  * TTR OS content pages (TTR-3312).
@@ -6,7 +6,7 @@ import type { ArticleSection, CtaSection, FaqSection, HeroSection, Img, Item, Pa
  * TTR OS writes new pages into Sanity as plain text: a title band (hero, often with no photo) and text
  * sections (article, sometimes FAQ). Rendered one by one they read as "just content on the page". This file
  * decides which pages are those, and gathers what the designed template (components/sections/ContentPage.tsx)
- * needs from the site's own pages: a photo, the matching service, and the service list. No new words.
+ * needs from the site's own pages: the hero photo, the trust points and the service list. No new words.
  */
 
 /** Section types a TTR OS page is made of. A page with any other section was designed by hand. */
@@ -69,8 +69,6 @@ export function linksIn(paras: string[]): string[] {
 /** What the template borrows from the site's own pages. */
 export type ContentPageParts = {
   hero: HeroSection;
-  /** The service page's own side photo, shown beside the first text block. */
-  sidePhoto?: Img;
   blocks: Block[];
   faqs: FaqSection[];
   ctas: CtaSection[];
@@ -88,7 +86,6 @@ export function contentPageParts(page: Page, pages: Page[]): ContentPageParts {
   const servicePath = relatedServicePath(page, linksIn(blocks.flatMap((b) => b.body)));
   const service = pages.find((p) => p.path === servicePath) ?? pages.find((p) => p.path === "/services/");
   const serviceHero = service?.sections.find((s): s is HeroSection => s._type === "hero");
-  const serviceIntro = service?.sections.find((s) => s._type === "intro");
   const home = pages.find((p) => p.path === "/");
   const homeServices = home?.sections.find((s) => s._type === "homeServices");
   const comparison = home?.sections.find((s) => s._type === "comparison");
@@ -105,7 +102,6 @@ export function contentPageParts(page: Page, pages: Page[]): ContentPageParts {
       align: hero?.align,
       hFont: hero?.hFont,
     },
-    sidePhoto: serviceIntro?._type === "intro" ? serviceIntro.image : undefined,
     blocks,
     faqs: page.sections.filter((s): s is FaqSection => s._type === "faq" && s.items.length > 0),
     ctas: page.sections.filter((s): s is CtaSection => s._type === "cta"),
