@@ -9,6 +9,7 @@ import { ChatPopup } from "@/components/layout/ChatPopup";
 import { ChatWidget } from "@/components/layout/ChatWidget";
 import { Analytics } from "@/components/layout/Analytics";
 import { HydrationSignal } from "@/components/layout/HydrationSignal";
+import { ReviewBar } from "@/components/layout/ReviewBar";
 import { AttributionCapture } from "@/components/forms/AttributionCapture";
 
 /** TTR OS tracker site key. Public (it ships in every page), so it falls back to Capital's key; NEXT_PUBLIC_TTR_SITE_KEY overrides it. */
@@ -38,6 +39,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <Analytics />
       <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       <script src="https://portal.ttrdigitalmarketing.com/api/site/script/5a23a7758595" data-site={TTR_SITE} defer />
+      <ReviewBar />
     </>
   );
 }
