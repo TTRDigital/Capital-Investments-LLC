@@ -6,6 +6,12 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import type { Page } from "@/lib/types";
+import { fallbackPages } from "@/lib/data/pages";
+import { isContentPage } from "@/lib/content-page";
+import { ContentPage } from "@/components/sections/ContentPage";
+
+/** Paths of the site's own pages. Any other page made only of text sections is a TTR OS page (lib/content-page.ts). */
+const BUILT_IN = new Set(fallbackPages.map((p) => p.path));
 
 /* Every page except team members: home, services, service areas, company, legal and form pages. */
 
@@ -52,9 +58,11 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
       {path !== "/" ? <JsonLd data={breadcrumbSchema(crumbs.map((c) => ({ name: c.label, path: c.path })))} /> : null}
       {page.group === "services" && path !== "/services/" ? <JsonLd data={serviceSchema(page.title, page.seo.description, page.path)} /> : null}
       {faqs.length ? <JsonLd data={faqSchema(faqs)} /> : null}
-      {page.sections.map((s, i) => (
-        <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />
-      ))}
+      {isContentPage(page, BUILT_IN) ? (
+        <ContentPage page={page} pages={pages} settings={settings} crumbs={crumbs} />
+      ) : (
+        page.sections.map((s, i) => <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />)
+      )}
     </>
   );
 }
