@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contentPageParts, isContentPage, linksIn, relatedServicePath, toBlocks } from "./content-page.ts";
+import { accentLast, contentPageParts, isContentPage, linksIn, relatedServicePath, toBlocks } from "./content-page.ts";
 import { fallbackPages } from "./data/pages.ts";
 import type { Page } from "./types.ts";
 
@@ -60,10 +60,10 @@ test("the matching service comes from the text's links first, then the page's su
 
 test("the template borrows the site's own photo, trust points and service cards", () => {
   const parts = contentPageParts(ttrOsPage, fallbackPages);
-  const service = fallbackPages.find((p) => p.path === "/services/valuation-consultation/")!;
-  const serviceHero = service.sections.find((s) => s._type === "hero");
+  const home = fallbackPages.find((p) => p.path === "/")!.sections.find((s) => s._type === "homeHero");
   assert.equal(parts.hero.heading, "Tenant Representation: A Guide for Businesses Leasing Space");
-  assert.deepEqual(parts.hero.image, serviceHero?._type === "hero" ? serviceHero.image : undefined);
+  // The valuation page's banner is the team photo on white, so the home banner's dark city photo is used.
+  assert.deepEqual(parts.hero.image, home?._type === "homeHero" ? home.image : undefined);
   assert.equal(parts.hero.breadcrumbs, true);
   assert.ok((parts.hero.overlay ?? 0) >= 0.4);
   assert.equal(parts.services[0].href, "/services/valuation-consultation/");
@@ -77,4 +77,25 @@ test("a page's own hero photo wins", () => {
   const parts = contentPageParts(draft("/x/", "X", [{ _type: "hero", heading: "X", image: img, overlay: 0.3 }, { _type: "article", heading: "a", body: ["b"] }]), fallbackPages);
   assert.equal(parts.hero.image, img);
   assert.equal(parts.hero.overlay, 0.3);
+});
+
+test("headings get the site's copper accent on their last word, with no words added", () => {
+  assert.equal(accentLast("Our Services"), "Our *Services*");
+  assert.equal(accentLast("Downtown DC - The Business and Policy Hub"), "Downtown DC - The Business and Policy *Hub*");
+  assert.equal(accentLast("FAQ"), "*FAQ*");
+  assert.equal(accentLast("Your Experts in *Washington*"), "Your Experts in *Washington*");
+  assert.equal(accentLast(""), "");
+  assert.equal(accentLast("What a Firm Does?").replace(/\*/g, ""), "What a Firm Does?");
+});
+
+test("the dark Track Record band comes from the home page", () => {
+  const parts = contentPageParts(ttrOsPage, fallbackPages);
+  assert.equal(parts.stats?._type, "stats");
+  assert.ok(parts.stats?.image?.src);
+});
+
+test("a dark city banner from the matching service page is kept", () => {
+  const sales = fallbackPages.find((p) => p.path === "/services/investment-sales-and-acquisition-services/")!.sections.find((s) => s._type === "hero");
+  const parts = contentPageParts(draft("/how-to-sell/", "How to sell", [{ _type: "hero", heading: "How to sell" }, { _type: "article", heading: "a", body: ["b"] }]), fallbackPages);
+  assert.deepEqual(parts.hero.image, sales?._type === "hero" ? sales.image : undefined);
 });

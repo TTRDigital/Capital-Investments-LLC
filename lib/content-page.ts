@@ -1,4 +1,4 @@
-import type { ArticleSection, CtaSection, FaqSection, HeroSection, Item, Page, Section } from "./types.ts";
+import type { ArticleSection, CtaSection, FaqSection, HeroSection, Item, Page, Section, StatsSection } from "./types.ts";
 
 /*
  * TTR OS content pages (TTR-3312).
@@ -77,7 +77,20 @@ export type ContentPageParts = {
   servicesHeading: string;
   /** The home page's "Capital Investment LLC" comparison points, shown as a trust row. */
   trust: string[];
+  /** The home page's dark "Track Record" band with the team photo. */
+  stats?: StatsSection;
 };
+
+/**
+ * A heading in the site's style: the last word in the copper accent, as in "Our *Services*". Only colors a word
+ * that is already there; a heading that already marks its own accent is left as it is.
+ */
+export function accentLast(heading: string): string {
+  const h = heading.trim();
+  if (!h || h.includes("*")) return h;
+  const m = h.match(/^(.*\s)?(\S+)$/);
+  return m ? `${m[1] ?? ""}*${m[2]}*` : h;
+}
 
 export function contentPageParts(page: Page, pages: Page[]): ContentPageParts {
   const hero = page.sections.find((s): s is HeroSection => s._type === "hero");
@@ -89,15 +102,20 @@ export function contentPageParts(page: Page, pages: Page[]): ContentPageParts {
   const home = pages.find((p) => p.path === "/");
   const homeServices = home?.sections.find((s) => s._type === "homeServices");
   const comparison = home?.sections.find((s) => s._type === "comparison");
+  // The banner photo when the page has none: the matching service page's, unless it is a team photo on a white
+  // backdrop (it goes grey under the dark shade). Then the home banner's dark city photo, as on the live home page.
+  const homeHero = home?.sections.find((s) => s._type === "homeHero");
+  const homePhoto = homeHero?._type === "homeHero" ? homeHero.image : undefined;
+  const bannerPhoto = serviceHero?.image && !serviceHero.image.src.includes("/team/") ? serviceHero.image : (homePhoto ?? serviceHero?.image);
   const items = homeServices?._type === "homeServices" ? homeServices.items : [];
   return {
     hero: {
       _type: "hero",
       heading: hero?.heading || page.title,
-      image: hero?.image ?? serviceHero?.image,
+      image: hero?.image ?? bannerPhoto,
       // A borrowed photo gets at least the 0.4 overlay the property management page uses on the same photo, so the white title reads.
       overlay: hero?.image ? hero.overlay : Math.max(serviceHero?.overlay ?? 0.4, 0.4),
-      position: hero?.image ? hero.position : serviceHero?.position,
+      position: hero?.image ? hero.position : bannerPhoto === serviceHero?.image ? serviceHero?.position : "center",
       breadcrumbs: true,
       align: hero?.align,
       hFont: hero?.hFont,
@@ -108,5 +126,6 @@ export function contentPageParts(page: Page, pages: Page[]): ContentPageParts {
     services: [...items].sort((a, b) => Number(b.href === servicePath) - Number(a.href === servicePath)),
     servicesHeading: homeServices?._type === "homeServices" ? homeServices.heading : "",
     trust: comparison?._type === "comparison" ? comparison.ours.points : [],
+    stats: home?.sections.find((s): s is StatsSection => s._type === "stats"),
   };
 }
