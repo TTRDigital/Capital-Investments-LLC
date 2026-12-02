@@ -681,6 +681,18 @@
           {
             "_key": "k1x",
             "_type": "carouselMember",
+            "slug": "brooke-fontan",
+            "photo": {
+              "_type": "altImage",
+              "alt": "Brooke Fontan, Vice President at Capital Investment LLC",
+              "asset": {
+                "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/carousel/brooke-fontan.webp"
+              }
+            }
+          },
+          {
+            "_key": "k1y",
+            "_type": "carouselMember",
             "slug": "christina-davies",
             "photo": {
               "_type": "altImage",
@@ -691,7 +703,7 @@
             }
           },
           {
-            "_key": "k1y",
+            "_key": "k1z",
             "_type": "carouselMember",
             "slug": "boyd-lawrence",
             "photo": {
@@ -703,7 +715,7 @@
             }
           },
           {
-            "_key": "k1z",
+            "_key": "k20",
             "_type": "carouselMember",
             "slug": "yassin-kadir",
             "photo": {
@@ -711,18 +723,6 @@
               "alt": "Yassin Kadir, Real Estate Associate at Capital Investment LLC",
               "asset": {
                 "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/carousel/yassin-kadir.webp"
-              }
-            }
-          },
-          {
-            "_key": "k20",
-            "_type": "carouselMember",
-            "slug": "brooke-fontan",
-            "photo": {
-              "_type": "altImage",
-              "alt": "Brooke Fontan, Real Estate Associate at Capital Investment LLC",
-              "asset": {
-                "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/carousel/brooke-fontan.webp"
               }
             }
           }
@@ -740,7 +740,7 @@
     ],
     "seo": {
       "_type": "seo",
-      "title": "Commercial Real Estate Advisors | Capital Investment LLC",
+      "title": "Capital Investment LLC | Commercial Real Estate Advisors",
       "description": "Offices in Tysons VA, Washington DC, Bethesda MD and Miami FL. Commercial leasing, investment sales, property management and valuation."
     }
   },
@@ -1544,7 +1544,7 @@
     ],
     "seo": {
       "_type": "seo",
-      "title": "Investment Sales and Acquisitions | Capital Investment LLC",
+      "title": "Commercial Real Estate Acquisitions and Investment Sales",
       "description": "Representation for buyers and sellers of commercial property in the Washington DC area and Miami. Call (571) 540-8688 or (305) 404-6426 to talk it through."
     }
   },
@@ -1872,7 +1872,7 @@
     ],
     "seo": {
       "_type": "seo",
-      "title": "Landlord and Tenant Representation | Capital Investment LLC",
+      "title": "Tenant Representation Services and Landlord Representation",
       "description": "Commercial lease representation for landlords and tenants in the Washington DC area and Miami, including lease negotiation and dispute resolution."
     }
   },
@@ -2825,7 +2825,7 @@
     ],
     "seo": {
       "_type": "seo",
-      "title": "Property Valuation and Consulting | Capital Investment LLC",
+      "title": "Capital Real Estate Valuation and Consulting | Capital Investment LLC",
       "description": "Commercial property valuation and consulting for owners and investors in the Washington DC area, Virginia, Maryland and Miami."
     }
   },
@@ -8024,7 +8024,7 @@
             "slug": "brooke-fontan",
             "photo": {
               "_type": "altImage",
-              "alt": "Brooke Fontan, Real Estate Associate at Capital Investment LLC",
+              "alt": "Brooke Fontan, Vice President at Capital Investment LLC",
               "asset": {
                 "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/carousel/brooke-fontan.webp"
               }
@@ -8396,7 +8396,7 @@
     "seo": {
       "_type": "seo",
       "title": "Privacy Policy | Capital Investment LLC",
-      "description": "How Capital Investment LLC collects, uses and protects personal information submitted through this website."
+      "description": "How Capital Investment LLC collects, uses and protects personal information submitted through this website, and your CCPA and GDPR privacy rights."
     }
   },
   {
@@ -8563,6 +8563,36 @@
     }
   },
   {
+    "_id": "teamMember-brooke-fontan",
+    "_type": "teamMember",
+    "name": "Brooke Fontan",
+    "role": "Vice President",
+    "order": 5,
+    "photo": {
+      "_type": "altImage",
+      "alt": "Brooke Fontan, Vice President at Capital Investment LLC",
+      "asset": {
+        "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/brooke-fontan.webp"
+      }
+    },
+    "bio": [
+      "Brooke Fontan is a trusted and experienced commercial real estate advisor who has 20+ years of experience in both the Real Estate Industry and the Financial Industry. She has worked with business owners, developers, investors, and Fortune 500 businesses. She has the knowledge and experience in representing tenants and landlords for their office, retail, and industrial leasing needs. Brooke has represented as well both buyers and sellers for retail, office, land, and industrial sales. She has managed shopping centers including all the financial aspects. She has also assisted in strategic real estate planning for her clients.",
+      "Brooke is a licensed real estate agent in Virginia and Texas. She graduated from the University of Houston with a Bachelor of Business Administration in Accounting degree.",
+      "Brooke’s diverse background and experience in both the real estate and financial industry helps her provide unique and creative solutions and provide the highest level of service possible to her clients.",
+      "Contact me:\nM [(571) 354-9167](tel:+15713549167)\nEmail: [brooke@capitalinvestmentllc.com](mailto:brooke@capitalinvestmentllc.com)"
+    ],
+    "wpId": 542,
+    "slug": {
+      "_type": "slug",
+      "current": "brooke-fontan"
+    },
+    "seo": {
+      "_type": "seo",
+      "title": "Brooke Fontan, Vice President | Capital Investment LLC",
+      "description": "Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+    }
+  },
+  {
     "_id": "teamMember-justin-katz",
     "_type": "teamMember",
     "name": "Justin Katz",
@@ -8674,36 +8704,6 @@
       "_type": "seo",
       "title": "Yassin Kadir, Real Estate Associate | Capital Investment LLC",
       "description": "Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
-    }
-  },
-  {
-    "_id": "teamMember-brooke-fontan",
-    "_type": "teamMember",
-    "name": "Brooke Fontan",
-    "role": "Real Estate Associate",
-    "order": 5,
-    "photo": {
-      "_type": "altImage",
-      "alt": "Brooke Fontan, Real Estate Associate at Capital Investment LLC",
-      "asset": {
-        "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/brooke-fontan.webp"
-      }
-    },
-    "bio": [
-      "Brooke Fontan is a trusted and experienced commercial real estate advisor who has 20+ years of experience in both the Real Estate Industry and the Financial Industry. She has worked with business owners, developers, investors, and Fortune 500 businesses. She has the knowledge and experience in representing tenants and landlords for their office, retail, and industrial leasing needs. Brooke has represented as well both buyers and sellers for retail, office, land, and industrial sales. She has managed shopping centers including all the financial aspects. She has also assisted in strategic real estate planning for her clients.",
-      "Brooke is a licensed real estate agent in Virginia and Texas. She graduated from the University of Houston with a Bachelor of Business Administration in Accounting degree.",
-      "Brooke’s diverse background and experience in both the real estate and financial industry helps her provide unique and creative solutions and provide the highest level of service possible to her clients.",
-      "Contact me:\nM [(571) 354-9167](tel:+15713549167)\nEmail: [brooke@capitalinvestmentllc.com](mailto:brooke@capitalinvestmentllc.com)"
-    ],
-    "wpId": 542,
-    "slug": {
-      "_type": "slug",
-      "current": "brooke-fontan"
-    },
-    "seo": {
-      "_type": "seo",
-      "title": "Brooke Fontan, Real Estate Associate | Capital Investment LLC",
-      "description": "Brooke Fontan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
     }
   },
   {
@@ -9011,6 +9011,34 @@
       "_type": "seo",
       "title": "Monica Morfin, Real Estate Associate | Capital Investment LLC",
       "description": "Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+    }
+  },
+  {
+    "_id": "teamMember-donya-taylor",
+    "_type": "teamMember",
+    "name": "Donya Taylor",
+    "role": "Real Estate Associate",
+    "order": 23,
+    "photo": {
+      "_type": "altImage",
+      "alt": "Donya Taylor, Real Estate Associate at Capital Investment LLC",
+      "asset": {
+        "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/donya-taylor.webp"
+      }
+    },
+    "bio": [
+      "With over a decade of experience in the real estate industry, Donya brings extensive knowledge in residential and commercial real estate, investment properties, new construction, and remodeling. Licensed in both Illinois and Florida, she has a strong background in real estate transactions, property development, and investment opportunities.",
+      "Her diverse experience allows her to guide clients through buying, selling, and investing with confidence. With a strong understanding of market trends, property values, and construction costs, Donya is committed to providing exceptional service, building lasting relationships, and helping clients achieve their real estate goals.",
+      "Contact me:\nM: [(847) 345-2536](tel:+18473452536)\n[donya@capitalinvestmentllc.com](mailto:donya@capitalinvestmentllc.com)"
+    ],
+    "slug": {
+      "_type": "slug",
+      "current": "donya-taylor"
+    },
+    "seo": {
+      "_type": "seo",
+      "title": "Donya Taylor, Real Estate Associate | Capital Investment LLC",
+      "description": "Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
     }
   }
 ]
