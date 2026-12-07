@@ -101,7 +101,7 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
           </div>
           <figure className="rounded-[24px] bg-white/10 p-[8px] md:p-[10px]">
             <span className="relative block aspect-[606/403] overflow-hidden rounded-[18px]">
-              <Picture img={TEAM_PHOTO} fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+              <Picture img={TEAM_PHOTO} fill preload sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
             </span>
           </figure>
         </div>

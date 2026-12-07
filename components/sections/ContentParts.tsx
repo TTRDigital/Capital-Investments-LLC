@@ -77,7 +77,7 @@ export function Byline({ dark = false, updated }: { dark?: boolean; updated?: st
   return (
     <Link href={AUTHOR.href} className="group inline-flex items-center gap-[12px]">
       <span className={`relative h-[48px] w-[48px] shrink-0 overflow-hidden rounded-full ring-2 ${dark ? "ring-white/70" : "ring-copper/60"}`}>
-        <Picture img={AUTHOR.photo} sizes="48px" eager className="h-full w-full object-cover object-top" />
+        <Picture img={AUTHOR.photo} sizes="48px" className="h-full w-full object-cover object-top" />
       </span>
       <span className={`font-sans text-[14px] leading-[1.4] ${dark ? "text-white/85" : "text-black/70"}`}>
         By <span className={`font-semibold underline-offset-2 group-hover:underline ${dark ? "text-white" : "text-black"}`}>{AUTHOR.name}</span>
@@ -144,7 +144,7 @@ export function ServiceCards({ items, count = 3 }: { items: Item[]; count?: numb
             <span className="relative block aspect-[16/10] overflow-hidden bg-sand">
               <Picture img={SERVICE_PHOTOS[s.href ?? ""]} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
             </span>
-            <span className="flex flex-1 items-start justify-between gap-[12px] p-[18px] font-roboto text-[17px] font-semibold leading-[1.4] text-black group-hover:text-copper">
+            <span className="flex flex-1 items-start justify-between gap-[12px] p-[18px] font-sans text-[17px] font-semibold leading-[1.4] text-black group-hover:text-copper">
               {s.title}
               <ArrowUpRight className="mt-[4px] h-[16px] w-[16px] shrink-0 text-copper" />
             </span>
