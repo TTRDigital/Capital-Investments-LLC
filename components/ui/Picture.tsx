@@ -14,6 +14,7 @@ export function Picture({
   priority = false,
   eager = false,
   fill = false,
+  preload = false,
 }: {
   img?: Img;
   className?: string;
@@ -21,10 +22,12 @@ export function Picture({
   priority?: boolean;
   eager?: boolean;
   fill?: boolean;
+  /** Also preload it with a <link> in <head> (TTR OS content pages' banner photo). Off by default. */
+  preload?: boolean;
 }) {
   if (!img?.src) return null;
   const loading = priority || eager ? ("eager" as const) : ("lazy" as const);
-  const common = { src: img.src, alt: img.alt ?? "", sizes, className, loading, ...(priority ? { fetchPriority: "high" as const } : {}) };
+  const common = { src: img.src, alt: img.alt ?? "", sizes, className, ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
   if (fill || !img.width || !img.height) return <Image {...common} alt={common.alt} fill />;
   return <Image {...common} alt={common.alt} width={img.width} height={img.height} />;
 }

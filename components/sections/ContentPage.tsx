@@ -40,11 +40,11 @@ function Crumbs({ crumbs }: { crumbs: { label: string; href?: string }[] }) {
   );
 }
 
-function Framed({ img, className = "", sizes, priority = false, aspect = "aspect-[4/3]" }: { img?: Img; className?: string; sizes: string; priority?: boolean; aspect?: string }) {
+function Framed({ img, className = "", sizes, preload = false, aspect = "aspect-[4/3]" }: { img?: Img; className?: string; sizes: string; preload?: boolean; aspect?: string }) {
   return (
     <figure className={`rounded-[22px] bg-sand p-[8px] md:p-[10px] ${className}`}>
       <span className={`relative block ${aspect} h-full overflow-hidden rounded-[16px]`}>
-        <Picture img={img} fill priority={priority} sizes={sizes} className="object-cover" />
+        <Picture img={img} fill preload={preload} sizes={sizes} className="object-cover" />
       </span>
     </figure>
   );
@@ -131,7 +131,7 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
             </div>
           </div>
           <div className="grid grid-cols-[1.35fr_1fr] grid-rows-2 gap-[10px] md:gap-[14px]">
-            <Framed img={TEAM_PHOTO} priority sizes="(min-width: 1024px) 360px, 58vw" aspect="" className="row-span-2 !bg-white/10 !p-[6px] md:!p-[8px]" />
+            <Framed img={TEAM_PHOTO} preload sizes="(min-width: 1024px) 360px, 58vw" aspect="" className="row-span-2 !bg-white/10 !p-[6px] md:!p-[8px]" />
             <Framed img={DESK_PHOTO} sizes="(min-width: 1024px) 260px, 40vw" aspect="aspect-[4/3]" className="!bg-white/10 !p-[6px] md:!p-[8px]" />
             <Framed img={SECTION_PHOTOS[2]} sizes="(min-width: 1024px) 260px, 40vw" aspect="aspect-[4/3]" className="!bg-white/10 !p-[6px] md:!p-[8px]" />
           </div>
