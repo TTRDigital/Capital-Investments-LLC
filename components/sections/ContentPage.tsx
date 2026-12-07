@@ -1,25 +1,29 @@
 import Link from "next/link";
 import type { Page, SiteSettings } from "@/lib/types";
 import { DESIGN_ATTR, anchor, contentPageParts, openingIndex, pick, splitFaq, type Block } from "@/lib/content-page";
-import { AUTHOR, CREDENTIALS, SECTION_PHOTOS, TEAM_PHOTO } from "@/lib/data/content-page";
+import { CREDENTIALS, DESK_PHOTO, REVIEWS, SECTION_PHOTOS, TEAM_PHOTO } from "@/lib/data/content-page";
+import type { Img } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
-import { CheckCircle, Phone } from "@/components/ui/Icons";
-import { AnswerCard, AuthorBox, Body, Byline, ContentSchema, CtaButtons, FaqList, GuideMenu, ReviewCards, SectionHeading, ServiceCards } from "@/components/sections/ContentParts";
+import { CheckCircle, Phone, Pin } from "@/components/ui/Icons";
+import { Cta } from "@/components/sections/Basic";
+import { AnswerCard, AuthorBox, Body, Byline, ContentSchema, CtaButtons, FaqList, SectionHeading, ServiceCards } from "@/components/sections/ContentParts";
 
 /*
- * Template for pages TTR OS writes as plain text (TTR-3659, direction A: "Reza's guide").
- * A split banner with the title, Reza's byline and the team in their conference room; the firm's credentials;
- * the text in a calm reading column beside a sticky card with Reza and the guide menu, with the firm's own photos
- * between sections; its Google reviews; the FAQ; related services with photos; the author box; and a closing band
- * with every office phone. The page's words are never changed.
+ * Template for pages TTR OS writes as plain text (TTR-3659, direction B: "Markets and offices").
+ * Built like the site's own service pages: a dark banner (the site header is white on every page) with the title, Reza's byline and a collage of the
+ * firm's own photos; the short answer beside the firm's credentials; the text in rows beside framed photos, as the
+ * service pages set text beside event photos; the home page's Track Record numbers; a featured Google review;
+ * the four offices with their phones; the FAQ; related services; the author; and the site's own consultation box.
+ * The page's words are never changed.
  */
 
-/** A photo before every third section (the 2nd, 5th, 8th...), never before the last. */
-const PHOTO_EVERY = 3;
+/** Up to this many sections get a photo beside them (every other section with enough text). */
+const MAX_PHOTOS = 4;
+const MIN_CHARS_FOR_PHOTO = 450;
 
-export function Crumbs({ crumbs }: { crumbs: { label: string; href?: string }[] }) {
+function Crumbs({ crumbs }: { crumbs: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="font-sans text-[13px] text-white/70">
+    <nav aria-label="Breadcrumb" className="font-sans text-[13px] text-white/65">
       {crumbs.map((c, i) => (
         <span key={i}>
           {i ? <span className="px-[6px]">/</span> : null}
@@ -28,7 +32,7 @@ export function Crumbs({ crumbs }: { crumbs: { label: string; href?: string }[] 
               {c.label}
             </Link>
           ) : (
-            <span className="text-white/90">{c.label}</span>
+            <span className="text-white/85">{c.label}</span>
           )}
         </span>
       ))}
@@ -36,39 +40,65 @@ export function Crumbs({ crumbs }: { crumbs: { label: string; href?: string }[] 
   );
 }
 
-function Photo({ path, n }: { path: string; n: number }) {
-  const img = pick(SECTION_PHOTOS, path, n + 1)[n];
+function Framed({ img, className = "", sizes, priority = false, aspect = "aspect-[4/3]" }: { img?: Img; className?: string; sizes: string; priority?: boolean; aspect?: string }) {
   return (
-    <figure className="rounded-[22px] bg-sand p-[8px] md:p-[10px]">
-      <span className="relative block aspect-[16/10] overflow-hidden rounded-[16px]">
-        <Picture img={img} fill sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" />
+    <figure className={`rounded-[22px] bg-sand p-[8px] md:p-[10px] ${className}`}>
+      <span className={`relative block ${aspect} h-full overflow-hidden rounded-[16px]`}>
+        <Picture img={img} fill priority={priority} sizes={sizes} className="object-cover" />
       </span>
     </figure>
   );
 }
 
-/** The opening block without the paragraph the answer card already shows. */
+/** Which sections get a photo: every other one with enough text, never the last, at most MAX_PHOTOS. */
+function photoSlots(blocks: Block[]): Set<number> {
+  const out = new Set<number>();
+  let last = -2;
+  blocks.forEach((b, i) => {
+    const chars = b.body.join(" ").length;
+    if (out.size < MAX_PHOTOS && i - last >= 2 && i < blocks.length - 1 && chars >= MIN_CHARS_FOR_PHOTO) {
+      out.add(i);
+      last = i;
+    }
+  });
+  return out;
+}
+
 function withoutLead(b: Block): string[] {
   const at = b.body.findIndex((p) => !!p.trim());
   return b.body.filter((_, j) => j !== at);
 }
 
 function Sections({ blocks, opening, path }: { blocks: Block[]; opening: number; path: string }) {
+  const slots = photoSlots(blocks);
+  // The banner already shows the Washington office photo (SECTION_PHOTOS[2]); the rows use the others.
+  const photos = pick(SECTION_PHOTOS.filter((_, k) => k !== 2), path, MAX_PHOTOS);
+  let n = 0;
   return (
-    <div className="space-y-[44px] md:space-y-[56px]">
+    <div className="space-y-[56px] md:space-y-[80px]">
       {blocks.map((b, i) => {
         const body = i === opening ? withoutLead(b) : b.body;
-        const photo = b.body.length > 0 && i % PHOTO_EVERY === 1 && i < blocks.length - 1;
-        // An opening block whose only text moved into the answer card keeps no empty heading.
         if (!body.length && i === opening) return null;
-        return (
-          <div key={i} className="space-y-[44px] md:space-y-[56px]">
-            {photo ? <Photo path={path} n={Math.floor(i / PHOTO_EVERY)} /> : null}
-            <section>
-              {b.heading ? <SectionHeading text={b.heading} id={anchor(b.heading)} /> : null}
-              <Body paras={body} className={b.heading ? "mt-[18px]" : ""} />
+        const text = (
+          <>
+            {b.heading ? <SectionHeading text={b.heading} id={anchor(b.heading)} /> : null}
+            <Body paras={body} className={b.heading ? "mt-[18px]" : ""} />
+          </>
+        );
+        if (!slots.has(i)) {
+          return (
+            <section key={i} className="max-w-[820px]">
+              {text}
             </section>
-          </div>
+          );
+        }
+        const right = n % 2 === 0;
+        const img = photos[n++ % photos.length];
+        return (
+          <section key={i} className="grid items-start gap-[28px] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[56px]">
+            <div className={right ? "" : "lg:order-2"}>{text}</div>
+            <Framed img={img} sizes="(min-width: 1024px) 520px, 100vw" className={`lg:sticky lg:top-[120px] ${right ? "" : "lg:order-1"}`} />
+          </section>
         );
       })}
     </div>
@@ -80,18 +110,19 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
   const { blocks, faqs, faqHeading } = splitFaq(p.blocks);
   const opening = openingIndex(blocks);
   const lead = opening >= 0 ? blocks[opening].body.find((x) => !!x.trim()) : undefined;
-  const tel = `tel:${settings.phone.replace(/[^\d+]/g, "")}`;
+  const featured = REVIEWS[0];
+  const offices = settings.offices.filter((o) => o.phone);
 
   return (
-    <div data-no-reveal data-ttr-direction="a" {...DESIGN_ATTR}>
+    <div data-no-reveal data-ttr-direction="b" {...DESIGN_ATTR}>
       <ContentSchema page={page} faqs={faqs} image={TEAM_PHOTO.src} />
 
-      {/* Banner: title, Reza's byline and the call to action beside the team photo. */}
-      <section className="overflow-hidden rounded-b-[24px] bg-night pb-[44px] pt-[110px] md:pb-[70px] md:pt-[150px]">
-        <div className="container-box grid items-center gap-[32px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-[56px]">
+      {/* Banner: title, byline and buttons beside a collage of the firm's own photos. */}
+      <section className="rounded-b-[24px] bg-night pb-[40px] pt-[110px] md:pb-[70px] md:pt-[150px]">
+        <div className="container-box grid items-center gap-[36px] lg:grid-cols-2 lg:gap-[60px]">
           <div>
             <Crumbs crumbs={crumbs} />
-            <h1 className="mt-[16px] font-serif text-[30px] font-bold leading-[1.25] text-white md:text-[46px] md:leading-[1.2]">{p.hero.heading}</h1>
+            <h1 className="mt-[16px] font-serif text-[30px] font-bold leading-[1.25] text-white md:text-[48px] md:leading-[1.18]">{p.hero.heading}</h1>
             <div className="mt-[22px]">
               <Byline dark />
             </div>
@@ -99,73 +130,115 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
               <CtaButtons settings={settings} dark />
             </div>
           </div>
-          <figure className="rounded-[24px] bg-white/10 p-[8px] md:p-[10px]">
-            <span className="relative block aspect-[606/403] overflow-hidden rounded-[18px]">
-              <Picture img={TEAM_PHOTO} fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
-            </span>
-          </figure>
+          <div className="grid grid-cols-[1.35fr_1fr] grid-rows-2 gap-[10px] md:gap-[14px]">
+            <Framed img={TEAM_PHOTO} priority sizes="(min-width: 1024px) 360px, 58vw" aspect="" className="row-span-2 !bg-white/10 !p-[6px] md:!p-[8px]" />
+            <Framed img={DESK_PHOTO} sizes="(min-width: 1024px) 260px, 40vw" aspect="aspect-[4/3]" className="!bg-white/10 !p-[6px] md:!p-[8px]" />
+            <Framed img={SECTION_PHOTOS[2]} sizes="(min-width: 1024px) 260px, 40vw" aspect="aspect-[4/3]" className="!bg-white/10 !p-[6px] md:!p-[8px]" />
+          </div>
         </div>
       </section>
 
-      {/* The firm's credentials, as the site states them. */}
-      <section className="py-[20px] md:py-[24px]">
-        <ul className="container-box grid gap-[10px] font-sans text-[14px] leading-[1.45] text-black/80 sm:grid-cols-2 lg:grid-cols-4">
+      {/* The short answer beside the firm's credentials. */}
+      <div className="container-box grid gap-[20px] pt-[40px] md:pt-[60px] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-[28px]">
+        {lead ? <AnswerCard text={lead} /> : <div />}
+        <ul className="space-y-[12px] rounded-[18px] bg-night p-[22px] font-sans text-[15px] leading-[1.45] text-white/90 md:p-[26px]">
           {CREDENTIALS.map((t) => (
-            <li key={t} className="flex items-center gap-[10px] rounded-[12px] bg-cream-2 px-[14px] py-[12px]">
-              <CheckCircle className="h-[17px] w-[17px] shrink-0 text-copper" />
+            <li key={t} className="flex items-start gap-[10px]">
+              <CheckCircle className="mt-[2px] h-[17px] w-[17px] shrink-0 text-[#e7b28f]" />
               <span>{t}</span>
             </li>
           ))}
         </ul>
-      </section>
-
-      <div className="container-box grid gap-[48px] pb-[60px] pt-[24px] md:pt-[40px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-[64px]">
-        <article className="min-w-0 max-w-[760px]">
-          {lead ? <AnswerCard text={lead} className="mb-[44px]" /> : null}
-          <Sections blocks={blocks} opening={opening} path={page.path} />
-        </article>
-
-        {/* Desktop: Reza and the guide menu stay beside the text. */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-[110px] space-y-[20px]">
-            <div className="rounded-[20px] bg-cream-2 p-[22px]">
-              <div className="flex items-center gap-[12px]">
-                <span className="relative h-[64px] w-[64px] shrink-0 overflow-hidden rounded-full ring-2 ring-white">
-                  <Picture img={AUTHOR.photo} sizes="64px" className="h-full w-full object-cover object-top" />
-                </span>
-                <div>
-                  <p className="font-serif text-[18px] font-bold text-black">{AUTHOR.name}</p>
-                  <p className="font-sans text-[13px] leading-[1.4] text-black/60">{AUTHOR.role}</p>
-                </div>
-              </div>
-              <a href="#chat" data-open-chat className="mt-[18px] flex min-h-[46px] items-center justify-center rounded-full bg-copper font-montserrat text-[14px] font-semibold text-white hover:bg-[#a35d30]">
-                {settings.consultationHeading || "Request a consultation"}
-              </a>
-              <a href={tel} className="mt-[10px] flex min-h-[46px] items-center justify-center gap-[8px] rounded-full border border-copper font-montserrat text-[14px] font-semibold text-copper">
-                <Phone className="h-[13px] w-[13px]" /> {settings.phone}
-              </a>
-            </div>
-            <GuideMenu blocks={blocks} className="rounded-[20px] border border-black/[0.08] p-[22px]" />
-          </div>
-        </aside>
       </div>
 
-      {/* Real Google reviews, word for word. */}
-      <section className="bg-cream py-[56px] md:py-[80px]">
-        <div className="container-box">
-          <SectionHeading text="What our clients say" />
-          <p className="mt-[8px] font-sans text-[15px] text-black/60">5-star reviews on Google</p>
-          <ReviewCards className="mt-[28px]" />
+      <div className="container-box py-[56px] md:py-[80px]">
+        <Sections blocks={blocks} opening={opening} path={page.path} />
+      </div>
+
+      {/* The home page's Track Record numbers, on a light band. */}
+      {p.stats ? (
+        <section className="bg-cream py-[48px] md:py-[64px]">
+          <div className="container-box">
+            <SectionHeading text={p.stats.heading} className="text-center" />
+            <ul className="mt-[28px] grid gap-[16px] md:grid-cols-3">
+              {p.stats.items.map((it) => (
+                <li key={it.label} className="rounded-[18px] bg-white px-[20px] py-[26px] text-center shadow-[0_6px_30px_0_rgb(0_0_0/0.05)]">
+                  <p className="font-sans text-[14px] uppercase tracking-[0.1em] text-black/55">{it.label}</p>
+                  <p className="mt-[6px] font-serif text-[44px] font-bold leading-[1.1] text-copper md:text-[52px]">
+                    {it.value}
+                    {it.suffix ? <span className="ml-[8px] text-[0.6em]">{it.suffix}</span> : null}
+                  </p>
+                  {it.caption ? <p className="mt-[4px] font-sans text-[15px] text-black/60">{it.caption}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* A featured Google review, word for word, with the others beside it. */}
+      <section className="container-box py-[56px] md:py-[80px]">
+        <div className="grid gap-[16px] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <figure className="rounded-[24px] bg-night p-[26px] text-white md:p-[44px]">
+            <span className="block font-serif text-[80px] leading-[0.6] text-copper" aria-hidden="true">
+              “
+            </span>
+            <blockquote className="mt-[10px] font-serif text-[21px] leading-[1.55] md:text-[26px]">{featured.text}</blockquote>
+            <figcaption className="mt-[22px] font-sans text-[15px] text-white/70">
+              <span className="font-semibold text-white">{featured.name}</span> · 5-star Google review
+            </figcaption>
+          </figure>
+          <ul className="grid gap-[16px]">
+            {REVIEWS.slice(1).map((r) => (
+              <li key={r.name} className="rounded-[20px] bg-cream-2 p-[22px] md:p-[26px]">
+                <p className="text-[#f5a623]" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </p>
+                <p className="mt-[8px] font-serif text-[17px] leading-[1.55] text-black">“{r.text}”</p>
+                <p className="mt-[12px] font-sans text-[14px] text-black/60">
+                  <span className="font-semibold text-black">{r.name}</span> · Google review
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <div className="container-box space-y-[64px] py-[60px] md:py-[80px]">
+      {/* The offices, with their real phone numbers. */}
+      {offices.length ? (
+        <section className="container-box pb-[56px] md:pb-[80px]">
+          <SectionHeading text="Our offices" />
+          <ul className="mt-[24px] grid gap-[16px] sm:grid-cols-2 lg:grid-cols-4">
+            {offices.map((o) => (
+              <li key={o.key} className="overflow-hidden rounded-[18px] bg-white shadow-[0_6px_30px_0_rgb(0_0_0/0.07)]">
+                <span className="relative block aspect-[4/3] bg-sand">
+                  <Picture img={o.image} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </span>
+                <div className="p-[18px]">
+                  <p className="font-serif text-[19px] font-bold text-black">{o.name}</p>
+                  <p className="mt-[6px] flex items-start gap-[8px] font-sans text-[14px] leading-[1.5] text-black/65">
+                    <Pin className="mt-[3px] h-[13px] w-[13px] shrink-0 text-copper" /> {o.address}
+                  </p>
+                  <a href={`tel:${(o.phone ?? "").replace(/[^\d+]/g, "")}`} className="mt-[8px] inline-flex items-center gap-[8px] font-sans text-[15px] font-semibold text-copper hover:underline">
+                    <Phone className="h-[13px] w-[13px]" /> {o.phone}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <div className="container-box space-y-[64px] pb-[40px]">
         {faqs.length ? (
-          <section className="max-w-[860px]">
-            <SectionHeading text={faqHeading || "Frequently asked questions"} />
-            <div className="mt-[24px]">
-              <FaqList faqs={faqs} />
+          <section className="grid gap-[24px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-[56px]">
+            <div>
+              <SectionHeading text={faqHeading || "Frequently asked questions"} />
+              <div className="mt-[22px] hidden lg:block">
+                <Byline />
+              </div>
             </div>
+            <FaqList faqs={faqs} tone="white" />
           </section>
         ) : null}
 
@@ -178,31 +251,12 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
           </section>
         ) : null}
 
-        <AuthorBox className="max-w-[860px]" />
+        <AuthorBox />
       </div>
 
-      {/* Closing band: the consultation and every office phone. */}
-      <section className="px-[10px] pb-[50px] md:px-[50px]">
-        <div className="mx-auto grid max-w-[1340px] gap-[32px] overflow-hidden rounded-[24px] bg-night px-[22px] py-[40px] md:px-[56px] md:py-[56px] lg:grid-cols-2">
-          <div>
-            <h2 className="font-serif text-[28px] font-bold leading-[1.25] text-white md:text-[38px]">{settings.consultationHeading || "Request a consultation"}</h2>
-            {settings.consultationText ? <p className="mt-[14px] max-w-[520px] font-sans text-[16px] leading-[1.7] text-white/75">{settings.consultationText}</p> : null}
-            <div className="mt-[24px]">
-              <CtaButtons settings={settings} dark />
-            </div>
-          </div>
-          <ul className="grid gap-[12px] sm:grid-cols-2">
-            {settings.offices.filter((o) => o.phone).map((o) => (
-              <li key={o.key} className="rounded-[16px] border border-white/15 px-[18px] py-[16px]">
-                <p className="font-serif text-[18px] font-bold text-white">{o.label}</p>
-                <a href={`tel:${(o.phone ?? "").replace(/[^\d+]/g, "")}`} className="mt-[6px] inline-flex items-center gap-[8px] font-sans text-[15px] text-[#e7b28f] hover:text-white">
-                  <Phone className="h-[13px] w-[13px]" /> {o.phone}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {settings.consultationHeading ? (
+        <Cta s={{ _type: "cta", heading: settings.consultationHeading, text: settings.consultationText ? [settings.consultationText] : [], button: { label: "Let's Chat", href: "#chat" } }} />
+      ) : null}
     </div>
   );
 }
