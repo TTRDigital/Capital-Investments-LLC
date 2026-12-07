@@ -97,7 +97,8 @@ function MobileItem({ item, path, depth, onNavigate }: { item: MenuItem; path: s
 }
 
 export function Header({ menu, logo, siteName }: { menu: MenuItem[]; logo: Img; siteName: string }) {
-  const path = usePathname() || "/";
+  // Without the trailing slash, as Next.js 16.4.0 returned it: the menu keeps the look it has had (TTR-3662).
+  const path = (usePathname() || "/").replace(/(.)\/$/, "$1");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
