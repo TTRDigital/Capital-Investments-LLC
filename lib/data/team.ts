@@ -435,8 +435,8 @@ export const fallbackTeam: TeamMember[] = [
     "photo": {
       "src": "/images/team/donya-taylor.webp",
       "alt": "Donya Taylor, Real Estate Associate at Capital Investment LLC",
-      "width": 1221,
-      "height": 1289
+      "width": 900,
+      "height": 900
     },
     "bio": [
       "With over a decade of experience in the real estate industry, Donya brings extensive knowledge in residential and commercial real estate, investment properties, new construction, and remodeling. Licensed in both Illinois and Florida, she has a strong background in real estate transactions, property development, and investment opportunities.",
