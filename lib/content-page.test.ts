@@ -99,3 +99,19 @@ test("a dark city banner from the matching service page is kept", () => {
   const parts = contentPageParts(draft("/how-to-sell/", "How to sell", [{ _type: "hero", heading: "How to sell" }, { _type: "article", heading: "a", body: ["b"] }]), fallbackPages);
   assert.deepEqual(parts.hero.image, sales?._type === "hero" ? sales.image : undefined);
 });
+
+test("only the TTR OS template carries the design mark (TTR-3659)", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const { DESIGN_ATTR } = await import("./content-page.ts");
+  assert.deepEqual(DESIGN_ATTR, { "data-ttr-design": "capital-v1" });
+  const users: string[] = [];
+  for (const dir of ["app", "components", "lib"]) {
+    for (const f of await readdir(dir, { recursive: true })) {
+      if (!/\.(tsx?|css)$/.test(f) || f.endsWith(".test.ts")) continue;
+      const src = await readFile(`${dir}/${f}`, "utf8");
+      if (src.includes("data-ttr-design") || /\bDESIGN_ATTR\b/.test(src)) users.push(`${dir}/${f}`);
+    }
+  }
+  // Defined in lib/content-page.ts and used only by the template, which only TTR OS pages render.
+  assert.deepEqual(users.sort(), ["components/sections/ContentPage.tsx", "lib/content-page.ts"]);
+});

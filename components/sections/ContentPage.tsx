@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CtaSection, Page, SiteSettings } from "@/lib/types";
-import { accentLast, contentPageParts, type Block } from "@/lib/content-page";
+import { DESIGN_ATTR, accentLast, contentPageParts, type Block } from "@/lib/content-page";
 import { Inline, Rich } from "@/components/ui/Rich";
 import { ArrowUpRight, CheckCircle, MinusSquare, PlusSquare } from "@/components/ui/Icons";
 import { Title } from "@/components/sections/parts";
@@ -110,7 +110,7 @@ export function ContentPage({ page, pages, settings, crumbs }: { page: Page; pag
   const second = p.blocks.slice(split);
 
   return (
-    <div data-no-reveal>
+    <div data-no-reveal {...DESIGN_ATTR}>
       <Hero s={p.hero} crumbs={crumbs} homeShade />
 
       {p.trust.length ? (

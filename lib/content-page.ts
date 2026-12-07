@@ -22,6 +22,13 @@ export function isContentPage(page: Page, builtInPaths: ReadonlySet<string>): bo
   return types.includes("article") && types.every((t) => TEXT_ONLY.has(t));
 }
 
+/**
+ * Marks a page as rendered by the TTR OS template (TTR-3659), for TTR OS's design gate. It sits on the template's
+ * outermost wrapper, not on <body>: <body> lives in the root layout, which cannot tell which page it wraps without
+ * making every page dynamic. Only ContentPage.tsx uses it (tested), so the site's own pages never carry it.
+ */
+export const DESIGN_ATTR = { "data-ttr-design": "capital-v1" } as const;
+
 /** One text block of the page: a heading (may be empty) and its paragraphs. */
 export type Block = { heading: string; body: string[] };
 
