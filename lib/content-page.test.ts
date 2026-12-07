@@ -113,7 +113,7 @@ test("only the TTR OS template carries the design mark (TTR-3659)", async () => 
     }
   }
   // Defined in lib/content-page.ts and used only by the template, which only TTR OS pages render.
-  assert.deepEqual(users.sort(), ["components/sections/ContentPage.tsx", "lib/content-page.ts"]);
+  assert.deepEqual(users.sort(), ["app/(site)/[[...slug]]/page.tsx", "lib/content-page.ts"]);
 });
 
 test("the FAQ TTR OS writes as text becomes accordion items, and nothing is dropped (TTR-3659)", () => {
@@ -152,4 +152,25 @@ test("the template uses only the firm's own photos, never stock pictures or ones
   const { SECTION_PHOTOS, SERVICE_PHOTOS, TEAM_PHOTO } = await import("./data/content-page.ts");
   const all = [...SECTION_PHOTOS, ...Object.values(SERVICE_PHOTOS), TEAM_PHOTO].map((i) => i.src);
   for (const src of all) assert.ok(!src.startsWith("/images/services/") && !/team-at-event|two-professionals|miami-team|conference-room\.webp/.test(src), src);
+});
+
+test("a TTR OS page becomes the service pages' own sections, every word kept (TTR-3766)", async () => {
+  const { asServiceSections } = await import("./content-page.ts");
+  const page = draft("/tenant-representation-washington/", "Tenant Representation", [
+    { _type: "hero", heading: "Tenant Representation" },
+    { _type: "article", heading: "Overview", body: ["Lead."] },
+    { _type: "article", heading: "Who can it help?", body: ["That includes:", "A business.", "A tenant.", "A company."] },
+    { _type: "article", heading: "How it works", body: ["Steps."] },
+    { _type: "article", heading: "Frequently asked questions", body: [] },
+    { _type: "article", heading: "What is it?", body: ["An answer."] },
+    { _type: "article", heading: "Is it free?", body: ["No."] },
+  ]);
+  const out = asServiceSections(page, { consultationHeading: "Request a consultation", consultationText: "Leave your name." });
+  assert.deepEqual(out.map((s) => s._type), ["hero", "intro", "splitStack", "faq", "cta"]);
+  const split = out[2] as Extract<typeof out[number], { _type: "splitStack" }>;
+  assert.equal(split.rows.length, 2);
+  assert.deepEqual(split.rows[0].items.map((i) => i.title), ["A business.", "A tenant.", "A company."]);
+  const photos = out.flatMap((s) => (s._type === "intro" ? [s.image.src] : s._type === "splitStack" ? s.rows.map((r) => r.image?.src ?? "") : []));
+  assert.equal(new Set(photos).size, photos.length, "no photo twice");
+  for (const src of photos) assert.ok(src && !/team-at-event|two-professionals|miami-team|\/services\//.test(src), src);
 });

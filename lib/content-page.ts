@@ -1,4 +1,4 @@
-import type { ArticleSection, CtaSection, FaqSection, HeroSection, Item, Page, Section, StatsSection } from "./types.ts";
+import type { ArticleSection, CtaSection, FaqSection, HeroSection, Item, Page, Section, SplitStackSection, StatsSection } from "./types.ts";
 
 /*
  * TTR OS content pages (TTR-3312).
@@ -210,4 +210,87 @@ export function pick<T>(list: readonly T[], path: string, n: number): T[] {
 /** Headings as anchors for the "In this guide" menu. */
 export function anchor(heading: string): string {
   return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "section";
+}
+
+/* ---------- The service pages' own sections (TTR-3766: no new design) ---------- */
+
+/** Real photos of the firm, one per section row, never twice on a page (none with the old arrow button). */
+const ROW_PHOTOS = [
+  { src: "/images/events/desk-review.webp", alt: "Capital Investment LLC advisors reviewing a transaction at a desk", width: 661, height: 636 },
+  { src: "/images/events/lounge-meeting.webp", alt: "Advisors meeting with clients in a lounge", width: 603, height: 433 },
+  { src: "/images/offices/washington-dc-wide.webp", alt: "Capital Investment LLC logo wall and seating area at the Washington, D.C. office", width: 590, height: 508 },
+  { src: "/images/events/two-advisors.webp", alt: "Two Capital Investment LLC advisors talking at an event", width: 661, height: 731 },
+  { src: "/images/events/partners-talking.webp", alt: "Capital Investment LLC partners in conversation", width: 693, height: 450 },
+  { src: "/images/offices/miami-fl.webp", alt: "Reception area with the illuminated Capital Investment LLC sign at the Miami office", width: 731, height: 635 },
+  { src: "/images/events/conversation-2.webp", alt: "Professionals in conversation at an industry event", width: 603, height: 369 },
+  { src: "/images/events/advisors-talking.webp", alt: "Capital Investment LLC advisors talking at an event", width: 603, height: 429 },
+  { src: "/images/events/networking-group-2.webp", alt: "Guests talking at a Capital Investment LLC networking event", width: 661, height: 731 },
+  { src: "/images/events/desk-review-2.webp", alt: "Capital Investment LLC advisors reviewing a transaction at a desk", width: 545, height: 427 },
+  { src: "/images/events/three-professionals.webp", alt: "Three professionals in conversation at an industry event", width: 661, height: 731 },
+  { src: "/images/offices/tysons-va.webp", alt: "Courthouse Center sign listing Capital Investment LLC at the Tysons, VA office", width: 1462, height: 1241 },
+  { src: "/images/offices/bethesda-md.webp", alt: "Capital Investment LLC office building in Bethesda, MD", width: 1462, height: 1271 },
+];
+
+/** The landlord and tenant representation page's banner: the team photo, as on every service page. */
+const SERVICE_BANNER = { src: "/images/team/group-photo-white-2.webp", alt: "The Capital Investment LLC team", width: 1200, height: 631 };
+
+/** A block's paragraphs as the service pages' text and cream item cards: lines after a line ending in ":" become items. */
+function textAndItems(body: string[]): { text: string[]; items: Item[] } {
+  const text: string[] = [];
+  const items: Item[] = [];
+  for (const r of toRuns(body)) {
+    if (r.list) items.push(...r.paras.map((p) => ({ title: p.trim(), text: [] })));
+    else if (items.length) items.push(...r.paras.map((p) => ({ title: "", text: [p] })));
+    else text.push(...r.paras);
+  }
+  return { text, items };
+}
+
+/**
+ * A TTR OS page as the site's own service page sections, in the order of /services/landlord-and-tenant-representation/:
+ * the team photo banner (hero), the first section beside a photo with Let's Chat (intro), every other section as a
+ * row of the "Tailored services" block (splitStack: heading, text, cream item cards, a photo beside), the FAQ
+ * (faq) and the consultation box (cta). Every word is the page's own, in order; nothing is added but the site's
+ * own button label and consultation words.
+ */
+export function asServiceSections(page: Page, settings: { consultationHeading?: string; consultationText?: string }): Section[] {
+  const own = page.sections.find((s): s is HeroSection => s._type === "hero");
+  const articles = page.sections.filter((s): s is ArticleSection => s._type === "article");
+  const split = splitFaq(toBlocks(articles));
+  const blocks = split.blocks.filter((b) => b.body.length || b.heading);
+  const photos = [...ROW_PHOTOS];
+  const next = () => photos.shift();
+  const out: Section[] = [
+    { _type: "hero", _key: "ttr-hero", heading: own?.heading || page.title, image: own?.image ?? SERVICE_BANNER, overlay: own?.image ? own.overlay : 0.4, position: own?.image ? own.position : "top", hFont: "serif" },
+  ];
+  // Opening text and the first section together, as the service pages' intro.
+  const lead: Block[] = [];
+  while (blocks.length && (!blocks[0].heading || !lead.length)) {
+    lead.push(blocks.shift()!);
+    if (lead[lead.length - 1].heading) break;
+  }
+  if (lead.length) {
+    const heading = lead.find((b) => b.heading)?.heading || page.title;
+    out.push({ _type: "intro", _key: "ttr-intro", heading: accentLast(heading), text: lead.flatMap((b) => b.body), image: next()!, imageSide: "right", button: { label: "Let's Chat", href: "#chat" }, hFont: "serif" });
+  }
+  // Heading-only blocks introduce the rows after them, as the "Tailored services" heading does.
+  let group: SplitStackSection | null = null;
+  blocks.forEach((b, i) => {
+    if (!b.body.length) {
+      group = { _type: "splitStack", _key: `ttr-split-${i}`, heading: accentLast(b.heading), text: [], rows: [], hFont: "serif" };
+      out.push(group);
+      return;
+    }
+    if (!group) {
+      group = { _type: "splitStack", _key: `ttr-split-${i}`, text: [], rows: [], hFont: "serif" };
+      out.push(group);
+    }
+    const { text, items } = textAndItems(b.body);
+    group.rows.push({ heading: accentLast(b.heading), text, items, image: next(), imageSide: group.rows.length % 2 ? "left" : "right" });
+  });
+  if (split.faqs.length) out.push({ _type: "faq", _key: "ttr-faq", heading: accentLast(split.faqHeading || "Frequently asked questions"), items: split.faqs.map((f) => ({ question: f.question, answer: f.answer })), hFont: "serif" });
+  const cta = page.sections.find((s): s is CtaSection => s._type === "cta");
+  if (cta) out.push(cta);
+  else if (settings.consultationHeading) out.push({ _type: "cta", _key: "ttr-cta", heading: settings.consultationHeading, text: settings.consultationText ? [settings.consultationText] : [], button: { label: "Let's Chat", href: "#chat" } });
+  return out;
 }
