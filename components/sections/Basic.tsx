@@ -21,13 +21,28 @@ import { Body, PillButton, Reveal, Title, cols } from "@/components/sections/par
 
 /* ---------- Page banner ---------- */
 
-export function Hero({ s, crumbs, headingTag: H = "h1" }: { s: HeroSection; crumbs?: { label: string; href?: string }[]; headingTag?: "h1" | "p" }) {
+export function Hero({
+  s,
+  crumbs,
+  headingTag: H = "h1",
+  homeShade = false,
+}: {
+  s: HeroSection;
+  crumbs?: { label: string; href?: string }[];
+  headingTag?: "h1" | "p";
+  /** The home hero's dark shade (black gradient at 70%) instead of the flat overlay. */
+  homeShade?: boolean;
+}) {
   const left = s.align === "left";
   const pos = s.position === "top" ? "object-top" : s.position === "bottom" ? "object-bottom" : "object-center";
   return (
     <section className="relative isolate flex min-h-[500px] items-end overflow-hidden rounded-b-[24px] bg-night">
       {s.image ? <Picture img={s.image} fill priority sizes="100vw" className={`-z-20 object-cover ${pos}`} /> : null}
-      <div className="absolute inset-0 -z-10 bg-black" style={{ opacity: s.overlay ?? 0.4 }} aria-hidden="true" />
+      {homeShade ? (
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#000000b5_50%)] opacity-70" aria-hidden="true" />
+      ) : (
+        <div className="absolute inset-0 -z-10 bg-black" style={{ opacity: s.overlay ?? 0.4 }} aria-hidden="true" />
+      )}
       <div className={`container-box w-full pb-[100px] pt-[130px] ${left ? "text-left" : "text-center"}`}>
         <H className={`font-serif font-bold text-white ${left ? "text-[28px] uppercase leading-[1.4] md:text-[40px]" : "text-[32px] leading-[1.4] md:text-[56px] md:leading-[1.3]"}`}>
           <Inline text={s.heading} accentClass="" />
