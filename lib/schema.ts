@@ -1,4 +1,4 @@
-import type { Office, SiteSettings, TeamMember } from "@/lib/types";
+import type { Office, SiteSettings, SpotlightItem, TeamMember } from "@/lib/types";
 import { absoluteUrl } from "@/lib/site";
 import { plain } from "@/components/ui/Rich";
 
@@ -102,5 +102,33 @@ export function faqSchema(items: { question: string; answer: string[] }[]) {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({ "@type": "Question", name: plain(f.question), acceptedAnswer: { "@type": "Answer", text: f.answer.map(plain).join(" ") } })),
+  };
+}
+
+/**
+ * Beyond the Deal (TTR-3846): Reza as a Person (the same @id as his team page) with each appearance as an Event he took part in,
+ * linked to the firm. Only what the card shows: title, outlet, date and city when known, and the source link when there is one.
+ */
+export function spotlightSchema(items: SpotlightItem[], pagePath: string, personPath = "/team/reza-sabaii-esq/") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${absoluteUrl(personPath)}#person`,
+    name: "Reza Sabaii",
+    honorificSuffix: "Esq.",
+    jobTitle: "Principal Broker",
+    url: absoluteUrl(personPath),
+    worksFor: { "@id": ORG_ID() },
+    subjectOf: { "@type": "WebPage", "@id": absoluteUrl(pagePath), url: absoluteUrl(pagePath), name: "Beyond the Deal" },
+    performerIn: items.map((it) => ({
+      "@type": "Event",
+      name: it.title,
+      description: it.outlet,
+      ...(it.date ? { startDate: it.date } : {}),
+      ...(it.city ? { location: { "@type": "Place", name: it.city, address: { "@type": "PostalAddress", addressLocality: it.city.replace(/,.*$/, ""), addressRegion: it.city.split(", ")[1], addressCountry: "US" } } } : {}),
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      ...(it.href ? { url: it.href } : {}),
+      ...(it.image ? { image: absoluteUrl(it.image.src) } : {}),
+    })),
   };
 }

@@ -24,6 +24,8 @@ export const fallbackTeam: TeamMember[] = [
       "Reza is active in Houston, Texas; Washington, D.C.; and Richmond, Virginia, backed by Capital Investment LLC offices in Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
       "## Background",
       "With more than 15 years in commercial real estate, Reza is the founder and President of Capital Investment LLC and serves as its Principal Broker. He holds a Juris Doctor from the George Washington University Law School.",
+      "## Beyond the Deal",
+      "See Reza's industry panels, public speaking and media appearances on [Beyond the Deal](/beyond-the-deal/).",
       "## Professional Profiles",
       "Find Reza on: LinkedIn: [https://www.linkedin.com/in/reza-sabaii/](https://www.linkedin.com/in/reza-sabaii/) | LoopNet: [https://www.loopnet.com/commercial-real-estate-brokers/profile/reza-sabaii/pgtt4erb/39922577](https://www.loopnet.com/commercial-real-estate-brokers/profile/reza-sabaii/pgtt4erb/39922577) | Homes.com: [https://www.homes.com/real-estate-agents/reza-sabaii/wg37z0j/](https://www.homes.com/real-estate-agents/reza-sabaii/wg37z0j/) | thebrokerlist: [https://thebrokerlist.com/reza-sabaii](https://thebrokerlist.com/reza-sabaii) | Showcase: [https://www.showcase.com/p/reza-sabaii/7697071/](https://www.showcase.com/p/reza-sabaii/7697071/)",
       "Contact me:\nM: [(202) 580-5010](tel:+12025805010)",

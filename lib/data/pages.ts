@@ -7086,5 +7086,97 @@ export const fallbackPages: Page[] = [
         "_key": "s1"
       }
     ]
+  },
+  {
+    "path": "/beyond-the-deal/",
+    "title": "Beyond the Deal",
+    "group": "company",
+    "order": 25,
+    "seo": {
+      "title": "Beyond the Deal | Reza Sabaii Panels, Talks and Media",
+      "description": "Reza Sabaii, Esq., principal broker at Capital Investment LLC, on industry panels, at Miami City Hall and in international business talks about commercial real estate."
+    },
+    "sections": [
+      {
+        "_type": "hero",
+        "heading": "Beyond *the Deal*",
+        "image": {
+          "src": "/images/spotlight/bisnow-panel.png",
+          "alt": "Panelists on stage at The New Miami Workplace commercial real estate panel in Miami",
+          "width": 1200,
+          "height": 816
+        },
+        "breadcrumbs": true,
+        "_key": "btd-hero"
+      },
+      {
+        "_type": "spotlight",
+        "heading": "In the *Spotlight*",
+        "text": [
+          "Beyond the transaction, contributing to the conversations shaping commercial real estate, business and public policy.",
+          "Reza Sabaii, Esq. is the principal broker of Capital Investment LLC. [Read Reza's bio](/team/reza-sabaii-esq/)."
+        ],
+        "_key": "btd-spotlight",
+        "items": [
+          {
+            "category": "Panel Discussions",
+            "label": "Industry Panel, September 2026",
+            "title": "The New Miami Workplace: Reinventing Downtown Office",
+            "outlet": "Miami Downtown Development Authority Market Watch",
+            "date": "2026-09",
+            "city": "Miami, FL",
+            "role": "Panelist",
+            "image": {
+              "src": "/images/spotlight/bisnow-panel.png",
+              "alt": "Panelists on stage at The New Miami Workplace panel, Miami Downtown Development Authority Market Watch",
+              "width": 1200,
+              "height": 816
+            },
+            "buttonLabel": "View event coverage"
+          },
+          {
+            "category": "Featured Appearances",
+            "label": "International Business",
+            "title": "Miami-Dubai Business Dialogue",
+            "outlet": "International business and investment discussions",
+              "image": {
+              "src": "/images/spotlight/miami-dubai.png",
+              "alt": "Reza Sabaii with guests at the Miami-Dubai Business Dialogue",
+              "width": 800,
+              "height": 533
+            },
+            "buttonLabel": "Explore appearance"
+          },
+          {
+            "category": "Public Speaking",
+            "label": "Public Policy, November 2026",
+            "title": "Advocating for Miami's Business Community",
+            "outlet": "Public policy advocacy at Miami City Hall",
+            "date": "2026-11",
+            "city": "Miami, FL",
+            "role": "Speaker",
+            "image": {
+              "src": "/images/spotlight/miami-city-hall.png",
+              "alt": "Reza Sabaii speaking at the podium at Miami City Hall",
+              "width": 1200,
+              "height": 900
+            },
+            "buttonLabel": "Watch remarks"
+          }
+        ]
+      },
+      {
+        "_type": "cta",
+        "heading": "Speaking & Media *Inquiries*",
+        "text": [
+          "For speaking engagements, industry panels, interviews and media inquiries, connect with our team."
+        ],
+        "button": {
+          "label": "Contact Our Team",
+          "href": "/contact-us/"
+        },
+        "_key": "btd-cta"
+      }
+    ]
   }
 ];
