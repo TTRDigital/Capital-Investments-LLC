@@ -81,8 +81,9 @@ test("pages read back from the documents are the pages the site renders today", 
   for (const p of today) {
     const b = back.find((x) => x.path === p.path);
     assert.ok(b, p.path);
-    const { seo: s1, ...a1 } = p;
-    const { seo: s2, ...b1 } = b;
+    // `order` holds the list position in the documents (lib/load-docs.ts); the order itself is checked below.
+    const { seo: s1, ...a1 } = { ...p, order: 0 };
+    const { seo: s2, ...b1 } = { ...b, order: 0 };
     const d = diff(bare(a1), bare(b1));
     assert.deepEqual(d, [], `${p.path}\n${d.join("\n")}`);
     assert.deepEqual(bare({ ...s2, schema: undefined }), bare({ ...s1, schema: undefined }), `${p.path} seo`);

@@ -7809,7 +7809,7 @@
     "path": "/about-us/",
     "title": "About Us",
     "group": "company",
-    "order": 24,
+    "order": 25,
     "sections": [
       {
         "_key": "a1",
@@ -8017,7 +8017,7 @@
     "path": "/our-team/",
     "title": "Our Team",
     "group": "company",
-    "order": 25,
+    "order": 26,
     "sections": [
       {
         "_key": "s1",
@@ -8054,7 +8054,7 @@
     "path": "/careers/",
     "title": "Careers",
     "group": "company",
-    "order": 26,
+    "order": 27,
     "sections": [
       {
         "_key": "s1",
@@ -8108,7 +8108,7 @@
     "path": "/careers-in-miami-fl/",
     "title": "Careers In Miami FL",
     "group": "company",
-    "order": 27,
+    "order": 28,
     "sections": [
       {
         "_key": "s1",
@@ -8181,7 +8181,7 @@
     "path": "/careers-in-washington-dc-metro/",
     "title": "Careers In Washington, DC Metro",
     "group": "company",
-    "order": 28,
+    "order": 29,
     "sections": [
       {
         "_key": "s1",
@@ -8254,7 +8254,7 @@
     "path": "/contact-us/",
     "title": "Contact Us",
     "group": "forms",
-    "order": 29,
+    "order": 30,
     "sections": [
       {
         "_key": "s1",
@@ -8288,7 +8288,7 @@
     "path": "/sitemap/",
     "title": "Sitemap",
     "group": "company",
-    "order": 30,
+    "order": 31,
     "sections": [
       {
         "_key": "s1",
@@ -8325,7 +8325,7 @@
     "path": "/privacy-policy/",
     "title": "Privacy Policy for Capital Investment LLC",
     "group": "legal",
-    "order": 31,
+    "order": 32,
     "sections": [
       {
         "_key": "s1",
@@ -8380,7 +8380,7 @@
     "path": "/terms-of-service/",
     "title": "Terms of Service",
     "group": "legal",
-    "order": 32,
+    "order": 33,
     "sections": [
       {
         "_key": "s1",

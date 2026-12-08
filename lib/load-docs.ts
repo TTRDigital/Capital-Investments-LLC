@@ -22,7 +22,7 @@ type Doc = { _id: string; _type: string } & Record<string, unknown>;
 
 /** Sanity array member type for an array field, by field name (and section type for "items"). Same map as scripts/seed.ts. */
 export function memberType(field: string, parentType?: string): string | undefined {
-  if (field === "items") return parentType === "splitAccordion" ? "accordionItem" : parentType === "faq" ? "faqItem" : parentType === "stats" ? "statItem" : "item";
+  if (field === "items") return parentType === "splitAccordion" ? "accordionItem" : parentType === "faq" ? "faqItem" : parentType === "stats" ? "statItem" : parentType === "spotlight" ? "spotlightItem" : "item";
   return (
     {
       tabs: "tab",
@@ -92,10 +92,15 @@ export function renderedTeam(team: TeamMember[] = fallbackTeam): TeamMember[] {
 
 const seoDoc = (seo: Page["seo"], schema: unknown[]) => ({ _type: "seo", ...(toSanity({ ...seo, schema: JSON.stringify(schema) }) as object) });
 
+/**
+ * `order` is the page's place in the site's own list (1, 2, 3, ...). With no documents the site lists pages in
+ * lib/data order and ignores `order`; with documents it sorts by `order`. Equal or out-of-place values there
+ * (e.g. /offices/ and /about-us/ both 24) would move pages in the HTML sitemap, so the list position is stored.
+ */
 export function pageDocs(pages: Page[] = renderedPages()): Doc[] {
-  return pages.map((p) => {
+  return pages.map((p, i) => {
     const { sections, seo, ...rest } = p;
-    return { _id: pageId(p.path), _type: "page", ...(toSanity(rest) as object), sections: toSanity(sections, "sections"), seo: seoDoc(seo, pageJsonLd(p, trail(p, pages))) } as Doc;
+    return { _id: pageId(p.path), _type: "page", ...(toSanity({ ...rest, order: i + 1 }) as object), sections: toSanity(sections, "sections"), seo: seoDoc(seo, pageJsonLd(p, trail(p, pages))) } as Doc;
   });
 }
 

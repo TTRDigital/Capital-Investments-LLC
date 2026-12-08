@@ -65,21 +65,23 @@ function readable(s: string): string[] {
  * Stored words the site's code does not show today, so they can't be on the page. Listed, not failed.
  * Each one names the code that leaves it out.
  */
-const NOT_SHOWN: { test: (sectionType: string, field: string, at: string) => boolean; why: string }[] = [
+const NOT_SHOWN: { test: (sectionType: string, sectionField: string, at: string, field: string, parent: Record<string, unknown>) => boolean; why: string }[] = [
   { test: (_t, _f, at) => /^\.title$/.test(at), why: "page name: /cms, breadcrumbs and menus only" },
   { test: (t, f) => t === "homeHero" && (f === "heading" || f === "words" || f === "galleryLeft" || f === "galleryRight"), why: "HomeHero.tsx: the H1 is written in the component, no words or photo strip" },
   { test: (t) => t === "stats", why: "SectionRenderer.tsx: the stats band is not shown" },
   { test: (t, f) => t === "homeServices" && f === "image", why: "HomeServices.tsx: each card shows its own photo; the section photo is only a fallback" },
+  { test: (t, f, _at, leaf) => t === "spotlight" && f === "items" && (leaf === "date" || leaf === "role"), why: "SpotlightClient.tsx: date (structured data only) and role are not shown" },
+  { test: (t, f, _at, leaf, parent) => t === "spotlight" && f === "items" && leaf === "buttonLabel" && !parent.href, why: "SpotlightClient.tsx: the button shows only with a link" },
 ];
 
 type Miss = { url: string; where: string; text: string };
 const skipped: { url: string; where: string; why: string }[] = [];
 function compare(doc: Record<string, unknown>, page: Parsed, url: string): Miss[] {
   const miss: Miss[] = [];
-  const walk = (v: unknown, at: string, field: string, inImage: boolean, section = "", top = "") => {
+  const walk = (v: unknown, at: string, field: string, inImage: boolean, section = "", top = "", parent: Record<string, unknown> = {}) => {
     if (typeof v === "string") {
       if (NOT_WORDS.has(field)) return;
-      const hidden = NOT_SHOWN.find((n) => n.test(section, top, at));
+      const hidden = NOT_SHOWN.find((n) => n.test(section, top, at, field, parent));
       if (hidden) return void skipped.push({ url, where: at, why: hidden.why });
       if (inImage && field === "alt") {
         if (!page.alts.has(norm(v)) && v.trim()) miss.push({ url, where: at, text: `alt: ${v}` });
@@ -88,12 +90,12 @@ function compare(doc: Record<string, unknown>, page: Parsed, url: string): Miss[
       for (const line of readable(v)) if (!page.text.includes(` ${line} `) && !page.text.includes(line)) miss.push({ url, where: at, text: line });
       return;
     }
-    if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${at}[${i}]`, field, inImage, section, top));
+    if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${at}[${i}]`, field, inImage, section, top, parent));
     if (v && typeof v === "object") {
       const o = v as Record<string, unknown>;
       // A section is an item of the page's sections list; `top` is its own field the value sits under.
       const isSection = /^\.sections\[\d+\]$/.test(at);
-      for (const [k, x] of Object.entries(o)) walk(x, `${at}.${k}`, k, o._type === "altImage", isSection ? String(o._type) : section, isSection ? k : top);
+      for (const [k, x] of Object.entries(o)) walk(x, `${at}.${k}`, k, o._type === "altImage", isSection ? String(o._type) : section, isSection ? k : top, o);
     }
   };
   const { seo, ...rest } = doc as { seo?: { title?: string; description?: string; schema?: string; image?: unknown } };

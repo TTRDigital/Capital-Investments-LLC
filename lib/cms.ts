@@ -51,7 +51,8 @@ export function normalizeSection(raw: unknown): Section | null {
   if (!isObj(raw) || typeof raw._type !== "string") return null;
   const s: Loose = { ...raw };
   for (const key of LISTS) if (key in s && !Array.isArray(s[key])) s[key] = [];
-  if (Array.isArray(s.items)) s.items = (s.items as Loose[]).map((it) => (isObj(it) && "title" in it && !Array.isArray(it.text) && !("body" in it) && !("answer" in it) ? { ...it, text: [] } : it));
+  // Card items read `text`; Beyond the Deal appearances (spotlight) have none.
+  if (Array.isArray(s.items) && s._type !== "spotlight") s.items = (s.items as Loose[]).map((it) => (isObj(it) && "title" in it && !Array.isArray(it.text) && !("body" in it) && !("answer" in it) ? { ...it, text: [] } : it));
   return s as Section;
 }
 
