@@ -16,7 +16,7 @@ export const fallbackTeam: TeamMember[] = [
     "bio": [
       "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
       "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
-      "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate.",
+      "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his deep expertise in all aspects of commercial real estate.",
       "Partner with Reza Sabaii, Esq. for unparalleled expertise and a proactive approach to your commercial real estate needs.",
       "## Areas of Expertise",
       "Reza specializes in income-producing commercial assets: retail centers, office buildings, mixed-use properties, and multi-family investments. His practice covers acquisitions, dispositions, leasing, and commercial real estate financing, including 1031 exchange advisory. He represents both landlords and tenants, with a dedicated tenant-representation practice serving restaurant, medical, and dental clients.",

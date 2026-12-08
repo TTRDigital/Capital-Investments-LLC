@@ -35,7 +35,7 @@ export const fallbackPages: Page[] = [
           "mp4Mobile": "/videos/miami-skyline-timelapse-854.mp4"
         },
         "text": [
-          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality."
+          "Welcome to Capital Investment, a commercial real estate brokerage with offices in Northern Virginia, Washington DC, Maryland and Miami. Our team helps owners, investors and businesses with brokerage, leasing, investment sales and property management, backed by in-house legal review. Tell us about the property you want to buy, sell, lease or manage."
         ],
         "button": {
           "label": "Let's Chat",
@@ -763,7 +763,7 @@ export const fallbackPages: Page[] = [
           {
             "title": "Investment Property Sales Advisory in The Washington DC Area And Miami",
             "text": [
-              "Our dedicated advisory services focus on commercial real estate investment sales, helping clients understand market dynamics and identify high-potential investment opportunities tailored to their financial goals."
+              "Our dedicated advisory services focus on commercial real estate investment sales, helping clients understand market dynamics and identify investment properties that fit their goals."
             ]
           },
           {
@@ -792,7 +792,7 @@ export const fallbackPages: Page[] = [
         "_type": "splitAccordion",
         "heading": "Commercial Real Estate\n*Investment Sales*",
         "text": [
-          "Commercial real estate investment sales are essential for building a diversified portfolio. At Capital Investment LLC, we specialize in identifying lucrative opportunities that align with your financial goals. Our team is dedicated to guiding you through the investment sales process with expertise and personalized service."
+          "Buying or selling a commercial property is a big decision. At Capital Investment LLC, we help buyers and sellers find the right properties and the right terms for their goals. Our team is dedicated to guiding you through the investment sales process with expertise and personalized service."
         ],
         "image": {
           "src": "/images/events/desk-review.webp",
@@ -953,7 +953,7 @@ export const fallbackPages: Page[] = [
         "_type": "whyList",
         "heading": "Why Invest with Us",
         "text": [
-          "Choosing the right partner for your commercial real estate investments is crucial to achieving your financial goals. At Capital Investment LLC, we are committed to providing exceptional service and expertise to ensure your success in the commercial real estate market. Our client-centric approach means we prioritize your unique needs and tailor our strategies accordingly."
+          "Choosing the right partner for your commercial real estate investments matters for every deal you make. At Capital Investment LLC, we are committed to providing exceptional service and expertise to ensure your success in the commercial real estate market. Our client-centric approach means we prioritize your unique needs and tailor our strategies accordingly."
         ],
         "image": {
           "src": "/images/events/event-conversation.webp",
@@ -996,7 +996,7 @@ export const fallbackPages: Page[] = [
           {
             "title": "Post-Transaction Support",
             "text": [
-              "We don't just stop at closing; we offer ongoing support and resources to help you manage and grow your investment portfolio effectively."
+              "We don't just stop at closing; we offer ongoing support and resources for the commercial properties you own."
             ]
           }
         ],
@@ -1449,7 +1449,7 @@ export const fallbackPages: Page[] = [
         "heading": "How We Work",
         "subheading": "Strategic Guidance at Every Step",
         "text": [
-          "At Capital Investment LLC, we provide comprehensive support throughout every phase of the commercial real estate development process. Our role is to provide strategic guidance, market insights, and expert advice to ensure your project achieves its full potential. From concept to completion, we focus on facilitating the critical decisions that drive success. Our team offers expert site selection, market analysis, and financial advisory to ensure each commercial real estate development achieves optimal investment returns and sustainability in Washington DC and Miami markets."
+          "At Capital Investment LLC, we provide comprehensive support throughout every phase of the commercial real estate development process. Our role is to provide strategic guidance, market insights, and expert advice to ensure your project achieves its full potential. From concept to completion, we focus on facilitating the critical decisions that drive success. Our team offers site selection, market analysis and development budgeting for commercial real estate projects in the Washington DC and Miami markets."
         ],
         "image": {
           "src": "/images/events/networking-event-logo.webp",
@@ -1479,9 +1479,9 @@ export const fallbackPages: Page[] = [
             }
           },
           {
-            "title": "Financial and Investment Advisory",
+            "title": "Development Budgets and Investment Analysis",
             "text": [
-              "Leveraging our extensive market knowledge, we guide clients through investment opportunities, funding options, and cost management strategies to ensure a profitable development."
+              "Leveraging our extensive market knowledge, we guide clients through investment opportunities, funding options and cost management for their development."
             ],
             "icon": {
               "src": "/images/icons/step-chart.webp",
@@ -2196,7 +2196,7 @@ export const fallbackPages: Page[] = [
             "title": "Washington D.C. Metro Area",
             "subtitle": "Strategic Commercial Real Estate in the Nation's Capital",
             "text": [
-              "The Washington D.C. metro area is a key hub for commercial real estate, offering a wealth of opportunities for businesses and investors alike. With our local office, we provide commercial property services near you, helping clients navigate one of the most competitive markets in the U.S. From office spaces to retail and industrial properties, our team of commercial real estate brokers is well-versed in the specific needs of this region."
+              "The Washington D.C. metro area is a key hub for commercial real estate, offering many opportunities for businesses and investors alike. With our local office, we provide commercial property services near you, helping clients navigate one of the most competitive markets in the U.S. From office spaces to retail and industrial properties, our team of commercial real estate brokers is well-versed in the specific needs of this region."
             ],
             "citiesHeading": "DMV Cities We Serve",
             "cities": [
@@ -5530,7 +5530,7 @@ export const fallbackPages: Page[] = [
               "- **Tenant Relations** – Handling tenant communications and maintaining positive relationships for long-term retention.",
               "- **Routine Maintenance & Repairs** – Ensuring properties are well-maintained and remain attractive to prospective tenants.",
               "- **Financial Management** – Managing budgeting, rent collection, and accounting to maximize revenue.",
-              "- **Investment Portfolio Optimization** – Strategic advisory services to help you maximize the performance of your real estate investments in Brickell."
+              "- **Commercial Property Reviews** – Advice on leasing, pricing and timing for the commercial properties you own in Brickell."
             ]
           },
           {
@@ -6553,7 +6553,7 @@ export const fallbackPages: Page[] = [
         "heading": "Your Trusted Partner in *Commercial Real Estate*",
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
-          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
+          "Our team helps owners, investors and businesses with commercial real estate brokerage, leasing, investment sales and property management, backed by in-house legal review.",
           "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
         ],
         "image": {
@@ -6577,7 +6577,7 @@ export const fallbackPages: Page[] = [
         "text": [
           "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
           "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
-          "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate."
+          "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his deep expertise in all aspects of commercial real estate."
         ],
         "quote": "Partner with Reza Sabaii, Esq. for unparalleled expertise and a proactive approach to your commercial real estate needs.",
         "image": {
@@ -7086,5 +7086,5 @@ export const fallbackPages: Page[] = [
         "_key": "s1"
       }
     ]
-  },
+  }
 ];
