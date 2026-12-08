@@ -136,6 +136,22 @@ test("a careers resume goes FIRST and alone to /api/site/form/file, with every f
   });
 });
 
+test("when the file arrives, no 'not delivered' text goes anywhere (TTR OS emails every field)", async () => {
+  await quiet(async () => {
+    const stale = { ...CAREERS, fields: { ...CAREERS.fields, resume_file: "Pat-Example-CV.pdf (not delivered: ask the person to email it)" } };
+    const { calls, fn } = mockFetch([200]);
+    assert.equal(await deliverLeadWithFile(stale, RESUME, {}, fn), true);
+    assert.equal(calls.length, 1);
+    const fd = calls[0].init.body as FormData;
+    const all = fd.getAll("f_resume_file");
+    assert.equal(all.length, 1);
+    assert.ok(all[0] instanceof File, "f_resume_file is the file itself, never text");
+    for (const [, v] of fd.entries()) if (typeof v === "string") assert.doesNotMatch(v, /not delivered|did not reach|email it/i);
+  });
+  const route = readFileSync(join(ROOT, "app/api/lead/route.ts"), "utf8");
+  assert.doesNotMatch(route, /not delivered|resume_file/, "the route no longer adds a resume placeholder to the fields");
+});
+
 test("if the file post fails, the lead still goes the plain way, saying the file did not arrive", async () => {
   await quiet(async (logged) => {
     const { calls, fn } = mockFetch([404, 200]);
