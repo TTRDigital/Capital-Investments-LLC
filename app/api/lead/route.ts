@@ -1,5 +1,7 @@
 import { MIN_FILL_MS, attributionKeys } from "@/lib/lead-options";
+import { after } from "next/server";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
+import { pathOf, refusedPayload, sendRefused } from "@/lib/refused-report";
 
 /*
  * Lead forms (contact, consultation, careers; the first two take an optional
@@ -20,6 +22,15 @@ const FORMS: Record<string, Record<string, boolean>> = {
   careers: { full_name: true, email: true, phone: false },
 };
 
+/** TTR OS tracker key (public, the same one components/layout/SiteShell.tsx uses), for the refusal counts. */
+const TRACKER_KEY = process.env.NEXT_PUBLIC_TTR_SITE_KEY || "rpHDHW5PBWuKNAXadcNPiQ";
+
+/** One reason-only refusal event to TTR OS, sent after the reply is out (lib/refused-report.ts); never changes the answer. */
+function reportRefused(host: string, path: string, reason: string) {
+  const payload = refusedPayload(TRACKER_KEY, host, path, reason);
+  after(() => sendRefused(payload));
+}
+
 function reply(status: number, body: Record<string, unknown>) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
@@ -33,7 +44,10 @@ export async function POST(req: Request) {
     try { oh = new URL(origin).hostname.toLowerCase(); } catch { /* bad origin */ }
     if (oh !== host) return reply(403, { ok: false, error: "Forbidden." });
   }
-  if (rateLimited(clientIp(req))) return reply(429, { ok: false, error: "Too many requests. Please call us instead." });
+  if (rateLimited(clientIp(req))) {
+    reportRefused(host, "/api/lead/", "rate-limit");
+    return reply(429, { ok: false, error: "Too many requests. Please call us instead." });
+  }
 
   let input: Record<string, unknown> | null = null;
   let hasResume = false;
@@ -90,7 +104,10 @@ export async function POST(req: Request) {
     recaptchaToken: input.recaptcha_token,
     ip: clientIp(req),
   });
-  if (verdict.action === "drop") return reply(200, { ok: true });
+  if (verdict.action === "drop") {
+    reportRefused(host, pathOf(input.page_url, "/api/lead/"), verdict.reason);
+    return reply(200, { ok: true });
+  }
   const spam = verdict.note;
 
   const key = process.env.TTR_SITE_KEY || "rpHDHW5PBWuKNAXadcNPiQ";
