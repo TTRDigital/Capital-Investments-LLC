@@ -1,20 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Inter, Lexend, Lora, Montserrat, Outfit, Roboto } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 
 /*
  * Root layout is intentionally bare: the website's styles and chrome live
  * in app/(site)/layout.tsx so the embedded Sanity Studio at /cms loads
- * without them. Fonts are self-hosted by next/font; only Lora and Inter
- * (headings and body, above the fold) are preloaded.
+ * without them. Two self-hosted typefaces (next/font): Cormorant Garamond
+ * for display headings, Manrope for everything else.
  */
-const lora = Lora({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-lora" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-inter" });
-const roboto = Roboto({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-roboto-f", preload: false });
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["700"], display: "swap", variable: "--font-montserrat-f", preload: false });
-const outfit = Outfit({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-outfit-f", preload: false });
-const lexend = Lexend({ subsets: ["latin"], weight: ["500"], display: "swap", variable: "--font-lexend-f", preload: false });
-const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-dm-f", preload: false });
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap", variable: "--font-display" });
+const text = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-text" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,11 +19,11 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/images/brand/logo-mark.webp", type: "image/webp" }], apple: "/images/brand/logo-mark.webp" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b1421" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#121821" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-US" className={`${lora.variable} ${inter.variable} ${roboto.variable} ${montserrat.variable} ${outfit.variable} ${lexend.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en-US" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

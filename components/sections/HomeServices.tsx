@@ -1,96 +1,87 @@
-"use client";
-
 import Link from "next/link";
-import { useCallback, useState } from "react";
-import type { HomeServicesSection } from "@/lib/types";
+import type { CSSProperties } from "react";
+import type { HomeServicesSection, Img } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
-import { Inline, Rich } from "@/components/ui/Rich";
-import { Carousel } from "@/components/ui/Carousel";
-import { ArrowLeftLong, ArrowRightLong } from "@/components/ui/Icons";
+import { Rich } from "@/components/ui/Rich";
+import { ArrowRight } from "@/components/ui/Icons";
+import { Reveal, Rule, Section, Title } from "@/components/sections/parts";
+import { StackFx } from "@/components/sections/StackFx";
 
 /**
- * Home "Our Services": a list of the five services next to a card slider.
- * Picking a service moves the slider and the slider moves the list, as before.
+ * A photo for each service, by the page it links to (all are the client's own
+ * photos from the service and location pages). The CMS item has no photo
+ * field yet, so they are set here; decorative (the title carries the meaning).
+ */
+const PHOTOS: Record<string, Img> = {
+  "/services/investment-sales-and-acquisition-services/": { src: "/images/places/dc-office-tower.webp", alt: "", width: 1218, height: 1118 },
+  "/services/valuation-consultation/": { src: "/images/places/richmond-skyline.webp", alt: "", width: 1220, height: 1116 },
+  "/services/landlord-and-tenant-representation/": { src: "/images/places/downtown-miami-street.webp", alt: "", width: 1220, height: 1116 },
+  "/services/property-management/": { src: "/images/places/maryland-office-building.webp", alt: "", width: 1220, height: 1116 },
+  "/services/development-services-and-project-management/": { src: "/images/places/miami-beach-aerial.webp", alt: "", width: 1218, height: 1118 },
+};
+
+/**
+ * Home "Our Services": each service is a wide photo panel, its number and
+ * title on the left and a frosted card with a short summary and "Learn more"
+ * on the right. The panels stack over each other as the page scrolls
+ * (sticky), and each one shrinks and darkens a little as the next covers
+ * it (StackFx), like a deck of flashcards.
  */
 export function HomeServices({ s }: { s: HomeServicesSection }) {
-  const [active, setActive] = useState(0);
-  const [goTo, setGoTo] = useState<number | undefined>(undefined);
-  const onIndex = useCallback((i: number) => setActive(i), []);
-  const pick = (i: number) => {
-    setActive(i);
-    setGoTo(i);
-  };
-  const n = s.items.length;
   return (
-    <section className="overflow-hidden py-[50px] md:py-[100px]">
-      <div className="container-box grid items-center gap-[30px] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-[20px]">
-        <div>
-          <h2 className="text-center font-serif text-[24px] font-bold leading-[1.25] text-black md:text-left md:text-[58px] md:leading-[1.07]">
-            <Inline text={s.heading} />
-          </h2>
-          <ul className="mt-[30px] hidden border-t border-black/15 md:mt-[60px] md:block">
-            {s.items.map((it, i) => (
-              <li key={i} className="border-b border-black/15">
-                <button
-                  type="button"
-                  onClick={() => pick(i)}
-                  aria-pressed={i === active}
-                  className={`w-full py-[14px] text-left font-serif text-[22px] font-medium leading-[1.3] transition-colors ${i === active ? "text-black" : "text-black/50 hover:text-black"}`}
-                >
-                  {it.title}
-                </button>
+    <Section id="home-services">
+      <div className="container-box">
+        <Reveal>
+          <Title text={s.heading} align="left" />
+          <Rule className="mt-8 text-copper" />
+        </Reveal>
+        <ol id="home-services-stack" className="mt-12 space-y-5 lg:mt-16 lg:space-y-8">
+          {s.items.map((it, i) => {
+            const photo = (it.href && PHOTOS[it.href]) || s.image;
+            const num = String(i + 1).padStart(2, "0");
+            const inner = (
+              <>
+                <Picture img={photo ? { ...photo, alt: "" } : undefined} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/15 md:bg-gradient-to-r md:from-ink/85 md:via-ink/45 md:to-ink/20" aria-hidden="true" />
+                <div className="flex h-full flex-col justify-end gap-6 p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-12 lg:p-14">
+                  <div className="max-w-[460px]">
+                    <span aria-hidden="true" className="block h-px w-12 bg-gold/70" />
+                    <p className="caps mt-5 text-gold" aria-hidden="true">
+                      {num} / {String(s.items.length).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-3 font-serif text-[28px] font-normal leading-[1.15] text-paper md:text-[34px] lg:text-[40px]">{it.title}</h3>
+                  </div>
+                  <div className="glass w-full p-5 md:w-[360px] md:shrink-0 md:p-6">
+                    <p className="caps text-gold">Our Service</p>
+                    <Rich paras={it.text} className="mt-3 line-clamp-3 text-[14px] leading-[1.7] text-white/75" />
+                    {it.href ? (
+                      <span className="caps mt-4 inline-flex items-center gap-2 text-paper transition-colors group-hover:text-gold">
+                        Learn more
+                        <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+                {/* Darkens as the next card covers this one (set by StackFx). */}
+                <div className="pointer-events-none absolute inset-0 z-10 bg-ink [opacity:var(--stack-shade,0)]" aria-hidden="true" />
+              </>
+            );
+            const cls = "group relative isolate block h-[520px] origin-top overflow-hidden rounded-[28px] bg-ink shadow-lift will-change-transform md:h-[440px] lg:h-[460px]";
+            return (
+              <li key={i} data-stack-item className="sticky [top:calc(84px+var(--i)*14px)] lg:[top:calc(110px+var(--i)*20px)]" style={{ "--i": i } as CSSProperties}>
+                {it.href ? (
+                  <Link href={it.href} className={cls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div className={cls}>{inner}</div>
+                )}
               </li>
-            ))}
-          </ul>
-          <div className="mt-[25px] hidden items-center justify-between md:flex">
-            <div className="flex gap-[30px] text-black/60">
-              <button type="button" onClick={() => pick((active - 1 + n) % n)} aria-label="Previous service" className="hover:text-copper">
-                <ArrowLeftLong className="h-[16px] w-[62px]" />
-              </button>
-              <button type="button" onClick={() => pick((active + 1) % n)} aria-label="Next service" className="hover:text-copper">
-                <ArrowRightLong className="h-[16px] w-[62px]" />
-              </button>
-            </div>
-            <ol className="flex gap-[6px]">
-              {s.items.map((_, i) => (
-                <li key={i}>
-                  <button
-                    type="button"
-                    onClick={() => pick(i)}
-                    aria-label={`Show service ${i + 1}`}
-                    className={`flex h-[20px] w-[20px] items-center justify-center rounded-full font-sans text-[11px] text-white ${i === active ? "bg-copper" : "bg-[#d8c2b2]"}`}
-                  >
-                    {i + 1}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <div className="min-w-0">
-          <Carousel label="Our services" center goTo={goTo} onIndex={onIndex} slideClass="w-[242px] md:w-[442px]" gapClass="gap-[20px]" className="md:-mr-[50px]">
-            {s.items.map((it, i) => (
-              <div key={i} className={`my-[20px] rounded-[15px] bg-white shadow-[0_0_34px_0_rgb(209_209_209/0.37)] transition-transform duration-300 md:px-[20px] md:py-[18px] ${i === active ? "md:scale-100" : "md:scale-[0.82]"}`}>
-                <Picture img={s.image} sizes="(min-width: 768px) 400px, 242px" className="h-auto w-full rounded-[15px] md:rounded-none" />
-                <h3 className="mt-[18px] hidden font-outfit text-[24px] font-semibold leading-[1.3] text-black md:block">
-                  {it.href ? <Link href={it.href} className="hover:text-copper">{it.title}</Link> : it.title}
-                </h3>
-                <Rich paras={it.text} className="mt-[12px] hidden font-dm text-[14px] leading-[1.65] text-black md:block" />
-              </div>
-            ))}
-          </Carousel>
-          <div className="md:hidden">
-            {s.items.map((it, i) => (
-              <div key={i} className="border-b border-black/15">
-                <button type="button" onClick={() => pick(i)} aria-expanded={i === active} className={`w-full py-[14px] text-left font-serif text-[18px] font-medium leading-[1.3] ${i === active ? "text-black" : "text-black/50"}`}>
-                  {it.title}
-                </button>
-                {i === active ? <Rich paras={it.text} className="pb-[15px] font-roboto text-[14.6px] leading-[1.65] text-black" /> : null}
-              </div>
-            ))}
-          </div>
-        </div>
+            );
+          })}
+        </ol>
+        <StackFx id="home-services-stack" />
       </div>
-    </section>
+    </Section>
   );
 }

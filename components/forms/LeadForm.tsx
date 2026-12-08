@@ -6,25 +6,27 @@ import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, RESUME_MAX_BYT
 
 /*
  * The old site's four forms, same fields, plus a consent checkbox:
- * - contact (Let's Chat popup, /contact-us/): Full Name, Email, Phone
- * - consultation (footer, "be contacted"): Full Name*, Email*, Phone*
+ * - contact (Let's Chat popup, /contact-us/): Full Name*, Email*, Phone*, Comment
+ * - consultation (footer, "be contacted"): Full Name*, Email*, Phone*, Comment
  * - careers (/careers-in-…/): Name*, Email Address*, Phone Number, Upload Resume*
  * Posted to /api/lead/, which checks the same rules and forwards to GoHighLevel.
  */
 
-type FieldName = "full_name" | "first_name" | "last_name" | "email" | "phone" | "resume";
-type FieldDef = { name: FieldName; label: string; required: boolean; type: "text" | "email" | "tel" | "file"; autoComplete?: string };
+type FieldName = "full_name" | "first_name" | "last_name" | "email" | "phone" | "comment" | "resume";
+type FieldDef = { name: FieldName; label: string; required: boolean; type: "text" | "email" | "tel" | "textarea" | "file"; autoComplete?: string };
 
 const FIELDS: Record<FormKind, FieldDef[]> = {
   contact: [
     { name: "full_name", label: "Full Name", required: true, type: "text", autoComplete: "name" },
     { name: "email", label: "Email", required: true, type: "email", autoComplete: "email" },
     { name: "phone", label: "Phone", required: true, type: "tel", autoComplete: "tel" },
+    { name: "comment", label: "Comment", required: false, type: "textarea" },
   ],
   consultation: [
     { name: "full_name", label: "Full Name", required: true, type: "text", autoComplete: "name" },
     { name: "email", label: "Email", required: true, type: "email", autoComplete: "email" },
     { name: "phone", label: "Phone", required: true, type: "tel", autoComplete: "tel" },
+    { name: "comment", label: "Comment", required: false, type: "textarea" },
   ],
   careers: [
     { name: "full_name", label: "Name", required: true, type: "text", autoComplete: "name" },
@@ -54,6 +56,7 @@ function validate(f: FieldDef, value: string, file: File | null): string | undef
   if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address.";
   if (f.type === "tel" && (!/^[0-9()#&+*\-=. ]+$/.test(v) || v.replace(/\D/g, "").length < 10)) return "Please enter a phone number with area code.";
   if (f.type === "text" && v.length < 2) return `Please enter your ${f.label.toLowerCase()}.`;
+  if (f.type === "textarea" && v.length > 2000) return "Please keep your comment under 2,000 characters.";
   return undefined;
 }
 
@@ -147,28 +150,30 @@ export function LeadForm({
 
   const dark = tone === "dark";
   const inputCls = (bad: boolean) =>
-    `block w-full rounded-[3px] border px-[15px] py-[8px] font-sans text-[14px] outline-none transition-[border-color,box-shadow] ${
-      dark ? "border-white/40 bg-white/10 text-white placeholder:text-white/70 focus:border-white" : "border-[#d1d5db] bg-white text-ink placeholder:text-[#9ca3af] focus:border-copper"
-    } ${bad ? "border-[#e53e3e]" : ""}`;
-  const errCls = dark ? "text-[#ffb3b3]" : "text-[#c53030]";
+    `block w-full rounded-xl border px-4 py-3.5 font-sans text-[15px] outline-none transition-[border-color,box-shadow,background-color] ${
+      dark
+        ? "border-white/15 bg-white/[0.06] text-white placeholder:text-white/55 focus:border-white/60 focus:ring-2 focus:ring-white/15"
+        : "border-line bg-paper text-ink placeholder:text-muted/80 focus:border-bronze focus:bg-white focus:ring-4 focus:ring-bronze/15"
+    } ${bad ? (dark ? "!border-[#ff9b9b]" : "!border-[#c53030]") : ""}`;
+  const errCls = dark ? "text-[#ffb3b3]" : "text-[#b42318]";
 
   if (status === "sent") {
     return (
-      <p role="status" className={`mt-5 font-sans text-[16px] font-semibold ${dark ? "text-white" : "text-ink"}`}>
+      <p role="status" className={`mt-6 rounded-xl border px-5 py-4 font-serif text-[22px] leading-snug ${dark ? "border-white/15 text-white" : "border-line bg-paper text-ink"}`}>
         {SUCCESS[kind]}
       </p>
     );
   }
 
   return (
-    <form data-ttr-skip ref={formRef} onSubmit={onSubmit} noValidate className={`mt-5 space-y-[14px] text-left font-sans ${dark ? "text-white" : "text-ink"}`}>
+    <form data-ttr-skip ref={formRef} onSubmit={onSubmit} noValidate className={`mt-6 space-y-4 text-left font-sans ${dark ? "text-white" : "text-ink"}`}>
       {fields.map((f) => {
         const id = `${uid}-${f.name}`;
         const bad = !!errors[f.name];
         const describedBy = bad ? `${id}-err` : undefined;
         return (
           <div key={f.name}>
-            <label htmlFor={id} className={showLabels ? "mb-[6px] block text-[14px] font-medium" : "sr-only"}>
+            <label htmlFor={id} className={showLabels ? "mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em]" : "sr-only"}>
               {f.label}
               {f.required ? <span aria-hidden="true">{showLabels ? " *" : ""}</span> : null}
               {f.required ? <span className="sr-only"> (required)</span> : null}
@@ -182,7 +187,20 @@ export function LeadForm({
                 aria-invalid={bad || undefined}
                 aria-describedby={describedBy}
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                className="block w-full text-[14px] file:mr-3 file:rounded-[3px] file:border file:border-[#d1d5db] file:bg-white file:px-3 file:py-1.5 file:text-[13px]"
+                className="block w-full rounded-xl border border-dashed border-line bg-paper p-3 text-[14px] text-body file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-[11px] file:font-bold file:uppercase file:tracking-[0.16em] file:text-paper"
+              />
+            ) : f.type === "textarea" ? (
+              <textarea
+                id={id}
+                name={f.name}
+                rows={3}
+                maxLength={2000}
+                placeholder={f.label}
+                value={values[f.name] ?? ""}
+                aria-invalid={bad || undefined}
+                aria-describedby={describedBy}
+                onChange={(e) => setValues((s) => ({ ...s, [f.name]: e.target.value }))}
+                className={`${inputCls(bad)} min-h-[96px] resize-y`}
               />
             ) : (
               <input
@@ -208,7 +226,7 @@ export function LeadForm({
       })}
 
       <div>
-        <label htmlFor={`${uid}-consent`} className={`flex cursor-pointer items-start gap-3 text-[13px] leading-[1.5] ${dark ? "text-white/85" : "text-ink/85"}`}>
+        <label htmlFor={`${uid}-consent`} className={`flex cursor-pointer items-start gap-3 text-[12.5px] leading-[1.55] ${dark ? "text-white/60" : "text-muted"}`}>
           <input
             id={`${uid}-consent`}
             type="checkbox"
@@ -219,7 +237,7 @@ export function LeadForm({
             }}
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? `${uid}-consent-err` : undefined}
-            className="mt-[3px] h-[16px] w-[16px] shrink-0 accent-[#bb6e3d]"
+            className="mt-[2px] h-4 w-4 shrink-0 accent-[#151a22]"
           />
           <span>{consentText}</span>
         </label>
@@ -245,7 +263,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="block w-full rounded-[3px] bg-copper px-5 py-[12px] text-[14px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-90 disabled:opacity-70"
+        className={`btn ${dark ? "" : "btn-dark"} w-full !py-4 disabled:opacity-70`}
       >
         {status === "sending" ? "Sending…" : submitLabel}
       </button>

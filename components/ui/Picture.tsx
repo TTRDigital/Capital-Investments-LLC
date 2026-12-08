@@ -27,7 +27,7 @@ export function Picture({
 }) {
   if (!img?.src) return null;
   const loading = priority || eager ? ("eager" as const) : ("lazy" as const);
-  const common = { src: img.src, alt: img.alt ?? "", sizes, className, ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
+  const common = { src: img.src, alt: img.alt ?? "", sizes, className, quality: 82, ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
   if (fill || !img.width || !img.height) return <Image {...common} alt={common.alt} fill />;
   return <Image {...common} alt={common.alt} width={img.width} height={img.height} />;
 }

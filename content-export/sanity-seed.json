@@ -14,10 +14,10 @@
         "key": "tysons",
         "name": "Tysons Corner, VA",
         "label": "Tysons, VA",
-        "address": "8230 Old Courthouse Rd. Suite 110 Vienna, VA. 22182",
-        "longAddress": "Tysons Corner, VA. Office 8230 Old Courthouse Rd. Suite 110 Vienna, VA. 22182",
+        "address": "8230 Old Courthouse Rd. Suite 460 Vienna, VA. 22182",
+        "longAddress": "Tysons Corner, VA. Office 8230 Old Courthouse Rd. Suite 460 Vienna, VA. 22182",
         "phone": "(571) 540-8688",
-        "mapQuery": "8230 Old Courthouse Rd. Suite 110 Vienna, VA. 22182",
+        "mapQuery": "8230 Old Courthouse Rd. Suite 460 Vienna, VA. 22182",
         "image": {
           "_type": "altImage",
           "alt": "Courthouse Center sign listing Capital Investment LLC at the Tysons, VA office",
@@ -8044,6 +8044,213 @@
     }
   },
   {
+    "_id": "page-about-us",
+    "_type": "page",
+    "path": "/about-us/",
+    "title": "About Us",
+    "group": "company",
+    "order": 24,
+    "sections": [
+      {
+        "_key": "kji",
+        "_type": "hero",
+        "heading": "About *Capital Investment LLC*",
+        "image": {
+          "_type": "altImage",
+          "alt": "The Capital Investment LLC team",
+          "asset": {
+            "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/group-photo-wide.webp"
+          }
+        },
+        "breadcrumbs": true
+      },
+      {
+        "_key": "kjj",
+        "_type": "intro",
+        "variant": "about",
+        "heading": "Your Trusted Partner in *Commercial Real Estate*",
+        "text": [
+          "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
+          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
+          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+        ],
+        "image": {
+          "_type": "altImage",
+          "alt": "Capital Investment LLC advisors reviewing a transaction at a desk",
+          "asset": {
+            "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/events/desk-review.webp"
+          }
+        },
+        "imageSide": "right",
+        "button": {
+          "label": "Let's Chat",
+          "href": "#chat"
+        }
+      },
+      {
+        "_key": "kjk",
+        "_type": "founder",
+        "eyebrow": "Our Founder",
+        "name": "Reza Sabaii, Esq.",
+        "role": "Founder & President · Principal Broker",
+        "text": [
+          "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+          "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
+          "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate."
+        ],
+        "quote": "Partner with Reza Sabaii, Esq. for unparalleled expertise and a proactive approach to your commercial real estate needs.",
+        "image": {
+          "_type": "altImage",
+          "alt": "Reza Sabaii, Principal Broker at Capital Investment LLC",
+          "asset": {
+            "_sanityAsset": "image@https://www.capitalinvestmentllc.com/images/team/reza-sabaii.webp"
+          }
+        },
+        "button": {
+          "label": "View Reza’s Profile",
+          "href": "/team/reza-sabaii-esq/"
+        }
+      },
+      {
+        "_key": "kjq",
+        "_type": "slider",
+        "variant": "process",
+        "heading": "The Benefits of Working With *Capital Investment*",
+        "text": [
+          "At Capital Investment, we offer a range of unique advantages that set us apart in the commercial real estate market. Our team serves commercial real estate needs across Washington DC, Virginia, Maryland, and Miami, FL, with precision:"
+        ],
+        "icon": true,
+        "items": [
+          {
+            "_key": "kjl",
+            "_type": "item",
+            "title": "10 Years of Local Expertise",
+            "text": [
+              "With over ten years of commercial real estate experience, we bring local market knowledge to every transaction, helping clients secure the best deals in the DC, Virginia, Maryland, and Miami commercial real estate markets."
+            ]
+          },
+          {
+            "_key": "kjm",
+            "_type": "item",
+            "title": "Attorney-Owned Advantage",
+            "text": [
+              "Led by Attorney Reza Sabaii, we handle all legal document reviews in-house, saving clients time and reducing legal fees that are often outsourced by other firms."
+            ]
+          },
+          {
+            "_key": "kjn",
+            "_type": "item",
+            "title": "Exclusive Off-Market Opportunities",
+            "text": [
+              "Thanks to our extensive network, we provide access to off-market properties that other firms can’t offer, giving our clients an edge in finding hidden opportunities."
+            ]
+          },
+          {
+            "_key": "kjo",
+            "_type": "item",
+            "title": "Partnerships with Landlords",
+            "text": [
+              "As property managers for numerous landlords, we have exclusive access to properties before they hit the market, ensuring clients get the first look at prime opportunities for buying or leasing."
+            ]
+          },
+          {
+            "_key": "kjp",
+            "_type": "item",
+            "title": "Local Offices and Staff",
+            "text": [
+              "With offices and dedicated teams in South Florida, D.C., Virginia, and Maryland, we offer personalized, in-person service, delivering exceptional support tailored to your needs."
+            ]
+          }
+        ],
+        "hFont": "serif"
+      },
+      {
+        "_key": "kjw",
+        "_type": "cardGrid",
+        "heading": "What We *Do*",
+        "text": [
+          "Five commercial real estate services for investors, businesses, and property owners in Washington DC, Virginia, Maryland, and Miami, FL."
+        ],
+        "items": [
+          {
+            "_key": "kjr",
+            "_type": "item",
+            "title": "Investment Sales & Acquisitions for Local and Foreign Investors",
+            "text": [
+              "Capital Investment LLC specializes in helping local and foreign investors buy and sell commercial properties. With deep market knowledge and a strategic approach, we provide tailored solutions that maximize investment returns, ensuring a smooth process from acquisition to sale across U.S. markets."
+            ],
+            "href": "/services/investment-sales-and-acquisition-services/"
+          },
+          {
+            "_key": "kjs",
+            "_type": "item",
+            "title": "Commercial Real Estate Valuation & Consultation",
+            "text": [
+              "Our expert team delivers precise commercial real estate valuations and consultation services. Using comprehensive market analysis, we guide investors in making informed decisions, offering insights into property value, market conditions, and investment potential to enhance profitability and mitigate risks."
+            ],
+            "href": "/services/valuation-consultation/"
+          },
+          {
+            "_key": "kjt",
+            "_type": "item",
+            "title": "Landlord & Tenant Representation",
+            "text": [
+              "Capital Investment LLC provides dedicated landlord and tenant representation services. Our team advocates for your best interests, negotiating lease agreements, resolving disputes, and ensuring optimal terms for both parties. Whether leasing, renegotiating, or managing relationships, we prioritize your goals with a collaborative approach."
+            ],
+            "href": "/services/landlord-and-tenant-representation/"
+          },
+          {
+            "_key": "kju",
+            "_type": "item",
+            "title": "Commercial Property Management",
+            "text": [
+              "We offer comprehensive commercial property management services that ensure your property is well-maintained and profitable. From daily operations to financial management, our team handles tenant relations, maintenance, and asset performance to help property owners achieve long-term success and maximize their investments."
+            ],
+            "href": "/services/property-management/"
+          },
+          {
+            "_key": "kjv",
+            "_type": "item",
+            "title": "Development & Project Management",
+            "text": [
+              "Our development and project management services are designed to bring your commercial real estate visions to life. From planning and permitting to construction oversight, Capital Investment LLC ensures every project is completed on time, within budget, and aligned with your strategic goals for growth and development."
+            ],
+            "href": "/services/development-services-and-project-management/"
+          }
+        ]
+      },
+      {
+        "_key": "kjx",
+        "_type": "officeCards",
+        "eyebrow": "Our Offices",
+        "heading": "Serving You Where You Need Us Most",
+        "offices": [
+          "tysons",
+          "dc",
+          "miami",
+          "bethesda"
+        ]
+      },
+      {
+        "_key": "kjy",
+        "_type": "cta",
+        "heading": "Ready to Work With *Capital Investment LLC?*",
+        "text": [
+          "Leave your name, email and phone number and ask to be contacted about your property or investment."
+        ],
+        "button": {
+          "label": "Let's Chat",
+          "href": "#chat"
+        }
+      }
+    ],
+    "seo": {
+      "_type": "seo",
+      "title": "About Us | Capital Investment LLC",
+      "description": "Capital Investment LLC was founded by Attorney Reza Sabaii in 2014. Commercial real estate sales, acquisitions, valuations, property management and development in DC, Virginia, Maryland and Miami."
+    }
+  },
+  {
     "_id": "page-our-team",
     "_type": "page",
     "path": "/our-team/",
@@ -8052,7 +8259,7 @@
     "order": 25,
     "sections": [
       {
-        "_key": "kji",
+        "_key": "kjz",
         "_type": "hero",
         "heading": "Our Team at Capital Investment LLC",
         "image": {
@@ -8068,7 +8275,7 @@
         "position": "top"
       },
       {
-        "_key": "kjj",
+        "_key": "kk0",
         "_type": "teamGrid",
         "heading": "Our Team"
       }
@@ -8088,7 +8295,7 @@
     "order": 26,
     "sections": [
       {
-        "_key": "kjk",
+        "_key": "kk1",
         "_type": "hero",
         "heading": "Careers",
         "image": {
@@ -8104,7 +8311,7 @@
         "position": "top"
       },
       {
-        "_key": "kjn",
+        "_key": "kk4",
         "_type": "careers",
         "text": [
           "Capital Investment LLC looks to bring on agents who have earned the expertise to advise clients on commercial real estate and ways to maximize real estate investments. A combination of education, experience, and instinct is our priority. A record of over-delivering usually sets our principal candidates apart from the crowd. We offer our agents the opportunity to build upon their commercial real estate experience on a team with a reputation for stellar performance and results. A true passion for helping clients invest wisely and advocating for them in conversations with lenders, investors, property managers, and other parties is not easy to find. If this describes your disposition and experience, we anticipate hearing from you."
@@ -8112,13 +8319,13 @@
         "heading": "Current Openings:",
         "openings": [
           {
-            "_key": "kjl",
+            "_key": "kk2",
             "_type": "link",
             "label": "Commercial Real Estate Agent Job Description - Brickell, Miami, Florida",
             "href": "/careers-in-miami-fl/"
           },
           {
-            "_key": "kjm",
+            "_key": "kk3",
             "_type": "link",
             "label": "Commercial Real Estate Agent Job Description - Tysons, Virginia",
             "href": "/careers-in-washington-dc-metro/"
@@ -8141,7 +8348,7 @@
     "order": 27,
     "sections": [
       {
-        "_key": "kjo",
+        "_key": "kk5",
         "_type": "hero",
         "heading": "Careers In Miami FL",
         "image": {
@@ -8157,12 +8364,12 @@
         "position": "top"
       },
       {
-        "_key": "kjq",
+        "_key": "kk7",
         "_type": "jobs",
         "heading": "Current Openings:",
         "jobs": [
           {
-            "_key": "kjp",
+            "_key": "kk6",
             "_type": "job",
             "title": "Commercial Real Estate Agent Job Description - Brickell, Miami, Florida",
             "body": [
@@ -8213,7 +8420,7 @@
     "order": 28,
     "sections": [
       {
-        "_key": "kjr",
+        "_key": "kk8",
         "_type": "hero",
         "heading": "Careers In Washington, DC Metro",
         "image": {
@@ -8229,12 +8436,12 @@
         "position": "center"
       },
       {
-        "_key": "kjt",
+        "_key": "kka",
         "_type": "jobs",
         "heading": "Current Openings:",
         "jobs": [
           {
-            "_key": "kjs",
+            "_key": "kk9",
             "_type": "job",
             "title": "Commercial Real Estate Agent Job Description - Tysons, Virginia",
             "body": [
@@ -8285,7 +8492,7 @@
     "order": 29,
     "sections": [
       {
-        "_key": "kju",
+        "_key": "kkb",
         "_type": "hero",
         "heading": "Contact Us",
         "image": {
@@ -8299,7 +8506,7 @@
         "position": "center"
       },
       {
-        "_key": "kjv",
+        "_key": "kkc",
         "_type": "contactForm"
       }
     ],
@@ -8318,7 +8525,7 @@
     "order": 30,
     "sections": [
       {
-        "_key": "kjw",
+        "_key": "kkd",
         "_type": "hero",
         "heading": "Sitemap",
         "image": {
@@ -8334,7 +8541,7 @@
         "position": "top"
       },
       {
-        "_key": "kjx",
+        "_key": "kke",
         "_type": "sitemapList",
         "heading": "Pages"
       }
@@ -8354,7 +8561,7 @@
     "order": 31,
     "sections": [
       {
-        "_key": "kjy",
+        "_key": "kkf",
         "_type": "legal",
         "heading": "Privacy Policy for Capital Investment LLC",
         "body": [
@@ -8408,7 +8615,7 @@
     "order": 32,
     "sections": [
       {
-        "_key": "kjz",
+        "_key": "kkg",
         "_type": "legal",
         "heading": "Terms of Service",
         "body": [

@@ -8,6 +8,12 @@ export const images = {
     "width": 395,
     "height": 72
   },
+  "logoInk": {
+    "src": "/images/brand/logo-ink.webp",
+    "alt": "Capital Investment LLC, Commercial Real Estate Advisors",
+    "width": 790,
+    "height": 144
+  },
   "logoDark": {
     "src": "/images/brand/logo-dark.webp",
     "alt": "Capital Investment LLC, Commercial Real Estate Advisors",
@@ -17,8 +23,8 @@ export const images = {
   "logoMark": {
     "src": "/images/brand/logo-mark.webp",
     "alt": "Capital Investment LLC logo mark",
-    "width": 72,
-    "height": 72
+    "width": 288,
+    "height": 288
   },
   "footerBg": {
     "src": "/images/brand/footer-bg.webp",

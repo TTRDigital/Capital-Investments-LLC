@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type {
   ArticleSection,
   CardGridSection,
@@ -13,58 +14,52 @@ import type {
   WhyListSection,
 } from "@/lib/types";
 import Link from "next/link";
-import { images } from "@/lib/data/images";
 import { Picture } from "@/components/ui/Picture";
-import { Inline, Rich } from "@/components/ui/Rich";
-import { Check, DotCircle, DoubleChevron } from "@/components/ui/Icons";
-import { Body, PillButton, Reveal, Title, cols } from "@/components/sections/parts";
+import { Inline, Rich, plain } from "@/components/ui/Rich";
+import { ACCENT, Body, CheckMark, PillButton, Reveal, Rule, Section, SectionHeader, Title } from "@/components/sections/parts";
+import { IndexList, ListLayout } from "@/components/sections/IndexList";
+
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /* ---------- Page banner ---------- */
 
-export function Hero({
-  s,
-  crumbs,
-  headingTag: H = "h1",
-  homeShade = false,
-}: {
-  s: HeroSection;
-  crumbs?: { label: string; href?: string }[];
-  headingTag?: "h1" | "p";
-  /** The home hero's dark shade (black gradient at 70%) instead of the flat overlay. */
-  homeShade?: boolean;
-}) {
-  const left = s.align === "left";
+export function Hero({ s, crumbs, headingTag: H = "h1" }: { s: HeroSection; crumbs?: { label: string; href?: string }[]; headingTag?: "h1" | "p" }) {
   const pos = s.position === "top" ? "object-top" : s.position === "bottom" ? "object-bottom" : "object-center";
+  const showCrumbs = s.breadcrumbs && !!crumbs?.length;
+  // The heading sits on the page, the photo below it with nothing on top.
   return (
-    <section className="relative isolate flex min-h-[500px] items-end overflow-hidden rounded-b-[24px] bg-night">
-      {s.image ? <Picture img={s.image} fill priority sizes="100vw" className={`-z-20 object-cover ${pos}`} /> : null}
-      {homeShade ? (
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#000000b5_50%)] opacity-70" aria-hidden="true" />
-      ) : (
-        <div className="absolute inset-0 -z-10 bg-black" style={{ opacity: s.overlay ?? 0.4 }} aria-hidden="true" />
-      )}
-      <div className={`container-box w-full pb-[100px] pt-[130px] ${left ? "text-left" : "text-center"}`}>
-        <H className={`font-serif font-bold text-white ${left ? "text-[28px] uppercase leading-[1.4] md:text-[40px]" : "text-[32px] leading-[1.4] md:text-[56px] md:leading-[1.3]"}`}>
-          <Inline text={s.heading} accentClass="" />
-        </H>
-        {s.breadcrumbs && crumbs?.length ? (
-          <nav aria-label="Breadcrumb" className="mt-[10px] font-sans text-[16px] font-medium text-white">
-            <ol className="flex flex-wrap items-center gap-x-[10px]">
-              {crumbs.map((c, i) => (
-                <li key={i} className="flex items-center gap-[10px]">
-                  {i > 0 ? <span aria-hidden="true">/</span> : null}
+    <section className="bg-paper pt-10 md:pt-16">
+      <div className="container-box">
+        {showCrumbs ? (
+          <nav aria-label="Breadcrumb" className="caps mb-8 text-muted">
+            <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {crumbs!.map((c, i) => (
+                <li key={i} className="flex items-center gap-3">
+                  {i > 0 ? <span aria-hidden="true" className="h-px w-5 bg-line" /> : null}
                   {c.href ? (
-                    <Link href={c.href} className="hover:text-copper">
+                    <Link href={c.href} className="transition-colors hover:text-copper">
                       {c.label}
                     </Link>
                   ) : (
-                    <span aria-current="page">{c.label}</span>
+                    <span aria-current="page" className="text-copper">
+                      {c.label}
+                    </span>
                   )}
                 </li>
               ))}
             </ol>
           </nav>
         ) : null}
+        <H className="h-page max-w-[1000px] text-ink">
+          <Inline text={s.heading} accentClass="italic text-copper" />
+        </H>
+        {s.image ? (
+          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[24px] sm:aspect-[16/9] md:mt-14 lg:aspect-[21/8] lg:rounded-[28px]">
+            <Picture img={s.image} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className={`object-cover ${pos}`} />
+          </div>
+        ) : (
+          <Rule className="mt-8 text-copper" />
+        )}
       </div>
     </section>
   );
@@ -74,157 +69,97 @@ export function Hero({
 
 export function Intro({ s }: { s: IntroSection }) {
   const imgLeft = s.imageSide === "left";
-  const about = s.variant === "about";
   return (
-    <section className={about ? "py-[50px] md:py-[10px]" : "pt-[50px] md:pt-[100px]"}>
-      <div className={`container-box grid items-center gap-[20px] ${about ? "md:grid-cols-2 md:gap-[20px] md:px-[60px]" : imgLeft ? "md:grid-cols-[590fr_608fr] md:gap-[80px]" : "md:grid-cols-[608fr_590fr] md:gap-[80px]"}`}>
-        <Reveal className={`flex flex-col ${imgLeft ? "md:order-2" : ""} ${about ? "md:pr-[40px]" : ""}`}>
-          <Title
-            text={s.heading}
-            as="h2"
-            font={s.hFont}
-            accent={s.hAccent}
-            size="intro"
-            align="left"
-            className={about ? "!text-left !text-[26px] md:!text-[44px] md:capitalize" : ""}
-          />
-          {s.subheading ? <p className="mt-[10px] text-center font-serif text-[20px] font-bold text-copper md:text-left md:text-[24px]">{s.subheading}</p> : null}
-          <div className={`mt-[20px] md:hidden ${about ? "order-last" : ""}`}>
-            <Picture img={s.image} sizes="100vw" className="h-auto w-full rounded-[20px]" />
-          </div>
-          <Body
-            paras={s.text}
-            align="left"
-            className={`mt-[20px] ${about ? "!text-left text-[17px] font-medium leading-[1.65] text-black md:text-[24px]" : s.hFont === "sans" ? "text-[14px] leading-[2.7] text-ink/70 md:text-[15px] md:leading-[2.1]" : "text-[14px] leading-[1.75] text-ink md:text-[15px] md:leading-[1.65]"}`}
-          />
+    <Section>
+      <div className="container-box grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-28">
+        <Reveal className={imgLeft ? "md:order-2" : ""}>
+          <Title text={s.heading} align="left" />
+          {s.subheading ? <p className="mt-4 font-serif text-[22px] italic leading-snug text-copper md:text-[26px]">{s.subheading}</p> : null}
+          <Rule className="mt-8 text-copper" />
+          <Body paras={s.text} className={`mt-8 ${s.variant === "about" ? "lead" : "text-[16px]"}`} />
           {s.button ? (
-            <div className="mt-[20px] text-center md:text-left">
+            <div className="mt-10">
               <PillButton link={s.button} />
             </div>
           ) : null}
         </Reveal>
-        <Reveal className={`hidden md:block ${imgLeft ? "md:order-1" : ""}`}>
-          <Picture img={s.image} sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full" />
+        <Reveal className={`relative ${imgLeft ? "md:order-1" : ""}`}>
+          <Picture img={s.image} sizes="(min-width: 768px) 50vw, 100vw" className="relative h-auto w-full rounded-[24px] shadow-lift" />
         </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }
-
-/* ---------- Card used by panels and grids ---------- */
 
 function ItemText({ text, className = "" }: { text: string[]; className?: string }) {
-  return <Rich paras={text} className={className} listClass="list-disc pl-[18px] font-system text-[14.6px] leading-[1.65] text-slate" />;
+  return <Rich paras={text} className={`text-[15px] leading-[1.75] text-body ${className}`} />;
 }
 
-function CardBox({ it, icon, tone = "cream" }: { it: Item; icon?: "dot" | "check" | "none"; tone?: "cream" | "white" }) {
-  return (
-    <div className={`h-full rounded-[10px] p-[20px] md:p-[25px] ${tone === "cream" ? "bg-cream-2" : "bg-white shadow-card"}`}>
-      <h3 className="flex items-start gap-[10px] font-roboto text-[18px] font-semibold capitalize leading-[1.3] text-black md:text-[19px]">
-        {icon === "dot" ? <DotCircle className="mt-[3px] h-[16px] w-[16px] shrink-0 text-copper" /> : null}
-        {icon === "check" ? <Check className="mt-[3px] h-[14px] w-[14px] shrink-0 text-copper" /> : null}
-        <span>{it.href ? <Link href={it.href} className="hover:text-copper">{it.title}</Link> : <Inline text={it.title} />}</span>
-      </h3>
-      <ItemText text={it.text} className={`mt-[12px] font-sans text-[13px] leading-[1.77] text-black ${icon === "dot" ? "md:pl-[26px]" : ""}`} />
-    </div>
-  );
-}
-
-/* ---------- Boxed panel: heading, text, photo, card grid ---------- */
+/* ---------- Panel: heading, text and photo on the left, the opening list on the right ---------- */
 
 export function Panel({ s }: { s: PanelSection }) {
   return (
-    <section className="px-[10px] py-[30px] md:px-[50px] md:py-[50px]">
-      <Reveal className="mx-auto max-w-[1340px] rounded-[20px] bg-white px-[10px] py-[30px] shadow-panel md:px-[60px] md:py-[60px]">
-        {s.icon ? <Picture img={images.logoMark} sizes="72px" className="mx-auto mb-[20px] h-[72px] w-[72px]" /> : null}
-        <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="section" />
-        <Body paras={s.text} className="mx-auto mt-[20px] max-w-[920px] text-[14px] leading-[2] text-ink md:text-[16px] md:leading-[1.75]" />
-        {s.image ? (
-          <div className="mt-[30px] overflow-hidden rounded-[20px] border border-black/[0.06]">
-            <Picture img={s.image} sizes="(min-width: 1440px) 1220px, 100vw" className="h-auto w-full" />
-          </div>
-        ) : null}
-        {s.subheading ? <h3 className="mt-[30px] text-center font-serif text-[26px] font-bold text-copper md:text-[36px]">{s.subheading}</h3> : null}
-        <ul className={`mt-[30px] grid gap-[15px] px-[10px] md:gap-[20px] md:px-0 ${cols(s.columns, s.items.length)}`}>
-          {s.items.map((it, i) => (
-            <li key={i}>
-              <CardBox it={it} />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </section>
+    <Section tone="sand">
+      <ListLayout heading={s.heading} text={s.text} image={s.image} icon={s.icon}>
+        {s.subheading ? <h3 className="mb-6 font-serif text-[24px] font-normal leading-snug text-ink md:text-[28px]">{s.subheading}</h3> : null}
+        <IndexList items={s.items} name={`panel-${s._key ?? "x"}`} />
+      </ListLayout>
+    </Section>
   );
 }
 
-/* ---------- Cards with a heading (location pages) ---------- */
+/* ---------- Heading and list (location pages) ---------- */
 
 export function CardGrid({ s }: { s: CardGridSection }) {
-  const n = s.columns ?? (s.items.length === 4 || s.items.length === 2 ? 2 : 3);
-  // Two short cards sit centred; two cards with longer text use the full width (as on the old pages).
-  const narrow = n === 2 && s.items.every((it) => it.text.join(" ").length < 90);
   return (
-    <section className="py-[40px] md:py-[50px]">
-      <div className="container-box">
-        <Reveal>
-          <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="section" />
-          <Body paras={s.text} className="mx-auto mt-[20px] max-w-[1040px] text-[14px] leading-[2] text-black/50 md:text-[15px]" />
-        </Reveal>
-        <ul className={`mx-auto mt-[30px] grid justify-center gap-[15px] md:gap-[20px] ${n === 2 ? (narrow ? "max-w-[580px] md:grid-cols-2" : "md:grid-cols-2") : cols(n, s.items.length)}`}>
-          {s.items.map((it, i) => (
-            <Reveal as="li" key={i}>
-              <CardBox it={it} icon="dot" />
-            </Reveal>
-          ))}
-        </ul>
-        {s.button ? (
-          <div className="mt-[30px] text-center">
-            <PillButton link={s.button} />
-          </div>
-        ) : null}
-      </div>
-    </section>
+    <Section>
+      <ListLayout heading={s.heading} text={s.text} button={s.button}>
+        <IndexList items={s.items} name={`grid-${s._key ?? "x"}`} />
+      </ListLayout>
+    </Section>
   );
 }
 
-/* ---------- Call to action box ---------- */
+/* ---------- Call to action: a dark banner ---------- */
 
 export function Cta({ s }: { s: CtaSection }) {
+  const caps = plain(s.heading).length <= 34;
   return (
-    <section className="px-[10px] py-[50px] md:px-[50px]">
-      <Reveal className="mx-auto max-w-[1340px] rounded-[20px] bg-cream-2 px-[20px] pb-[30px] pt-[50px] md:p-[40px]">
-        <div className="relative overflow-hidden rounded-[20px] bg-white px-[15px] py-[40px] shadow-[0_0_30px_0_rgb(209_209_209/0.2)] md:px-[120px] md:py-[63px] lg:px-[189px]">
-          <div className="pointer-events-none absolute inset-0 hidden bg-contain bg-center bg-no-repeat md:block" style={{ backgroundImage: `url(${images.ctaShapes.src})` }} aria-hidden="true" />
-          <div className="relative">
-            <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="intro" className="md:!text-[36px]" />
-            <Body paras={s.text} className="mx-auto mt-[20px] max-w-[790px] text-[14px] leading-[1.9] text-black md:text-[14px]" />
-            <div className="mt-[20px] text-center">
+    <Section>
+      <div className="container-box">
+        <Reveal className="relative isolate overflow-hidden rounded-[28px] bg-ink px-7 py-14 md:px-16 md:py-20">
+          <div className="pointer-events-none absolute -right-32 -top-40 -z-10 h-[460px] w-[460px] rounded-full bg-bronze/30 blur-[110px]" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-48 left-1/4 -z-10 h-[380px] w-[380px] rounded-full bg-[#3a4a63]/40 blur-[110px]" aria-hidden="true" />
+          <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,8fr)_auto] lg:gap-16">
+            <div className="max-w-[780px]">
+              <h2 className={`h-section text-paper ${caps ? "h-caps" : ""}`}>
+                <Inline text={s.heading} accentClass="italic text-gold" />
+              </h2>
+              <Rich paras={s.text} className="lead mt-6 text-white/70" />
+            </div>
+            <div>
               <PillButton link={s.button} />
             </div>
           </div>
-        </div>
-      </Reveal>
-    </section>
+        </Reveal>
+      </div>
+    </Section>
   );
 }
 
-/* ---------- Long-form text (the old pages' plain content blocks) ---------- */
+/* ---------- Long-form text ---------- */
 
 export function Article({ s }: { s: ArticleSection }) {
   return (
-    <section className="py-[40px] md:py-[50px]">
+    <Section>
       <Reveal className="container-box">
-        <h2 className="font-sans text-[24px] font-semibold leading-[1.3] text-[#5fa8d3] md:text-[28px]">
-          <Inline text={s.heading} />
-        </h2>
-        <Rich
-          paras={s.body}
-          className="mt-[20px] font-sans text-[14px] leading-[1.75] text-black/80"
-          headingClass="!mt-[25px] text-[18px] font-semibold text-black md:text-[20px]"
-          listClass="list-disc pl-[20px]"
-        />
+        <div className="mx-auto max-w-[820px]">
+          <Title text={s.heading} align="left" size="sub" />
+          <Rule className="mt-7 text-copper" />
+          <Rich paras={s.body} className="mt-8 text-[16px] leading-[1.85] text-body" />
+        </div>
       </Reveal>
-    </section>
+    </Section>
   );
 }
 
@@ -232,124 +167,128 @@ export function Article({ s }: { s: ArticleSection }) {
 
 export function Steps({ s }: { s: StepsSection }) {
   return (
-    <section className="bg-cream py-[50px]">
+    <Section tone="sand">
       <div className="container-box">
-        <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="intro" />
-        <ul className="mx-auto mt-[40px] grid max-w-[1100px] gap-[30px] md:grid-cols-3">
+        <SectionHeader heading={s.heading} text={s.text} />
+        <ol className="mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
           {s.items.map((it, i) => (
-            <Reveal as="li" key={i} className="text-center">
-              {it.icon ? <Picture img={it.icon} sizes="80px" className="mx-auto h-[60px] w-auto" /> : null}
-              <h3 className="mt-[15px] font-roboto text-[20px] font-bold leading-[1.3] text-black">{it.title}</h3>
-              <ItemText text={it.text} className="mx-auto mt-[12px] max-w-[300px] font-sans text-[13px] leading-[1.77] text-black/70" />
+            <Reveal as="li" key={i} className="card relative p-8">
+              <span className="caps absolute right-7 top-7 text-muted" aria-hidden="true">
+                {num(i)}
+              </span>
+              {it.icon ? <Picture img={it.icon} sizes="80px" className="h-14 w-auto" /> : null}
+              <h3 className="h-card mt-7">{it.title}</h3>
+              <ItemText text={it.text} className="mt-3" />
             </Reveal>
           ))}
-        </ul>
+        </ol>
       </div>
-    </section>
+    </Section>
   );
 }
 
-/* ---------- Photo + text on a cream band, cards below ---------- */
+/* ---------- Photo + text, list beside ---------- */
 
 export function ImageCards({ s }: { s: ImageCardsSection }) {
   return (
-    <section className="bg-cream-2 py-[40px] md:py-[50px]">
-      <div className="container-box">
-        <Reveal className="grid items-center gap-[20px] md:grid-cols-2 md:gap-[40px]">
-          <div className={s.imageSide === "right" ? "md:order-2" : ""}>
-            <Picture img={s.image} sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full rounded-[21px]" />
-          </div>
-          <div>
-            <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="intro" align="left" />
-            <Body paras={s.text} align="left" className="mt-[20px] text-[14px] leading-[1.9] text-black md:text-[15px]" />
-          </div>
-        </Reveal>
-        <ul className={`mt-[30px] grid gap-[15px] md:gap-[20px] ${cols(undefined, s.items.length)}`}>
-          {s.items.map((it, i) => (
-            <Reveal as="li" key={i}>
-              <div className="h-full rounded-[10px] bg-white p-[20px] shadow-[0_0_10px_rgb(0_0_0/0.06)] md:p-[30px]">
-                <h3 className="font-sans text-[18px] font-bold leading-[1.3] text-ink md:text-[20px]">
-                  <Inline text={it.title} />
-                </h3>
-                <ItemText text={it.text} className="mt-[15px] font-sans text-[13px] leading-[1.77] text-black" />
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <Section tone="sand">
+      <ListLayout heading={s.heading} text={s.text} image={s.image}>
+        <IndexList items={s.items} name={`cards-${s._key ?? "x"}`} />
+      </ListLayout>
+    </Section>
   );
 }
 
-/* ---------- Why us: text + photo, list of reasons ---------- */
+/* ---------- Why us: a photo panel with the reasons in a frosted glass card ---------- */
 
 export function WhyList({ s }: { s: WhyListSection }) {
   return (
-    <section className="py-[20px] md:px-[50px] md:py-[20px]">
-      <Reveal className="mx-auto grid max-w-[1340px] gap-[20px] rounded-[20px] px-[20px] py-[30px] shadow-[7px_14px_34px_0_rgb(209_209_209/0.25)] md:grid-cols-2 md:gap-[20px] md:px-[35px] md:py-[50px]">
-        <div>
-          <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="intro" align="left" className="md:!text-[33px]" />
-          <Body paras={s.text} align="left" className="mt-[20px] text-[15px] leading-[1.67] text-black/70 md:text-[18px] md:leading-[1.78]" />
-          <Picture img={s.image} sizes="(min-width: 768px) 45vw, 100vw" className="mt-[20px] h-auto w-full" />
-        </div>
-        <div className="rounded-[16px] bg-cream-2 px-[15px] py-[15px] md:px-[35px] md:py-[30px]">
-          {s.listHeading ? <Title text={s.listHeading} as="h3" font={s.hFont} size="intro" className="!text-[18px] md:!text-[32px]" /> : null}
-          <ul className="mt-[25px] space-y-[15px]">
-            {s.items.map((it, i) => (
-              <li key={i} className="flex gap-[15px] rounded-[10px] bg-white p-[15px] md:p-[20px]">
-                <DoubleChevron className="mt-[4px] h-[18px] w-[18px] shrink-0 text-[#d9b49b]" />
-                <div>
-                  <h4 className="font-sans text-[17px] font-bold leading-[1.5] text-black md:text-[18px]">
-                    <Inline text={it.title} />
-                  </h4>
-                  <ItemText text={it.text} className="mt-[8px] font-sans text-[15px] leading-[1.55] text-black/60 md:text-[13px] md:leading-[1.77]" />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
-    </section>
+    <Section>
+      <div className="container-box">
+        <Reveal className="relative isolate overflow-hidden rounded-[28px] bg-ink shadow-lift">
+          {/* Phones: the photo is a band on top (a full-height background would crop and blur it). Desktop: background. */}
+          {s.image ? (
+            <div className="relative aspect-[16/10] lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto">
+              <Picture img={s.image} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent lg:hidden" aria-hidden="true" />
+            </div>
+          ) : null}
+          <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgb(16_21_29/0.9)_0%,rgb(16_21_29/0.66)_48%,rgb(16_21_29/0.4)_100%)] lg:block" aria-hidden="true" />
+          <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:p-16">
+            <div className="lg:self-center">
+              <Rule className="mb-8 text-gold" />
+              <h2 className="h-section text-paper">
+                <Inline text={s.heading} accentClass="italic text-gold" />
+              </h2>
+              <Rich paras={s.text} className="lead mt-6 text-white/75" />
+            </div>
+            <div className="glass p-6 md:px-9 md:pb-4 md:pt-9">
+              {s.listHeading ? (
+                <h3 className="caps text-gold">
+                  <Inline text={s.listHeading} accentClass="" />
+                </h3>
+              ) : null}
+              <IndexList items={s.items} name={`why-${s._key ?? "x"}`} dark className={s.listHeading ? "mt-4" : ""} />
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
   );
 }
 
-/* ---------- Alternating rows: text + boxed points, photo ---------- */
+/* ---------- Alternating rows: text + points, photo ---------- */
+
+function PointList({ items }: { items: Item[] }) {
+  return (
+    <ul className="mt-8 divide-y divide-line border-y border-line">
+      {items.map((it, j) => (
+        <li
+          key={j}
+          style={{ "--d": `${150 + j * 120}ms` } as CSSProperties}
+          className="cmp-row group -mx-3 flex gap-4 rounded-xl px-3 py-5 transition-colors hover:bg-white/70"
+        >
+          <CheckMark className="mt-0.5 transition-transform duration-300 group-hover:scale-110" />
+          <div>
+            <h4 className="font-serif text-[21px] font-medium leading-snug text-ink">
+              <Inline text={it.title} accentClass={ACCENT} />
+            </h4>
+            <ItemText text={it.text} className="mt-1.5" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function SplitStack({ s }: { s: SplitStackSection }) {
   return (
-    <section className="py-[40px] md:py-[50px]">
+    <Section>
       <div className="container-box">
         {s.heading ? (
-          <Reveal className="mb-[40px]">
-            <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="section" />
-            <Body paras={s.text} className="mx-auto mt-[20px] max-w-[1040px] text-[14px] leading-[1.9] text-black md:text-[15px]" />
+          <Reveal className="mb-16 md:mb-24">
+            <SectionHeader heading={s.heading} text={s.text} />
           </Reveal>
         ) : null}
-        <div className="space-y-[40px] md:space-y-[50px]">
+        <div className="space-y-20 md:space-y-32">
           {s.rows.map((r, i) => (
-            <Reveal key={i} className="grid items-center gap-[20px] md:grid-cols-2 md:gap-[20px] md:px-[25px]">
+            <Reveal key={i} className="grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-28">
               <div className={r.imageSide === "left" ? "md:order-2" : ""}>
-                <Title text={r.heading} as="h3" font={s.hFont} size="intro" align="left" className="md:!text-[24px]" />
-                <Body paras={r.text} align="left" className="mt-[12px] text-[13px] leading-[1.77] text-black/60" />
-                <ul className="mt-[20px] space-y-[12px]">
-                  {r.items.map((it, j) => (
-                    <li key={j} className="rounded-[10px] bg-cream-2 p-[15px] md:px-[20px]">
-                      <h4 className="font-sans text-[16px] font-semibold leading-[1.4] text-black">
-                        <Inline text={it.title} />
-                      </h4>
-                      <ItemText text={it.text} className="mt-[8px] font-sans text-[13px] leading-[1.77] text-black/80" />
-                    </li>
-                  ))}
-                </ul>
+                <p className="caps text-muted" aria-hidden="true">
+                  {num(i)}
+                </p>
+                <Title text={r.heading} as="h3" size="sub" align="left" className="mt-4" />
+                <Body paras={r.text} className="mt-5 text-[16px]" />
+                <PointList items={r.items} />
               </div>
               <div className={r.imageSide === "left" ? "md:order-1" : ""}>
-                <Picture img={r.image} sizes="(min-width: 768px) 45vw, 100vw" className="h-auto w-full rounded-[20px]" />
+                <Picture img={r.image} sizes="(min-width: 768px) 45vw, 100vw" className="h-auto w-full rounded-[24px] shadow-lift" />
               </div>
             </Reveal>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -357,36 +296,28 @@ export function SplitStack({ s }: { s: SplitStackSection }) {
 
 export function ServiceBlocks({ s }: { s: ServiceBlocksSection }) {
   return (
-    <section className="py-[40px] md:py-[50px]">
+    <Section>
       <div className="container-box">
         <Reveal>
-          <Title text={s.heading} font={s.hFont} accent={s.hAccent} size="intro" />
-          <Body paras={s.text} className="mx-auto mt-[15px] max-w-[880px] text-[13px] leading-[1.77] text-black" />
+          <SectionHeader heading={s.heading} text={s.text} />
         </Reveal>
-        <div className="mt-[30px] space-y-[20px]">
+        <div className="mt-16 space-y-20 md:mt-24 md:space-y-32">
           {s.blocks.map((b, i) => (
-            <Reveal key={i} className={`grid items-center gap-[20px] rounded-[16px] border border-[#f3e6dc] p-[20px] md:grid-cols-2 md:gap-[30px] ${i % 2 ? "bg-cream-2" : "bg-white"}`}>
+            <Reveal key={i} className="grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-28">
               <div className={b.imageSide === "left" ? "md:order-2" : ""}>
-                <Title text={b.heading} as="h3" font={s.hFont} size="intro" align="left" className="md:!text-[24px]" />
-                <ul className="mt-[20px] space-y-[18px]">
-                  {b.items.map((it, j) => (
-                    <li key={j}>
-                      <h4 className="flex items-center gap-[10px] font-sans text-[15px] font-semibold text-black/70">
-                        <Check className="h-[14px] w-[14px] shrink-0 text-copper" />
-                        <Inline text={it.title} />
-                      </h4>
-                      <ItemText text={it.text} className="mt-[6px] pl-[24px] font-sans text-[12px] leading-[1.75] text-black/60" />
-                    </li>
-                  ))}
-                </ul>
+                <p className="caps text-muted" aria-hidden="true">
+                  {num(i)}
+                </p>
+                <Title text={b.heading} as="h3" size="sub" align="left" className="mt-4" />
+                <PointList items={b.items} />
               </div>
               <div className={b.imageSide === "left" ? "md:order-1" : ""}>
-                <Picture img={b.image} sizes="(min-width: 768px) 45vw, 100vw" className="h-auto w-full rounded-[16px]" />
+                <Picture img={b.image} sizes="(min-width: 768px) 45vw, 100vw" className="h-auto w-full rounded-[24px] shadow-lift" />
               </div>
             </Reveal>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
