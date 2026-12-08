@@ -66,7 +66,27 @@ Any field left empty in Sanity falls back to the built-in content, so a page is
 never blank. Publishing in Sanity triggers a rebuild once the publish webhook is
 set up (below).
 
-## Loading content into Sanity
+## Loading the pages into Sanity through TTR OS (TTR-3851)
+
+`npm run load:pages` builds one document per page (33 `page`) and team profile (19 `teamMember`) from the
+content the site renders today (`lib/load-docs.ts`) and writes `content-export/pages-load.json`. With
+`-- --send=dry` or `-- --send=apply` it posts them to TTR OS (`/api/v1/seo/sanity-docs`), which holds Capital's
+Sanity connection and only creates ids that don't exist yet, so nothing edited in /cms or by the page fixer is
+replaced. Needs `TTR_PORTAL_KEY` in the environment, sent only to the portal.
+
+- Each page keeps its own sections. Images stay the site's own files (`altImage` with `src`, no upload); an
+  image uploaded in /cms wins (`lib/cms.ts`).
+- `seo.schema` holds the page's own JSON-LD as built today; pages use it when it is valid JSON, else build their
+  own (`lib/page-schema.ts`). The TTR OS page fixer writes `seo.title`, `seo.description` and `seo.schema`.
+- Checks: `npm test` (the documents read back by the site's code give exactly today's pages),
+  `npm run check:load-schema` (every field and list item is in the Studio schema),
+  `npm run check:live-text` (every text in the documents is on its live page, word for word; `-- --base=` for
+  a preview).
+
+Once a page is in Sanity, Sanity wins: a copy change for a loaded page is made in /cms (or by TTR OS), not in
+`lib/data`.
+
+## Loading content into Sanity (older script)
 
 `npm run seed` (locally, with `SANITY_WRITE_TOKEN` set) or the **Load content into
 Sanity** workflow (GitHub > Actions, run by hand) uploads every built-in page, team

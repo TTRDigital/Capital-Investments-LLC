@@ -22,7 +22,8 @@ export function clean<T>(v: T): T {
   if (isObj(v)) {
     const out: Obj = {};
     for (const [k, x] of Object.entries(v)) {
-      if (!filled(x)) continue;
+      // An empty list stays: section components read their lists (text, items, ...) without checking they exist.
+      if (!filled(x) && !Array.isArray(x)) continue;
       out[k] = clean(x);
     }
     return out as T;
