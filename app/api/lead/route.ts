@@ -1,8 +1,8 @@
-import { MIN_FILL_MS, attributionKeys } from "@/lib/lead-options";
+import { MIN_FILL_MS, RESUME_SERVER_PROBLEM, attributionKeys, resumeProblem, resumeTooBigToSend } from "@/lib/lead-options";
 import { after } from "next/server";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
 import { pathOf, refusedPayload, sendRefused } from "@/lib/refused-report";
-import { deliverLead, SITE_ORIGIN } from "@/lib/lead-deliver";
+import { deliverLead, deliverLeadWithFile, resumeNotSent, SITE_ORIGIN } from "@/lib/lead-deliver";
 
 /*
  * Lead forms (contact, consultation, careers; the first two take an optional
@@ -12,8 +12,7 @@ import { deliverLead, SITE_ORIGIN } from "@/lib/lead-deliver";
  *   TTR_SITE_KEY   optional, the public site key from TTR OS (Capital > Integrations); else
  *                  NEXT_PUBLIC_TTR_SITE_KEY, else Capital's key, which also ships in every page
  *   TTR_OS_URL     optional, default https://portal.ttrdigitalmarketing.com
- * A careers resume cannot be emailed from here: the lead is saved with the
- * file name, and the person is asked to email the resume.
+ * A careers resume is sent to TTR OS with the lead when it is up to 4 MB; a 4 to 5 MB file is kept back and the lead says so.
  */
 export const runtime = "nodejs";
 
@@ -53,19 +52,23 @@ export async function POST(req: Request) {
   let input: Record<string, unknown> | null = null;
   let hasResume = false;
   let resumeName = "";
+  let resumeFile: File | null = null;
   try {
     if ((req.headers.get("content-type") ?? "").toLowerCase().startsWith("multipart/form-data")) {
       const fd = await req.formData();
       input = JSON.parse(String(fd.get("payload") ?? ""));
       const f = fd.get("resume");
+      const skipped = fd.get("resume_skipped");
       if (f && typeof f === "object" && "name" in f) {
         hasResume = true;
-        resumeName = String((f as File).name).replace(/[^A-Za-z0-9._-]+/g, "-").slice(0, 120);
-        const size = (f as File).size;
-        const ext = resumeName.split(".").pop()?.toLowerCase() ?? "";
-        if (size > 5 * 1024 * 1024 || !["pdf", "doc", "docx"].includes(ext)) {
-          return reply(422, { ok: false, error: "Please check the form.", fields: { resume: "Please attach a PDF or Word document under 5 MB." } });
-        }
+        resumeFile = f as File;
+        resumeName = String(resumeFile.name).replace(/[^A-Za-z0-9._-]+/g, "-").slice(0, 120);
+        if (resumeProblem(resumeName, resumeFile.size)) return reply(422, { ok: false, error: "Please check the form.", fields: { resume: RESUME_SERVER_PROBLEM } });
+        if (resumeTooBigToSend(resumeFile.size)) resumeFile = null; // 4 to 5 MB: the lead goes without it
+      } else if (typeof skipped === "string" && skipped) {
+        // The form kept a 4 to 5 MB file back (too big to send through Vercel): the lead goes without it.
+        hasResume = true;
+        resumeName = skipped.replace(/[^A-Za-z0-9._-]+/g, "-").slice(0, 120);
       }
     } else {
       input = JSON.parse((await req.text()).slice(0, 64 * 1024));
@@ -120,7 +123,6 @@ export async function POST(req: Request) {
     phone: lead.phone ?? "",
     message: lead.comment ?? "",
     position: text(input.position, 200),
-    ...(hasResume ? { resume_file: `${resumeName} (not delivered: ask the person to email it)` } : {}),
     consent: "yes",
     consent_text: text(input.consent_text, 1000),
     spam_check: spam,
@@ -128,8 +130,9 @@ export async function POST(req: Request) {
     test: input.test === 1 || input.test === "1" || input.test === true ? "1" : "",
   };
   for (const k of attributionKeys) fields[k] = text(input[k], 200);
+  if (hasResume && !resumeFile) fields.resume_file = resumeNotSent(resumeName);
 
-  const delivered = await deliverLead({
+  const leadOut = {
     form: verdict.possibleSpam ? `${SPAM_LABEL}: ${form}` : form,
     fields,
     pageUrl: text(input.page_url, 1000) || `${SITE_ORIGIN}/`,
@@ -137,7 +140,11 @@ export async function POST(req: Request) {
     landingPage: text(input.landing_page, 1000),
     userAgent: req.headers.get("user-agent") ?? "",
     ip: clientIp(req),
-  });
+  };
+  // A careers resume goes with the lead (TTR OS /api/site/form/file), so the alert says it is attached.
+  const delivered = resumeFile
+    ? await deliverLeadWithFile(leadOut, { name: resumeName, type: resumeFile.type, bytes: resumeFile })
+    : await deliverLead(leadOut);
   if (!delivered) return reply(502, { ok: false, error: "Please call us instead." });
   return reply(200, { ok: true, delivered: true });
 }

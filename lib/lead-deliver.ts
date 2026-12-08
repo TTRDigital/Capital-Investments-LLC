@@ -8,6 +8,8 @@
  *   f_name, f_email, f_phone, f_message and every other form field as f_<name>
  *   f_test=1 for a test lead (a name starting "TTR TEST"): TTR OS tags it test and sends no alert
  * Headers: the visitor's own User-Agent (TTR OS drops bot user agents), their IP, Origin = the site's domain.
+ * A careers lead with a resume goes to <TTR OS>/api/site/form/file instead (multipart: the same k, p, r, u and f_ fields,
+ * the file under f_resume_file), so the alert says the resume is attached. If that fails, the lead still goes the plain way.
  * Nothing else receives the lead: there is no webhook of any kind in this code or its settings.
  *
  * No imports from the app, so `node --test` runs it (lib/lead-deliver.test.ts).
@@ -75,6 +77,51 @@ async function post(url: string, init: RequestInit, fetchFn: typeof fetch): Prom
   throw last;
 }
 
+/** The f_resume_file text when the file did not reach TTR OS (the file post failed, or the file was too big to send). */
+export const resumeNotSent = (name: string) => `${name} (the file did not reach TTR OS: ask the person to email it)`;
+
+export type Attachment = { name: string; type: string; bytes: Blob };
+
+/** The multipart body for /api/site/form/file: every field of ttrOsBody, plus the file under f_resume_file. */
+export function ttrOsFileBody(lead: Lead, key: string, file: Attachment): FormData {
+  const fd = new FormData();
+  for (const [k, v] of ttrOsBody({ ...lead, fields: { ...lead.fields, resume_file: "" } }, key)) fd.append(k, v);
+  fd.append("f_resume_file", new File([file.bytes], file.name, { type: file.type || "application/octet-stream" }));
+  return fd;
+}
+
+const headersFor = (lead: Lead, extra: Record<string, string> = {}) => ({
+  ...extra,
+  "user-agent": lead.userAgent || "Mozilla/5.0 (capitalinvestmentllc.com form)",
+  ...(lead.ip ? { "x-forwarded-for": lead.ip } : {}),
+  origin: SITE_ORIGIN,
+});
+
+/**
+ * A careers lead with its resume: the file post first, alone. TTR OS answers a JSON note, which is logged.
+ * If the file post fails, the lead is sent the plain way (deliverLead) with a note that the file did not arrive, so it is never lost.
+ */
+export async function deliverLeadWithFile(lead: Lead, file: Attachment, env: Record<string, string | undefined> = process.env, fetchFn: typeof fetch = fetch): Promise<boolean> {
+  const os = (clean(env.TTR_OS_URL) || DEFAULT_TTR_OS).replace(/\/$/, "");
+  try {
+    let note = "";
+    await post(
+      `${os}/api/site/form/file`,
+      { method: "POST", headers: headersFor(lead), body: ttrOsFileBody(lead, siteKey(env), file) },
+      async (url, init) => {
+        const res = await fetchFn(url, init);
+        if (res.ok) note = await res.clone().text().catch(() => "");
+        return res;
+      },
+    );
+    console.log("[lead] resume sent to TTR OS:", note.slice(0, 500));
+    return true;
+  } catch (e) {
+    console.error("[lead] resume file post failed, sending the lead without the file:", String(e).slice(0, 200));
+    return deliverLead({ ...lead, fields: { ...lead.fields, resume_file: resumeNotSent(file.name) } }, env, fetchFn);
+  }
+}
+
 /**
  * Sends the lead to TTR OS (one retry on a 5xx, 429 or network error). True when TTR OS took it.
  * On failure the lead's contact details are logged, so nobody is lost: they can be entered by hand.
@@ -86,12 +133,7 @@ export async function deliverLead(lead: Lead, env: Record<string, string | undef
       `${os}/api/site/form`,
       {
         method: "POST",
-        headers: {
-          "content-type": "application/x-www-form-urlencoded",
-          "user-agent": lead.userAgent || "Mozilla/5.0 (capitalinvestmentllc.com form)",
-          ...(lead.ip ? { "x-forwarded-for": lead.ip } : {}),
-          origin: SITE_ORIGIN,
-        },
+        headers: headersFor(lead, { "content-type": "application/x-www-form-urlencoded" }),
         body: ttrOsBody(lead, siteKey(env)),
       },
       fetchFn,
