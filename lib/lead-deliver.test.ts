@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deliverLead, isTestLead, siteKey, ttrOsBody, SITE_ORIGIN, type Lead } from "./lead-deliver.ts";
+import { deliverLead, deliverLeadWithFile, isTestLead, siteKey, ttrOsBody, SITE_ORIGIN, type Lead } from "./lead-deliver.ts";
+import { RESUME_ACCEPT, resumeProblem } from "./lead-options.ts";
 
 /*
  * TTR-3952: Capital's website leads go to TTR OS's CRM, never to GoHighLevel or any webhook.
@@ -108,6 +109,50 @@ test("TTR OS down: one retry, then false, and the lead's contact details are log
     assert.equal(await deliverLead(LEAD, {}, fn), false);
     assert.equal(calls.length, 1, "a 4xx is not retried");
   });
+});
+
+const RESUME = { name: "Pat-Example-CV.pdf", type: "application/pdf", bytes: new Blob([new Uint8Array([37, 80, 68, 70, 45])]) };
+const CAREERS: Lead = { ...LEAD, form: "careers", fields: { name: "Pat Q Example", email: "pat@example.com", phone: "(202) 555-0147", position: "Associate", consent: "yes" } };
+
+test("a careers resume goes FIRST and alone to /api/site/form/file, with every field and the file under f_resume_file", async () => {
+  await quiet(async () => {
+    const { calls, fn } = mockFetch([200]);
+    assert.equal(await deliverLeadWithFile(CAREERS, RESUME, { TTR_SITE_KEY: "site-key-1" }, fn), true);
+    assert.equal(calls.length, 1, "no second, plain post");
+    assert.equal(calls[0].url, "https://portal.ttrdigitalmarketing.com/api/site/form/file");
+    const h = calls[0].init.headers as Record<string, string>;
+    assert.equal(h["user-agent"], LEAD.userAgent);
+    assert.equal(h.origin, SITE_ORIGIN);
+    assert.equal(h["content-type"], undefined, "fetch sets the multipart boundary itself");
+    const fd = calls[0].init.body as FormData;
+    assert.ok(fd instanceof FormData);
+    const text = Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === "string"));
+    assert.deepEqual(text, { k: "site-key-1", p: "/contact-us/", r: "https://www.google.com/", u: LEAD.landingPage, f_form: "careers", f_name: "Pat Q Example", f_email: "pat@example.com", f_phone: "(202) 555-0147", f_position: "Associate", f_consent: "yes" });
+    const file = fd.get("f_resume_file") as File;
+    assert.equal(file.name, "Pat-Example-CV.pdf");
+    assert.equal(file.type, "application/pdf");
+    assert.equal(file.size, 5);
+    assert.equal(fd.getAll("f_resume_file").length, 1);
+  });
+});
+
+test("if the file post fails, the lead still goes the plain way, saying the file did not arrive", async () => {
+  await quiet(async (logged) => {
+    const { calls, fn } = mockFetch([404, 200]);
+    assert.equal(await deliverLeadWithFile(CAREERS, RESUME, {}, fn), true);
+    assert.deepEqual(calls.map((c) => c.url), ["https://portal.ttrdigitalmarketing.com/api/site/form/file", "https://portal.ttrdigitalmarketing.com/api/site/form"]);
+    const body = new URLSearchParams(String(calls[1].init.body));
+    assert.match(body.get("f_resume_file") ?? "", /^Pat-Example-CV\.pdf \(the file did not reach TTR OS/);
+    assert.match(logged.join("\n"), /resume file post failed/);
+  });
+});
+
+test("resume files: PDF, DOC, DOCX, RTF, TXT, JPG, PNG under 4 MB, in the form's own words", () => {
+  for (const n of ["a.pdf", "a.DOC", "a.docx", "a.rtf", "a.txt", "a.jpg", "a.jpeg", "a.png"]) assert.equal(resumeProblem(n, 1000), undefined, n);
+  assert.equal(resumeProblem("a.exe", 1000), "Please attach a PDF, Word, RTF, TXT, JPG or PNG file.");
+  assert.equal(resumeProblem("a.pdf", 4 * 1024 * 1024 + 1), "Please attach a file under 4 MB.");
+  assert.equal(resumeProblem("a.pdf", 4 * 1024 * 1024), undefined);
+  assert.equal(RESUME_ACCEPT, ".pdf,.doc,.docx,.rtf,.txt,.jpg,.jpeg,.png");
 });
 
 /** Webhook addresses: a lead must never go to one, and the address must never be committed. */

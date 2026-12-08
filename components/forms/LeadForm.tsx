@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { preloadRecaptcha, recaptchaToken } from "@/lib/spam-guard";
-import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, RESUME_MAX_BYTES, type FormKind } from "@/lib/lead-options";
+import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, type FormKind } from "@/lib/lead-options";
 import { leadDelivered, sendLead } from "@/lib/conversions";
 
 /*
@@ -49,9 +49,7 @@ const SUCCESS: Record<FormKind, string> = {
 function validate(f: FieldDef, value: string, file: File | null): string | undefined {
   if (f.type === "file") {
     if (!file) return f.required ? "Please attach your resume." : undefined;
-    if (file.size > RESUME_MAX_BYTES) return "Please attach a file under 5 MB.";
-    if (!/\.(pdf|docx?)$/i.test(file.name)) return "Please attach a PDF or Word document.";
-    return undefined;
+    return resumeProblem(file.name, file.size);
   }
   const v = value.trim();
   if (!v) return f.required ? `Please enter your ${f.label.toLowerCase()}.` : undefined;
