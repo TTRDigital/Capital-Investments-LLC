@@ -11,7 +11,7 @@ import { leadDelivered, sendLead } from "@/lib/conversions";
  * - contact (Let's Chat popup, /contact-us/): Full Name*, Email*, Phone*, Comment
  * - consultation (footer, "be contacted"): Full Name*, Email*, Phone*, Comment
  * - careers (/careers-in-…/): Name*, Email Address*, Phone Number, Upload Resume*
- * Posted to /api/lead/, which checks the same rules and forwards to GoHighLevel.
+ * Posted to /api/lead/, which checks the same rules and saves the lead in TTR OS (lib/lead-deliver.ts).
  */
 
 type FieldName = "full_name" | "first_name" | "last_name" | "email" | "phone" | "comment" | "resume";

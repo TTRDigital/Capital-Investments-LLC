@@ -22,7 +22,7 @@ plus one PHP form handler, hosted on SiteGround.
 | Styling | Tailwind v4. Design system in `app/globals.css`: Lora headings + Inter text, ink `#101b2d`, copper `#a65a2a`, sand `#f7f4ef`; `.sec` section rhythm, `.btn`, `.card`, type scale. Shared section parts in `components/sections/parts.tsx` |
 | Images | `scripts/optimize-images.mjs` writes WebP sizes to `public/_img/` at build time; `lib/image-loader.ts` picks them |
 | Hosting rules | `public/.htaccess` (canonical host, trailing slashes, old-URL 301s, security headers + CSP, caching, compression) |
-| Forms | `components/forms/*` → `public/api/lead.php` → GoHighLevel webhook |
+| Forms | `components/forms/*` → `app/api/lead/route.ts` → TTR OS CRM (`lib/lead-deliver.ts`) |
 | Deploy | `.github/workflows/deploy-siteground.yml` (build, write `api/lead-config.php`, FTPS upload) |
 | CMS loader | `scripts/seed.ts` + `.github/workflows/seed-sanity.yml` ("Load content into Sanity") |
 
@@ -108,9 +108,7 @@ The deploy workflow runs on every push to `main` (and this build branch), on
 | Name | Type | Purpose |
 | --- | --- | --- |
 | `SG_FTP_SERVER`, `SG_FTP_USERNAME`, `SG_FTP_PASSWORD` | secrets | SiteGround FTPS (Site Tools > Site > FTP Accounts; use an account whose folder is the site's `public_html`). Without them the workflow builds but skips the upload. |
-| `GHL_WEBHOOK_URL` | secret | GoHighLevel inbound webhook for all forms. Written to `api/lead-config.php` on the server only. |
 | `CAREERS_EMAIL` | variable (optional) | Where résumés are emailed, default `reza@capitalinvestmentllc.com` |
-| `GHL_CHAT_WIDGET_ID` | variable (optional) | GoHighLevel chat widget; empty = no chat bubble, "Let's Chat" opens the contact popup |
 | `GA_ID`, `GTM_ID`, `AHREFS_KEY` | variables (optional) | Default to the old site's IDs |
 | `SANITY_WRITE_TOKEN` | secret | Only for the "Load content into Sanity" workflow |
 
@@ -122,16 +120,16 @@ and `Authorization: Bearer <fine-grained GitHub token with Contents: read & writ
 
 ## Forms
 
-| Form | Fields | Goes to |
-| --- | --- | --- |
-| Contact (Contact Us page, "Let's Chat" popup) | Full Name, Email, Phone, consent | Webhook, tags `website-lead`, `contact-form` |
-| Newsletter (footer) | Full Name, Email, consent | Webhook, tag `newsletter`, then `/confirmation-thank-you/` |
-| Subscribe (`/subscribe/`) | First Name, Last Name, Email, consent | Webhook, tag `newsletter`, then `/confirmation-thank-you/` |
-| Careers (careers pages) | Full Name, Email, Phone, Résumé (PDF/DOC/DOCX, 5 MB), consent | Résumé emailed to `CAREERS_EMAIL`, details to the webhook, tag `career-application` |
-
-`lead.php` checks same-origin, rate-limits, rejects bots (honeypot + fill time),
-validates fields and forwards JSON (with UTM/attribution data) to the webhook. Until
-`GHL_WEBHOOK_URL` is set the forms validate but leads are not delivered.
+Contact (Contact Us page, "Let's Chat" popup), consultation and careers forms post to
+`/api/lead/`, which checks the same rules as the form, runs the spam guard (`lib/spam-guard.ts`)
+and sends the lead to TTR OS's CRM (`lib/lead-deliver.ts`: `POST /api/site/form` with the
+site key, page, referrer, landing URL with UTM/gclid, every field as `f_<name>`, the
+visitor's user agent, Origin = the site's domain). TTR OS alerts the team. There is no
+GoHighLevel and no webhook; `lib/lead-deliver.test.ts` fails if a webhook address appears
+anywhere in the repository. A lead named "TTR TEST ..." is sent with `f_test=1`, so TTR OS
+tags it test and sends no alert. A careers resume cannot be attached: the lead says to ask
+for it by email. If TTR OS can't be reached the form says to call, and the lead's contact
+details are logged so they can be entered by hand.
 
 ## URLs
 

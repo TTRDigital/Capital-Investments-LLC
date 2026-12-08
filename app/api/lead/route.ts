@@ -2,14 +2,15 @@ import { MIN_FILL_MS, attributionKeys } from "@/lib/lead-options";
 import { after } from "next/server";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
 import { pathOf, refusedPayload, sendRefused } from "@/lib/refused-report";
+import { deliverLead, SITE_ORIGIN } from "@/lib/lead-deliver";
 
 /*
  * Lead forms (contact, consultation, careers; the first two take an optional
  * comment). Checks the same rules
  * as the form, filters spam, then sends the lead to TTR OS, which saves it for
- * Capital Investment LLC. Settings (Vercel environment variables):
- *   TTR_SITE_KEY   optional, the public site key from TTR OS (Capital > Integrations);
- *                  defaults to Capital's key, which also ships in every page
+ * Capital Investment LLC in its CRM (lib/lead-deliver.ts; no GoHighLevel, no webhook). Settings (Vercel):
+ *   TTR_SITE_KEY   optional, the public site key from TTR OS (Capital > Integrations); else
+ *                  NEXT_PUBLIC_TTR_SITE_KEY, else Capital's key, which also ships in every page
  *   TTR_OS_URL     optional, default https://portal.ttrdigitalmarketing.com
  * A careers resume cannot be emailed from here: the lead is saved with the
  * file name, and the person is asked to email the resume.
@@ -110,49 +111,33 @@ export async function POST(req: Request) {
   }
   const spam = verdict.note;
 
-  const key = process.env.TTR_SITE_KEY || "rpHDHW5PBWuKNAXadcNPiQ";
-  if (!key) {
-    console.error("[lead] TTR_SITE_KEY is not set: lead NOT saved");
-    return reply(503, { ok: false, error: "Please call us instead." });
-  }
-
   const fullName = lead.full_name ?? `${lead.first_name} ${lead.last_name}`.trim();
-  const body = new URLSearchParams();
-  body.set("k", key);
-  body.set("p", new URL(text(input.page_url, 1000) || "https://www.capitalinvestmentllc.com/").pathname);
-  body.set("r", text(input.referrer, 1000));
-  body.set("u", text(input.landing_page, 1000));
-  const f = (n: string, v: string) => { if (v) body.set(`f_${n}`, v); };
-  f("form", verdict.possibleSpam ? `${SPAM_LABEL}: ${form}` : form);
-  f("name", fullName);
-  f("first_name", lead.first_name ?? "");
-  f("last_name", lead.last_name ?? "");
-  f("email", lead.email ?? "");
-  f("phone", lead.phone ?? "");
-  f("comment", lead.comment ?? "");
-  f("position", text(input.position, 200));
-  if (hasResume) f("resume_file", `${resumeName} (not delivered: ask the person to email it)`);
-  f("consent", "yes");
-  f("consent_text", text(input.consent_text, 1000));
-  f("spam_check", spam);
-  f("page_url", text(input.page_url, 1000));
-  for (const k of attributionKeys) f(k, text(input[k], 200));
+  const fields: Record<string, string> = {
+    name: fullName,
+    first_name: lead.first_name ?? "",
+    last_name: lead.last_name ?? "",
+    email: lead.email ?? "",
+    phone: lead.phone ?? "",
+    message: lead.comment ?? "",
+    position: text(input.position, 200),
+    ...(hasResume ? { resume_file: `${resumeName} (not delivered: ask the person to email it)` } : {}),
+    consent: "yes",
+    consent_text: text(input.consent_text, 1000),
+    spam_check: spam,
+    page_url: text(input.page_url, 1000),
+    test: input.test === 1 || input.test === "1" || input.test === true ? "1" : "",
+  };
+  for (const k of attributionKeys) fields[k] = text(input[k], 200);
 
-  try {
-    const res = await fetch(`${process.env.TTR_OS_URL || "https://portal.ttrdigitalmarketing.com"}/api/site/form`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/x-www-form-urlencoded",
-        "user-agent": req.headers.get("user-agent") ?? "",
-        "x-forwarded-for": req.headers.get("x-forwarded-for") ?? "",
-        origin: origin ?? "https://www.capitalinvestmentllc.com",
-      },
-      body,
-    });
-    if (!res.ok) throw new Error(String(res.status));
-  } catch (e) {
-    console.error("[lead] could not send to TTR OS", String(e).slice(0, 200));
-    return reply(502, { ok: false, error: "Please call us instead." });
-  }
+  const delivered = await deliverLead({
+    form: verdict.possibleSpam ? `${SPAM_LABEL}: ${form}` : form,
+    fields,
+    pageUrl: text(input.page_url, 1000) || `${SITE_ORIGIN}/`,
+    referrer: text(input.referrer, 1000),
+    landingPage: text(input.landing_page, 1000),
+    userAgent: req.headers.get("user-agent") ?? "",
+    ip: clientIp(req),
+  });
+  if (!delivered) return reply(502, { ok: false, error: "Please call us instead." });
   return reply(200, { ok: true, delivered: true });
 }

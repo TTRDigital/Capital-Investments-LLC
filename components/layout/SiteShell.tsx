@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ChatPopup } from "@/components/layout/ChatPopup";
-import { ChatWidget } from "@/components/layout/ChatWidget";
 import { Analytics } from "@/components/layout/Analytics";
 import { HydrationSignal } from "@/components/layout/HydrationSignal";
 import { ReviewBar } from "@/components/layout/ReviewBar";
@@ -34,7 +33,6 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       </main>
       <Footer settings={settings} />
       <ChatPopup offices={popupOffices} consentText={settings.consentText} />
-      <ChatWidget />
       <AttributionCapture />
       <HydrationSignal />
       <Analytics />
