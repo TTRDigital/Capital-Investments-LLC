@@ -1,6 +1,7 @@
 import type { Page, Section, SiteSettings, TeamMember } from "@/lib/types";
 import { Article, CardGrid, Cta, Hero, ImageCards, Intro, Panel, ServiceBlocks, SplitStack, Steps, WhyList } from "@/components/sections/Basic";
 import { Faq, ServiceSlider, Slider, SplitAccordion, Tabs } from "@/components/sections/Interactive";
+import { Spotlight } from "@/components/sections/Spotlight";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { Founder } from "@/components/sections/Founder";
@@ -84,6 +85,8 @@ export function SectionRenderer({ section: s, ctx }: { section: Section; ctx: Re
       return <SitemapList s={s} pages={ctx.pages} />;
     case "legal":
       return <Legal s={s} />;
+    case "spotlight":
+      return <Spotlight s={s} />;
     default:
       return null;
   }

@@ -124,6 +124,26 @@ export type JobsSection = Base & { _type: "jobs"; heading: string; jobs: { title
 export type ContactFormSection = Base & { _type: "contactForm" };
 export type MessageSection = Base & { _type: "message"; heading: string; text: Rich };
 export type SitemapListSection = Base & { _type: "sitemapList"; heading: string };
+/** Beyond the Deal (TTR-3846): Reza's panels, interviews, talks and appearances, filtered by category. A card shows its button only when it has a link. */
+export const SPOTLIGHT_CATEGORIES = ["Panel Discussions", "Interviews", "Public Speaking", "Featured Appearances"] as const;
+export type SpotlightCategory = (typeof SPOTLIGHT_CATEGORIES)[number];
+export type SpotlightItem = {
+  category: SpotlightCategory;
+  /** Small label over the title, e.g. "Industry Panel, September 2026". */
+  label: string;
+  title: string;
+  /** Event or outlet, as one line. */
+  outlet: string;
+  /** ISO date (YYYY-MM or YYYY-MM-DD) when known; used in the page's structured data. */
+  date?: string;
+  city?: string;
+  role?: string;
+  image?: Img;
+  /** Button text; the button shows only when href is set. */
+  buttonLabel?: string;
+  href?: string;
+};
+export type SpotlightSection = Base & { _type: "spotlight"; heading: string; text: Rich; items: SpotlightItem[] };
 export type LegalSection = Base & { _type: "legal"; heading: string; body: Rich };
 
 export type Section =
@@ -160,7 +180,8 @@ export type Section =
   | ContactFormSection
   | MessageSection
   | SitemapListSection
-  | LegalSection;
+  | LegalSection
+  | SpotlightSection;
 
 export type SectionType = Section["_type"];
 

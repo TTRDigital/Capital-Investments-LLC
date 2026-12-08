@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPage, getPages, getSiteSettings, getTeam } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema, spotlightSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import type { Page } from "@/lib/types";
@@ -61,6 +61,7 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
       {path !== "/" ? <JsonLd data={breadcrumbSchema(crumbs.map((c) => ({ name: c.label, path: c.path })))} /> : null}
       {page.group === "services" && path !== "/services/" ? <JsonLd data={serviceSchema(page.title, page.seo.description, page.path)} /> : null}
       {faqs.length ? <JsonLd data={faqSchema(faqs)} /> : null}
+      {sections.map((s, i) => (s._type === "spotlight" ? <JsonLd key={`spot-${i}`} data={spotlightSchema(s.items, page.path)} /> : null))}
       {ttr ? (
         <div {...DESIGN_ATTR}>
           <ContentSchema page={page} faqs={[]} image="/images/team/group-photo-white-2.webp" />
