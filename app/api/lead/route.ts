@@ -2,10 +2,12 @@ import { MIN_FILL_MS, attributionKeys } from "@/lib/lead-options";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
 
 /*
- * Lead forms (contact, consultation, careers). Checks the same rules
+ * Lead forms (contact, consultation, careers; the first two take an optional
+ * comment). Checks the same rules
  * as the form, filters spam, then sends the lead to TTR OS, which saves it for
  * Capital Investment LLC. Settings (Vercel environment variables):
- *   TTR_SITE_KEY   the public site key from TTR OS (Capital > Integrations)
+ *   TTR_SITE_KEY   optional, the public site key from TTR OS (Capital > Integrations);
+ *                  defaults to Capital's key, which also ships in every page
  *   TTR_OS_URL     optional, default https://portal.ttrdigitalmarketing.com
  * A careers resume cannot be emailed from here: the lead is saved with the
  * file name, and the person is asked to email the resume.
@@ -13,8 +15,8 @@ import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
 export const runtime = "nodejs";
 
 const FORMS: Record<string, Record<string, boolean>> = {
-  contact: { full_name: true, email: true, phone: true },
-  consultation: { full_name: true, email: true, phone: true },
+  contact: { full_name: true, email: true, phone: true, comment: false },
+  consultation: { full_name: true, email: true, phone: true, comment: false },
   careers: { full_name: true, email: true, phone: false },
 };
 
@@ -65,7 +67,7 @@ export async function POST(req: Request) {
   const lead: Record<string, string> = {};
   const errors: Record<string, string> = {};
   for (const [field, required] of Object.entries(rules)) {
-    const v = text(input[field], field === "email" ? 200 : 120);
+    const v = text(input[field], field === "email" ? 200 : field === "comment" ? 2000 : 120);
     lead[field] = v;
     if (!v) {
       if (required) errors[field] = "This field is required.";
@@ -91,7 +93,7 @@ export async function POST(req: Request) {
   if (verdict.action === "drop") return reply(200, { ok: true });
   const spam = verdict.note;
 
-  const key = process.env.TTR_SITE_KEY;
+  const key = process.env.TTR_SITE_KEY || "rpHDHW5PBWuKNAXadcNPiQ";
   if (!key) {
     console.error("[lead] TTR_SITE_KEY is not set: lead NOT saved");
     return reply(503, { ok: false, error: "Please call us instead." });
@@ -110,6 +112,7 @@ export async function POST(req: Request) {
   f("last_name", lead.last_name ?? "");
   f("email", lead.email ?? "");
   f("phone", lead.phone ?? "");
+  f("comment", lead.comment ?? "");
   f("position", text(input.position, 200));
   if (hasResume) f("resume_file", `${resumeName} (not delivered: ask the person to email it)`);
   f("consent", "yes");

@@ -4,9 +4,12 @@ import type { NextConfig } from "next";
  * Hosted on Vercel. Old WordPress addresses are handled in proxy.ts (rules in
  * lib/legacy-redirects.ts). The lead form posts to app/api/lead/route.ts, which
  * sends leads to TTR OS. Images are WebP copies made before the build by
- * scripts/optimize-images.mjs, picked by lib/image-loader.ts.
+ * scripts/optimize-images.mjs, picked by lib/image-loader.ts. The TTR OS
+ * visitor tracker (components/layout/SiteShell.tsx) loads from and reports to
+ * portal.ttrdigitalmarketing.com. The TTR OS editing bar on review links
+ * (components/layout/ReviewBar.tsx) loads from ttr-portal.vercel.app.
  */
-const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://analytics.ahrefs.com https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://*.leadconnectorhq.com https://*.msgsndr.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://*.leadconnectorhq.com https://*.msgsndr.com https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://analytics.ahrefs.com https://*.leadconnectorhq.com https://*.msgsndr.com wss://*.leadconnectorhq.com https://*.googleapis.com https://challenges.cloudflare.com https://www.google.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.googletagmanager.com https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com; media-src 'self' blob: https://cdn.sanity.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests";
+const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://analytics.ahrefs.com https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com https://portal.ttrdigitalmarketing.com https://ttr-portal.vercel.app https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://*.leadconnectorhq.com https://*.msgsndr.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://*.leadconnectorhq.com https://*.msgsndr.com https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://analytics.ahrefs.com https://*.leadconnectorhq.com https://*.msgsndr.com wss://*.leadconnectorhq.com https://*.googleapis.com https://challenges.cloudflare.com https://portal.ttrdigitalmarketing.com https://ttr-portal.vercel.app https://www.google.com; frame-src 'self' https://ttr-portal.vercel.app https://www.google.com https://maps.google.com https://www.googletagmanager.com https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com; media-src 'self' blob: https://cdn.sanity.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -17,7 +20,7 @@ const nextConfig: NextConfig = {
     // Keep in sync with WIDTHS in scripts/optimize-images.mjs.
     deviceSizes: [640, 828, 1200, 1920],
     imageSizes: [96, 256, 384],
-    qualities: [75],
+    qualities: [82],
   },
   async redirects() {
     return [

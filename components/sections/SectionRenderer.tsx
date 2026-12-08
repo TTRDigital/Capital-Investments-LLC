@@ -3,7 +3,9 @@ import { Article, CardGrid, Cta, Hero, ImageCards, Intro, Panel, ServiceBlocks, 
 import { Faq, ServiceSlider, Slider, SplitAccordion, Tabs } from "@/components/sections/Interactive";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeServices } from "@/components/sections/HomeServices";
-import { Comparison, OfficeMaps, Stats, TeamCarousel } from "@/components/sections/Home";
+import { Founder } from "@/components/sections/Founder";
+import { AreaLinks } from "@/components/sections/AreaLinks";
+import { Comparison, OfficeMaps, TeamCarousel } from "@/components/sections/Home";
 import { Careers, ContactFormBlock, Jobs, Legal, MarketSlider, Message, OfficeCards, OfficeList, SitemapList, TeamGrid } from "@/components/sections/Company";
 
 export type RenderContext = { settings: SiteSettings; team: TeamMember[]; pages: Page[]; crumbs: { label: string; href?: string }[] };
@@ -30,6 +32,10 @@ export function SectionRenderer({ section: s, ctx }: { section: Section; ctx: Re
       return <WhyList s={s} />;
     case "tabs":
       return <Tabs s={s} />;
+    case "areaLinks":
+      return <AreaLinks s={s} />;
+    case "founder":
+      return <Founder s={s} />;
     case "cta":
       return <Cta s={s} />;
     case "faq":
@@ -51,7 +57,9 @@ export function SectionRenderer({ section: s, ctx }: { section: Section; ctx: Re
     case "comparison":
       return <Comparison s={s} />;
     case "stats":
-      return <Stats s={s} />;
+      // The "Track Record" numbers band was removed in the redesign. Sanity is shared with the
+      // live site, so the section stays in the CMS and is simply not shown; delete it there at launch.
+      return null;
     case "teamCarousel":
       return <TeamCarousel s={s} team={ctx.team} />;
     case "officeMaps":
@@ -69,7 +77,7 @@ export function SectionRenderer({ section: s, ctx }: { section: Section; ctx: Re
     case "jobs":
       return <Jobs s={s} consentText={ctx.settings.consentText} />;
     case "contactForm":
-      return <ContactFormBlock consentText={ctx.settings.consentText} />;
+      return <ContactFormBlock consentText={ctx.settings.consentText} offices={offices(ctx.settings.contactOffices)} />;
     case "message":
       return <Message s={s} />;
     case "sitemapList":

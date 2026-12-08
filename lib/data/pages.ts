@@ -8,7 +8,7 @@ export const fallbackPages: Page[] = [
     "group": "company",
     "order": 1,
     "seo": {
-      "title": "Commercial Real Estate Advisors | Capital Investment LLC",
+      "title": "Capital Investment LLC | Commercial Real Estate Advisors",
       "description": "Offices in Tysons VA, Washington DC, Bethesda MD and Miami FL. Commercial leasing, investment sales, property management and valuation."
     },
     "sections": [
@@ -45,76 +45,76 @@ export const fallbackPages: Page[] = [
           {
             "src": "/images/home/gallery-laptop-review.webp",
             "alt": "Capital Investment LLC advisor reviewing a deal on a laptop with a colleague",
-            "width": 227,
-            "height": 362
+            "width": 908,
+            "height": 1448
           },
           {
             "src": "/images/home/gallery-team-dinner.webp",
             "alt": "Capital Investment LLC team at a long dinner table",
-            "width": 228,
-            "height": 177
+            "width": 912,
+            "height": 708
           },
           {
             "src": "/images/home/gallery-dinner-event.webp",
             "alt": "Capital Investment LLC team gathered for a dinner event",
-            "width": 228,
-            "height": 177
+            "width": 912,
+            "height": 708
           },
           {
             "src": "/images/home/gallery-dinner-table.webp",
             "alt": "Team members seated at a formal dinner",
-            "width": 228,
-            "height": 362
+            "width": 912,
+            "height": 1448
           },
           {
             "src": "/images/home/gallery-desk-work.webp",
             "alt": "Two Capital Investment LLC advisors working together at a desk",
-            "width": 228,
-            "height": 362
+            "width": 912,
+            "height": 1448
           },
           {
             "src": "/images/home/gallery-team-logo.webp",
             "alt": "Capital Investment LLC team group photo under the company logo",
-            "width": 227,
-            "height": 177
+            "width": 908,
+            "height": 708
           }
         ],
         "galleryRight": [
           {
             "src": "/images/home/gallery-working-lunch.webp",
             "alt": "Capital Investment LLC team sharing a working lunch around a conference table",
-            "width": 227,
-            "height": 362
+            "width": 908,
+            "height": 1448
           },
           {
             "src": "/images/home/gallery-team-dinner.webp",
             "alt": "Capital Investment LLC team at a long dinner table",
-            "width": 228,
-            "height": 177
+            "width": 912,
+            "height": 708
           },
           {
             "src": "/images/home/gallery-dinner-event.webp",
             "alt": "Capital Investment LLC team gathered for a dinner event",
-            "width": 228,
-            "height": 177
+            "width": 912,
+            "height": 708
           },
           {
             "src": "/images/home/gallery-desk-work.webp",
             "alt": "Two Capital Investment LLC advisors working together at a desk",
-            "width": 228,
-            "height": 362
+            "width": 912,
+            "height": 1448
           },
           {
             "src": "/images/home/gallery-dinner-table.webp",
             "alt": "Team members seated at a formal dinner",
-            "width": 228,
-            "height": 362
+            "width": 912,
+            "height": 1448
           },
           {
             "src": "/images/home/gallery-team-logo.webp",
             "alt": "Capital Investment LLC team group photo under the company logo",
-            "width": 227,
-            "height": 177
+            "width": 908,
+            "height": 708
           }
         ],
         "_key": "s1"
@@ -125,8 +125,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/home/service-financial-analysis.webp",
           "alt": "Hands working with a calculator and printed financial charts",
-          "width": 418,
-          "height": 420
+          "width": 836,
+          "height": 840
         },
         "items": [
           {
@@ -178,8 +178,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-logo-tab.webp",
           "alt": "The Capital Investment LLC team in a group photo",
-          "width": 686,
-          "height": 443
+          "width": 1372,
+          "height": 886
         },
         "imageSide": "right",
         "_key": "s3"
@@ -192,8 +192,8 @@ export const fallbackPages: Page[] = [
           "icon": {
             "src": "/images/brand/logo-mark.webp",
             "alt": "Capital Investment LLC logo mark",
-            "width": 72,
-            "height": 72
+            "width": 288,
+            "height": 288
           },
           "points": [
             "10 Years of Local Expertise in FL, DC., VA, & MD",
@@ -284,6 +284,15 @@ export const fallbackPages: Page[] = [
             }
           },
           {
+            "slug": "brooke-fontan",
+            "photo": {
+              "src": "/images/team/carousel/brooke-fontan.webp",
+              "alt": "Brooke Fontan, Vice President at Capital Investment LLC",
+              "width": 237,
+              "height": 243
+            }
+          },
+          {
             "slug": "christina-davies",
             "photo": {
               "src": "/images/team/carousel/christina-davies.webp",
@@ -306,15 +315,6 @@ export const fallbackPages: Page[] = [
             "photo": {
               "src": "/images/team/carousel/yassin-kadir.webp",
               "alt": "Yassin Kadir, Real Estate Associate at Capital Investment LLC",
-              "width": 237,
-              "height": 243
-            }
-          },
-          {
-            "slug": "brooke-fontan",
-            "photo": {
-              "src": "/images/team/carousel/brooke-fontan.webp",
-              "alt": "Brooke Fontan, Vice President at Capital Investment LLC",
               "width": 237,
               "height": 243
             }
@@ -366,8 +366,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/conference-room.webp",
           "alt": "Capital Investment LLC team in a conference room",
-          "width": 674,
-          "height": 458
+          "width": 1348,
+          "height": 916
         },
         "imageSide": "left",
         "button": {
@@ -395,8 +395,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/services/business-presentation.webp",
               "alt": "Professional presenting market data on a screen in a meeting room",
-              "width": 603,
-              "height": 541
+              "width": 1206,
+              "height": 1082
             }
           },
           {
@@ -413,8 +413,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/services/valuation-document.webp",
               "alt": "Person reviewing a property valuation document",
-              "width": 603,
-              "height": 541
+              "width": 1206,
+              "height": 1082
             }
           },
           {
@@ -431,8 +431,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/services/valuation-document.webp",
               "alt": "Person reviewing a property valuation document",
-              "width": 603,
-              "height": 541
+              "width": 1206,
+              "height": 1082
             }
           },
           {
@@ -449,8 +449,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/services/handshake.webp",
               "alt": "Business handshake over a laptop after a negotiation",
-              "width": 603,
-              "height": 541
+              "width": 1206,
+              "height": 1082
             }
           },
           {
@@ -467,8 +467,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/services/building-facades.webp",
               "alt": "Modern commercial building facades",
-              "width": 603,
-              "height": 541
+              "width": 1206,
+              "height": 1082
             }
           },
           {
@@ -485,8 +485,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/services/team-laptops.webp",
               "alt": "Team working on laptops in a modern office",
-              "width": 603,
-              "height": 541
+              "width": 1206,
+              "height": 1082
             }
           }
         ],
@@ -552,8 +552,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/south-beach-aerial.webp",
               "alt": "Aerial view of South Beach, Miami",
-              "width": 606,
-              "height": 468
+              "width": 1212,
+              "height": 936
             }
           },
           {
@@ -565,8 +565,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/us-capitol.webp",
               "alt": "U.S. Capitol in Washington, D.C. at sunset",
-              "width": 606,
-              "height": 467
+              "width": 1212,
+              "height": 934
             }
           },
           {
@@ -578,8 +578,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/richmond-aerial.webp",
               "alt": "Aerial view of Richmond, Virginia and the James River",
-              "width": 606,
-              "height": 467
+              "width": 1212,
+              "height": 934
             }
           },
           {
@@ -591,8 +591,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/annapolis.webp",
               "alt": "Historic downtown Annapolis, Maryland",
-              "width": 606,
-              "height": 467
+              "width": 1212,
+              "height": 934
             }
           }
         ],
@@ -664,7 +664,7 @@ export const fallbackPages: Page[] = [
     "group": "services",
     "order": 3,
     "seo": {
-      "title": "Investment Sales and Acquisitions | Capital Investment LLC",
+      "title": "Commercial Real Estate Acquisitions and Investment Sales",
       "description": "Representation for buyers and sellers of commercial property in the Washington DC area and Miami. Call (571) 540-8688 or (305) 404-6426 to talk it through."
     },
     "sections": [
@@ -674,8 +674,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/heroes/glass-towers.webp",
           "alt": "Looking up at glass office towers",
-          "width": 1440,
-          "height": 526
+          "width": 2880,
+          "height": 1052
         },
         "hFont": "serif",
         "_key": "s1",
@@ -691,8 +691,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/team-at-event.webp",
           "alt": "Capital Investment LLC team members at an industry event",
-          "width": 674,
-          "height": 513
+          "width": 1348,
+          "height": 1026
         },
         "imageSide": "left",
         "button": {
@@ -712,8 +712,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-logo.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 602
+          "width": 2400,
+          "height": 1204
         },
         "subheading": "Our Core Values",
         "items": [
@@ -797,8 +797,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/desk-review.webp",
           "alt": "Capital Investment LLC advisors reviewing a transaction at a desk",
-          "width": 661,
-          "height": 636
+          "width": 1322,
+          "height": 1272
         },
         "imageSide": "right",
         "items": [
@@ -832,8 +832,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/attendees.webp",
           "alt": "Attendees networking at a Capital Investment LLC event",
-          "width": 661,
-          "height": 636
+          "width": 1322,
+          "height": 1272
         },
         "imageSide": "left",
         "items": [
@@ -868,8 +868,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/team-posing.webp",
           "alt": "Capital Investment LLC team members posing at an event",
-          "width": 661,
-          "height": 636
+          "width": 1322,
+          "height": 1272
         },
         "imageSide": "right",
         "items": [
@@ -902,8 +902,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/dc-office-tower.webp",
               "alt": "Modern glass office tower in Washington, D.C.",
-              "width": 609,
-              "height": 559
+              "width": 1218,
+              "height": 1118
             }
           },
           {
@@ -915,8 +915,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/richmond-skyline.webp",
               "alt": "Richmond, Virginia skyline",
-              "width": 610,
-              "height": 558
+              "width": 1220,
+              "height": 1116
             }
           },
           {
@@ -928,8 +928,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/maryland-office-building.webp",
               "alt": "Modern glass office building in Maryland",
-              "width": 610,
-              "height": 558
+              "width": 1220,
+              "height": 1116
             }
           },
           {
@@ -941,8 +941,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/downtown-miami-street.webp",
               "alt": "Street corner in downtown Miami",
-              "width": 610,
-              "height": 558
+              "width": 1220,
+              "height": 1116
             }
           }
         ],
@@ -958,8 +958,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/event-conversation.webp",
           "alt": "Advisors in conversation at a Capital Investment LLC event",
-          "width": 604,
-          "height": 710
+          "width": 1208,
+          "height": 1420
         },
         "listHeading": "Key Advantages of Partnering with Capital Investment LLC",
         "items": [
@@ -1024,7 +1024,7 @@ export const fallbackPages: Page[] = [
     "group": "services",
     "order": 4,
     "seo": {
-      "title": "Landlord and Tenant Representation | Capital Investment LLC",
+      "title": "Tenant Representation Services and Landlord Representation",
       "description": "Commercial lease representation for landlords and tenants in the Washington DC area and Miami, including lease negotiation and dispute resolution."
     },
     "sections": [
@@ -1034,8 +1034,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -1051,8 +1051,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/miami-team.webp",
           "alt": "Capital Investment LLC team members at a networking event",
-          "width": 693,
-          "height": 552
+          "width": 1386,
+          "height": 1104
         },
         "imageSide": "right",
         "button": {
@@ -1097,8 +1097,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/two-advisors.webp",
               "alt": "Two Capital Investment LLC advisors talking at an event",
-              "width": 661,
-              "height": 731
+              "width": 1322,
+              "height": 1462
             },
             "imageSide": "right"
           },
@@ -1130,8 +1130,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/three-professionals.webp",
               "alt": "Three professionals in conversation at an industry event",
-              "width": 661,
-              "height": 731
+              "width": 1322,
+              "height": 1462
             },
             "imageSide": "left"
           },
@@ -1163,8 +1163,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/networking-group-2.webp",
               "alt": "Guests talking at a Capital Investment LLC networking event",
-              "width": 661,
-              "height": 731
+              "width": 1322,
+              "height": 1462
             },
             "imageSide": "right"
           }
@@ -1188,8 +1188,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/dc-office-tower.webp",
               "alt": "Modern glass office tower in Washington, D.C.",
-              "width": 609,
-              "height": 559
+              "width": 1218,
+              "height": 1118
             }
           },
           {
@@ -1201,8 +1201,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/richmond-skyline.webp",
               "alt": "Richmond, Virginia skyline",
-              "width": 610,
-              "height": 558
+              "width": 1220,
+              "height": 1116
             }
           },
           {
@@ -1214,8 +1214,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/maryland-office-building.webp",
               "alt": "Modern glass office building in Maryland",
-              "width": 610,
-              "height": 558
+              "width": 1220,
+              "height": 1116
             }
           },
           {
@@ -1227,8 +1227,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/downtown-miami-street.webp",
               "alt": "Street corner in downtown Miami",
-              "width": 610,
-              "height": 558
+              "width": 1220,
+              "height": 1116
             }
           }
         ],
@@ -1244,8 +1244,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/services/clients-reviewing-documents.webp",
           "alt": "Clients reviewing documents together on a sofa",
-          "width": 603,
-          "height": 433
+          "width": 1206,
+          "height": 866
         },
         "imageSide": "left",
         "items": [
@@ -1309,8 +1309,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -1326,8 +1326,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/team-at-event.webp",
           "alt": "Capital Investment LLC team members at an industry event",
-          "width": 674,
-          "height": 513
+          "width": 1348,
+          "height": 1026
         },
         "imageSide": "right",
         "button": {
@@ -1349,8 +1349,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/team/conference-room.webp",
               "alt": "Capital Investment LLC team in a conference room",
-              "width": 674,
-              "height": 458
+              "width": 1348,
+              "height": 916
             },
             "imageSide": "right",
             "items": [
@@ -1373,8 +1373,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/advisors-talking-2.webp",
               "alt": "Capital Investment LLC advisors talking at a networking event",
-              "width": 545,
-              "height": 427
+              "width": 1090,
+              "height": 854
             },
             "imageSide": "left",
             "items": [
@@ -1397,8 +1397,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/networking-group.webp",
               "alt": "Guests talking at a Capital Investment LLC networking event",
-              "width": 545,
-              "height": 427
+              "width": 1090,
+              "height": 854
             },
             "imageSide": "right",
             "items": [
@@ -1421,8 +1421,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/desk-review-2.webp",
               "alt": "Capital Investment LLC advisors reviewing a transaction at a desk",
-              "width": 545,
-              "height": 427
+              "width": 1090,
+              "height": 854
             },
             "imageSide": "left",
             "items": [
@@ -1454,8 +1454,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/networking-event-logo.webp",
           "alt": "Capital Investment LLC networking event",
-          "width": 746,
-          "height": 446
+          "width": 1492,
+          "height": 892
         },
         "imageSide": "left",
         "hFont": "serif",
@@ -1515,8 +1515,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/advisors-talking.webp",
           "alt": "Capital Investment LLC advisors talking at a networking event",
-          "width": 603,
-          "height": 429
+          "width": 1206,
+          "height": 858
         },
         "listHeading": "Here’s Why Clients Trust Us",
         "items": [
@@ -1560,8 +1560,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/us-capitol-2.webp",
               "alt": "U.S. Capitol in Washington, D.C. at sunset",
-              "width": 609,
-              "height": 558
+              "width": 1218,
+              "height": 1116
             }
           },
           {
@@ -1593,8 +1593,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/miami-beach-aerial.webp",
               "alt": "Aerial view of the Miami Beach coastline",
-              "width": 609,
-              "height": 559
+              "width": 1218,
+              "height": 1118
             }
           }
         ],
@@ -1632,8 +1632,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -1649,8 +1649,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -1669,8 +1669,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/lounge-meeting.webp",
           "alt": "Advisors meeting with clients in a lounge",
-          "width": 603,
-          "height": 433
+          "width": 1206,
+          "height": 866
         },
         "imageSide": "left",
         "items": [
@@ -1711,8 +1711,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/conversation-2.webp",
           "alt": "Professionals in conversation at an industry event",
-          "width": 603,
-          "height": 369
+          "width": 1206,
+          "height": 738
         },
         "items": [
           {
@@ -1758,8 +1758,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/us-capitol-3.webp",
               "alt": "U.S. Capitol in Washington, D.C. at sunset",
-              "width": 609,
-              "height": 559
+              "width": 1218,
+              "height": 1118
             }
           },
           {
@@ -1896,7 +1896,7 @@ export const fallbackPages: Page[] = [
     "group": "services",
     "order": 7,
     "seo": {
-      "title": "Property Valuation and Consulting | Capital Investment LLC",
+      "title": "Capital Real Estate Valuation and Consulting | Capital Investment LLC",
       "description": "Commercial property valuation and consulting for owners and investors in the Washington DC area, Virginia, Maryland and Miami."
     },
     "sections": [
@@ -1906,8 +1906,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -1923,8 +1923,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/miami-team.webp",
           "alt": "Capital Investment LLC team members at a networking event",
-          "width": 693,
-          "height": 552
+          "width": 1386,
+          "height": 1104
         },
         "imageSide": "right",
         "button": {
@@ -2003,8 +2003,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/conversation.webp",
               "alt": "Professionals in conversation at an industry event",
-              "width": 660,
-              "height": 869
+              "width": 1320,
+              "height": 1738
             },
             "imageSide": "right"
           },
@@ -2036,8 +2036,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/events/man-and-woman.webp",
               "alt": "Two professionals at a networking event",
-              "width": 660,
-              "height": 972
+              "width": 1320,
+              "height": 1944
             },
             "imageSide": "left"
           }
@@ -2112,8 +2112,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -2141,8 +2141,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/miami-team.webp",
           "alt": "Capital Investment LLC team members at a networking event",
-          "width": 693,
-          "height": 552
+          "width": 1386,
+          "height": 1104
         },
         "imageSide": "right",
         "button": {
@@ -2188,8 +2188,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/south-beach-aerial.webp",
               "alt": "Aerial view of South Beach, Miami",
-              "width": 606,
-              "height": 468
+              "width": 1212,
+              "height": 936
             }
           },
           {
@@ -2224,8 +2224,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/us-capitol.webp",
               "alt": "U.S. Capitol in Washington, D.C. at sunset",
-              "width": 606,
-              "height": 467
+              "width": 1212,
+              "height": 934
             }
           },
           {
@@ -2272,8 +2272,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/richmond-aerial.webp",
               "alt": "Aerial view of Richmond, Virginia and the James River",
-              "width": 606,
-              "height": 467
+              "width": 1212,
+              "height": 934
             }
           },
           {
@@ -2320,8 +2320,8 @@ export const fallbackPages: Page[] = [
             "image": {
               "src": "/images/places/annapolis.webp",
               "alt": "Historic downtown Annapolis, Maryland",
-              "width": 606,
-              "height": 467
+              "width": 1212,
+              "height": 934
             }
           }
         ],
@@ -2337,8 +2337,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-logo.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 602
+          "width": 2400,
+          "height": 1204
         },
         "items": [
           {
@@ -2438,8 +2438,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -2455,8 +2455,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -2476,8 +2476,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 609
+          "width": 2400,
+          "height": 1218
         },
         "items": [
           {
@@ -2577,8 +2577,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/lounge-meeting-2.webp",
           "alt": "Advisors meeting with clients in a lounge",
-          "width": 645,
-          "height": 336
+          "width": 1290,
+          "height": 672
         },
         "imageSide": "left",
         "items": [
@@ -2649,8 +2649,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/partners-talking.webp",
           "alt": "Capital Investment LLC partners in conversation",
-          "width": 693,
-          "height": 450
+          "width": 1386,
+          "height": 900
         },
         "imageSide": "right",
         "items": [
@@ -2749,8 +2749,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/miami-dusk.webp",
           "alt": "Miami skyline at dusk",
-          "width": 700,
-          "height": 394
+          "width": 2800,
+          "height": 1576
         },
         "hFont": "serif",
         "_key": "s1",
@@ -2766,8 +2766,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -2787,8 +2787,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 609
+          "width": 2400,
+          "height": 1218
         },
         "items": [
           {
@@ -2892,8 +2892,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/lounge-meeting-2.webp",
           "alt": "Advisors meeting with clients in a lounge",
-          "width": 645,
-          "height": 336
+          "width": 1290,
+          "height": 672
         },
         "imageSide": "left",
         "items": [
@@ -2931,8 +2931,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/partners-talking.webp",
           "alt": "Capital Investment LLC partners in conversation",
-          "width": 693,
-          "height": 450
+          "width": 1386,
+          "height": 900
         },
         "imageSide": "right",
         "items": [
@@ -3056,8 +3056,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/miami-cbd-night.webp",
           "alt": "Miami's Central Business District at night",
-          "width": 1344,
-          "height": 604
+          "width": 2688,
+          "height": 1208
         },
         "hFont": "serif",
         "_key": "s1",
@@ -3073,8 +3073,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -3233,8 +3233,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -3327,8 +3327,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -3478,8 +3478,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -3547,8 +3547,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/downtown-miami-towers.webp",
           "alt": "Street view of downtown Miami towers",
-          "width": 1200,
-          "height": 800
+          "width": 2400,
+          "height": 1600
         },
         "hFont": "serif",
         "_key": "s1",
@@ -3565,8 +3565,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -3714,8 +3714,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -3776,8 +3776,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/miami-dade-courthouse.webp",
           "alt": "Miami-Dade County Courthouse",
-          "width": 994,
-          "height": 924
+          "width": 1988,
+          "height": 1848
         },
         "hFont": "serif",
         "_key": "s1",
@@ -3793,8 +3793,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -3851,8 +3851,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/stephen-clark-center.webp",
           "alt": "Stephen P. Clark Government Center, Miami",
-          "width": 800,
-          "height": 530
+          "width": 1600,
+          "height": 1060
         },
         "imageSide": "right",
         "items": [
@@ -3954,8 +3954,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -4031,8 +4031,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/eighth-street-station.webp",
           "alt": "Eighth Street Station area in Miami",
-          "width": 1200,
-          "height": 960
+          "width": 2400,
+          "height": 1920
         },
         "hFont": "serif",
         "_key": "s1",
@@ -4048,8 +4048,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -4106,8 +4106,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/miami-metrorail.webp",
           "alt": "Metrorail train passing through downtown Miami",
-          "width": 500,
-          "height": 460
+          "width": 1000,
+          "height": 920
         },
         "imageSide": "right",
         "items": [
@@ -4210,8 +4210,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -4287,8 +4287,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/knight-concert-hall.webp",
           "alt": "Knight Concert Hall at the Adrienne Arsht Center, Miami",
-          "width": 979,
-          "height": 734
+          "width": 1958,
+          "height": 1468
         },
         "hFont": "serif",
         "_key": "s1",
@@ -4304,8 +4304,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -4466,8 +4466,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -4543,8 +4543,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/places/bicentennial-park.webp",
           "alt": "Aerial view of Bicentennial Park and the downtown Miami skyline",
-          "width": 1150,
-          "height": 767
+          "width": 2300,
+          "height": 1534
         },
         "hFont": "serif",
         "_key": "s1",
@@ -4560,8 +4560,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -4721,8 +4721,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -4798,8 +4798,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -4815,8 +4815,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -4836,8 +4836,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 609
+          "width": 2400,
+          "height": 1218
         },
         "items": [
           {
@@ -4991,8 +4991,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/partners-talking.webp",
           "alt": "Capital Investment LLC partners in conversation",
-          "width": 693,
-          "height": 450
+          "width": 1386,
+          "height": 900
         },
         "imageSide": "right",
         "items": [
@@ -5078,8 +5078,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "hFont": "serif",
         "_key": "s1",
@@ -5095,8 +5095,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -5116,8 +5116,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 609
+          "width": 2400,
+          "height": 1218
         },
         "items": [
           {
@@ -5214,8 +5214,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/lounge-meeting-2.webp",
           "alt": "Advisors meeting with clients in a lounge",
-          "width": 645,
-          "height": 336
+          "width": 1290,
+          "height": 672
         },
         "imageSide": "left",
         "items": [
@@ -5286,8 +5286,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/partners-talking.webp",
           "alt": "Capital Investment LLC partners in conversation",
-          "width": 693,
-          "height": 450
+          "width": 1386,
+          "height": 900
         },
         "imageSide": "right",
         "items": [
@@ -5417,8 +5417,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/team-at-event.webp",
           "alt": "Capital Investment LLC team members at an industry event",
-          "width": 674,
-          "height": 513
+          "width": 1348,
+          "height": 1026
         },
         "imageSide": "left",
         "hFont": "serif",
@@ -5771,8 +5771,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-wide.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 423
+          "width": 2400,
+          "height": 846
         },
         "items": [
           {
@@ -5825,8 +5825,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "items": [
@@ -6123,8 +6123,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "items": [
@@ -6213,8 +6213,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/events/two-professionals.webp",
           "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 653,
-          "height": 505
+          "width": 1306,
+          "height": 1010
         },
         "imageSide": "right",
         "button": {
@@ -6363,8 +6363,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-2024.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 710
+          "width": 2400,
+          "height": 1420
         },
         "items": [
           {
@@ -6432,8 +6432,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-logo-small.webp",
           "alt": "The Capital Investment LLC team under the company logo",
-          "width": 1200,
-          "height": 392
+          "width": 2400,
+          "height": 784
         },
         "_key": "s1",
         "overlay": 0.7,
@@ -6526,6 +6526,187 @@ export const fallbackPages: Page[] = [
     ]
   },
   {
+    "path": "/about-us/",
+    "title": "About Us",
+    "group": "company",
+    "order": 24,
+    "seo": {
+      "title": "About Us | Capital Investment LLC",
+      "description": "Capital Investment LLC was founded by Attorney Reza Sabaii in 2014. Commercial real estate sales, acquisitions, valuations, property management and development in DC, Virginia, Maryland and Miami."
+    },
+    "sections": [
+      {
+        "_type": "hero",
+        "heading": "About *Capital Investment LLC*",
+        "image": {
+          "src": "/images/team/group-photo-wide.webp",
+          "alt": "The Capital Investment LLC team",
+          "width": 2400,
+          "height": 846
+        },
+        "breadcrumbs": true,
+        "_key": "a1"
+      },
+      {
+        "_type": "intro",
+        "variant": "about",
+        "heading": "Your Trusted Partner in *Commercial Real Estate*",
+        "text": [
+          "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
+          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
+          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+        ],
+        "image": {
+          "src": "/images/events/desk-review.webp",
+          "alt": "Capital Investment LLC advisors reviewing a transaction at a desk",
+          "width": 1322,
+          "height": 1272
+        },
+        "imageSide": "right",
+        "button": {
+          "label": "Let's Chat",
+          "href": "#chat"
+        },
+        "_key": "a2"
+      },
+      {
+        "_type": "founder",
+        "eyebrow": "Our Founder",
+        "name": "Reza Sabaii, Esq.",
+        "role": "Founder & President · Principal Broker",
+        "text": [
+          "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+          "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
+          "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate."
+        ],
+        "quote": "Partner with Reza Sabaii, Esq. for unparalleled expertise and a proactive approach to your commercial real estate needs.",
+        "image": {
+          "src": "/images/team/reza-sabaii.webp",
+          "alt": "Reza Sabaii, Principal Broker at Capital Investment LLC",
+          "width": 1404,
+          "height": 1404
+        },
+        "button": {
+          "label": "View Reza’s Profile",
+          "href": "/team/reza-sabaii-esq/"
+        },
+        "_key": "a3"
+      },
+      {
+        "_type": "slider",
+        "variant": "process",
+        "heading": "The Benefits of Working With *Capital Investment*",
+        "text": [
+          "At Capital Investment, we offer a range of unique advantages that set us apart in the commercial real estate market. Our team serves commercial real estate needs across Washington DC, Virginia, Maryland, and Miami, FL, with precision:"
+        ],
+        "icon": true,
+        "items": [
+          {
+            "title": "10 Years of Local Expertise",
+            "text": [
+              "With over ten years of commercial real estate experience, we bring local market knowledge to every transaction, helping clients secure the best deals in the DC, Virginia, Maryland, and Miami commercial real estate markets."
+            ]
+          },
+          {
+            "title": "Attorney-Owned Advantage",
+            "text": [
+              "Led by Attorney Reza Sabaii, we handle all legal document reviews in-house, saving clients time and reducing legal fees that are often outsourced by other firms."
+            ]
+          },
+          {
+            "title": "Exclusive Off-Market Opportunities",
+            "text": [
+              "Thanks to our extensive network, we provide access to off-market properties that other firms can’t offer, giving our clients an edge in finding hidden opportunities."
+            ]
+          },
+          {
+            "title": "Partnerships with Landlords",
+            "text": [
+              "As property managers for numerous landlords, we have exclusive access to properties before they hit the market, ensuring clients get the first look at prime opportunities for buying or leasing."
+            ]
+          },
+          {
+            "title": "Local Offices and Staff",
+            "text": [
+              "With offices and dedicated teams in South Florida, D.C., Virginia, and Maryland, we offer personalized, in-person service, delivering exceptional support tailored to your needs."
+            ]
+          }
+        ],
+        "hFont": "serif",
+        "_key": "a4"
+      },
+      {
+        "_type": "cardGrid",
+        "heading": "What We *Do*",
+        "text": [
+          "Five commercial real estate services for investors, businesses, and property owners in Washington DC, Virginia, Maryland, and Miami, FL."
+        ],
+        "items": [
+          {
+            "title": "Investment Sales & Acquisitions for Local and Foreign Investors",
+            "text": [
+              "Capital Investment LLC specializes in helping local and foreign investors buy and sell commercial properties. With deep market knowledge and a strategic approach, we provide tailored solutions that maximize investment returns, ensuring a smooth process from acquisition to sale across U.S. markets."
+            ],
+            "href": "/services/investment-sales-and-acquisition-services/"
+          },
+          {
+            "title": "Commercial Real Estate Valuation & Consultation",
+            "text": [
+              "Our expert team delivers precise commercial real estate valuations and consultation services. Using comprehensive market analysis, we guide investors in making informed decisions, offering insights into property value, market conditions, and investment potential to enhance profitability and mitigate risks."
+            ],
+            "href": "/services/valuation-consultation/"
+          },
+          {
+            "title": "Landlord & Tenant Representation",
+            "text": [
+              "Capital Investment LLC provides dedicated landlord and tenant representation services. Our team advocates for your best interests, negotiating lease agreements, resolving disputes, and ensuring optimal terms for both parties. Whether leasing, renegotiating, or managing relationships, we prioritize your goals with a collaborative approach."
+            ],
+            "href": "/services/landlord-and-tenant-representation/"
+          },
+          {
+            "title": "Commercial Property Management",
+            "text": [
+              "We offer comprehensive commercial property management services that ensure your property is well-maintained and profitable. From daily operations to financial management, our team handles tenant relations, maintenance, and asset performance to help property owners achieve long-term success and maximize their investments."
+            ],
+            "href": "/services/property-management/"
+          },
+          {
+            "title": "Development & Project Management",
+            "text": [
+              "Our development and project management services are designed to bring your commercial real estate visions to life. From planning and permitting to construction oversight, Capital Investment LLC ensures every project is completed on time, within budget, and aligned with your strategic goals for growth and development."
+            ],
+            "href": "/services/development-services-and-project-management/"
+          }
+        ],
+        "_key": "a5"
+      },
+      {
+        "_type": "officeCards",
+        "eyebrow": "Our Offices",
+        "heading": "Serving You Where You Need Us Most",
+        "offices": [
+          "tysons",
+          "dc",
+          "miami",
+          "bethesda"
+        ],
+        "_key": "a6"
+      },
+      {
+        "_type": "cta",
+        "heading": "Ready to Work With *Capital Investment LLC?*",
+        "text": [
+          "Leave your name, email and phone number and ask to be contacted about your property or investment."
+        ],
+        "button": {
+          "label": "Let's Chat",
+          "href": "#chat"
+        },
+        "_key": "a7"
+      }
+    ]
+  },
+  {
     "path": "/our-team/",
     "title": "Our Team",
     "group": "company",
@@ -6541,8 +6722,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "breadcrumbs": true,
         "align": "left",
@@ -6573,8 +6754,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "breadcrumbs": true,
         "align": "left",
@@ -6618,8 +6799,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "breadcrumbs": true,
         "align": "left",
@@ -6684,8 +6865,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "breadcrumbs": true,
         "align": "left",
@@ -6779,8 +6960,8 @@ export const fallbackPages: Page[] = [
         "image": {
           "src": "/images/team/group-photo-white-2.webp",
           "alt": "The Capital Investment LLC team",
-          "width": 1200,
-          "height": 631
+          "width": 2400,
+          "height": 1262
         },
         "breadcrumbs": true,
         "align": "left",
@@ -6802,7 +6983,7 @@ export const fallbackPages: Page[] = [
     "order": 31,
     "seo": {
       "title": "Privacy Policy | Capital Investment LLC",
-      "description": "How Capital Investment LLC collects, uses and protects personal information submitted through this website."
+      "description": "How Capital Investment LLC collects, uses and protects personal information submitted through this website, and your CCPA and GDPR privacy rights."
     },
     "sections": [
       {

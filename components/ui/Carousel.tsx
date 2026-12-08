@@ -17,6 +17,7 @@ export function Carousel({
   autoplay = 0,
   arrows = "none",
   dots = false,
+  counter = false,
   gapClass = "gap-[20px]",
   trackClass = "",
   className = "",
@@ -30,6 +31,8 @@ export function Carousel({
   autoplay?: number;
   arrows?: "none" | "sides" | "below";
   dots?: boolean;
+  /** "01 / 08" between the arrows below the track. */
+  counter?: boolean;
   gapClass?: string;
   /** Extra track classes, e.g. side padding + matching scroll padding so neighbours peek in. */
   trackClass?: string;
@@ -112,11 +115,11 @@ export function Carousel({
       aria-label={dir < 0 ? "Previous slide" : "Next slide"}
       className={
         arrows === "below"
-          ? "flex h-[32px] w-[32px] items-center justify-center rounded-full bg-copper text-white transition-opacity hover:opacity-85"
-          : "absolute top-1/2 z-10 flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-[0_0_10px_rgb(0_0_0/0.15)] " + (dir < 0 ? "left-[2px]" : "right-[2px]")
+          ? "flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+          : "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-ink shadow-card transition-colors hover:border-ink " + (dir < 0 ? "left-2" : "right-2")
       }
     >
-      {dir < 0 ? <ChevronLeft className="h-[12px] w-[12px]" /> : <ChevronRight className="h-[12px] w-[12px]" />}
+      {dir < 0 ? <ChevronLeft className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
     </button>
   );
 
@@ -135,12 +138,22 @@ export function Carousel({
           {arrowBtn(1)}
         </>
       ) : null}
-      {arrows === "below" && count > 1 ? <div className="mt-[20px] flex justify-center gap-[10px]">{[arrowBtn(-1), arrowBtn(1)].map((b, i) => <span key={i}>{b}</span>)}</div> : null}
+      {arrows === "below" && count > 1 ? (
+        <div className="mt-10 flex items-center justify-start gap-4">
+          {arrowBtn(-1)}
+          {counter ? (
+            <span className="caps min-w-[64px] text-center text-muted" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
+          ) : null}
+          {arrowBtn(1)}
+        </div>
+      ) : null}
       {dots && count > 1 ? (
         <div className="mt-[20px] flex justify-center gap-[6px]">
           {slides.map((_, i) => (
             <button key={i} type="button" onClick={() => scrollTo(i)} aria-label={`Go to slide ${i + 1}`} aria-current={i === index ? "true" : undefined} className="p-[3px]">
-              <span className={`block h-[8px] w-[8px] rounded-full transition-colors ${i === index ? "bg-copper" : "bg-[#d8c2b2]"}`} />
+              <span className={`block h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-copper" : "w-1.5 bg-line"}`} />
             </button>
           ))}
         </div>

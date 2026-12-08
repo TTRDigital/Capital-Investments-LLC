@@ -6,10 +6,19 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import type { Page } from "@/lib/types";
+import { fallbackPages } from "@/lib/data/pages";
+import { DESIGN_ATTR, asServiceSections, isContentPage } from "@/lib/content-page";
+import { ContentSchema } from "@/components/sections/ContentParts";
+
+/** Paths of the site's own pages. Any other page made only of text sections is a TTR OS page (lib/content-page.ts). */
+const BUILT_IN = new Set(fallbackPages.map((p) => p.path));
 
 /* Every page except team members: home, services, service areas, company, legal and form pages. */
 
-export const dynamicParams = false;
+// A path that was not built ahead is rendered on request: in draft preview (lib/preview.ts) that is how an
+// unpublished page (e.g. TTR OS's scratch draft) shows. For visitors nothing changes: published content has no
+// such path, so the page is not found and it is the same 404 as before.
+export const dynamicParams = true;
 
 type Params = { slug?: string[] };
 const toPath = (slug?: string[]) => (slug?.length ? `/${slug.join("/")}/` : "/");
@@ -43,15 +52,23 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
   const [page, pages, settings, team] = await Promise.all([getPage(path), getPages(), getSiteSettings(), getTeam()]);
   if (!page) notFound();
   const crumbs = trail(page, pages);
-  const faqs = page.sections.flatMap((s) => (s._type === "faq" ? s.items : []));
+  // A page TTR OS wrote is laid out in the service pages' own sections (TTR-3659, TTR-3766: no new design).
+  const ttr = isContentPage(page, BUILT_IN);
+  const sections = ttr ? asServiceSections(page, settings) : page.sections;
+  const faqs = sections.flatMap((s) => (s._type === "faq" ? s.items : []));
   return (
     <>
       {path !== "/" ? <JsonLd data={breadcrumbSchema(crumbs.map((c) => ({ name: c.label, path: c.path })))} /> : null}
       {page.group === "services" && path !== "/services/" ? <JsonLd data={serviceSchema(page.title, page.seo.description, page.path)} /> : null}
       {faqs.length ? <JsonLd data={faqSchema(faqs)} /> : null}
-      {page.sections.map((s, i) => (
-        <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />
-      ))}
+      {ttr ? (
+        <div {...DESIGN_ATTR}>
+          <ContentSchema page={page} faqs={[]} image="/images/team/group-photo-white-2.webp" />
+          {sections.map((s, i) => <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />)}
+        </div>
+      ) : (
+        page.sections.map((s, i) => <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />)
+      )}
     </>
   );
 }
