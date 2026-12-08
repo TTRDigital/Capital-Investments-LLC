@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, RESUME_MAX_BYTES, type FormKind } from "@/lib/lead-options";
+import { leadDelivered, sendLead } from "@/lib/conversions";
 
 /*
  * The old site's four forms, same fields, plus a consent checkbox:
@@ -137,9 +138,9 @@ export function LeadForm({
         res = await fetch("/api/lead/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       }
       if (!res.ok) throw new Error(String(res.status));
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] };
-      w.gtag?.("event", "generate_lead", { form: kind });
-      w.dataLayer?.push({ event: "generate_lead", form: kind });
+      const body = await res.json().catch(() => null);
+      // One generate_lead, only for a form TTR OS received (not the spam trap's quiet "ok"; TTR-3844).
+      if (leadDelivered(body)) sendLead({ form: kind });
       const to = THANK_YOU[kind];
       if (to) router.push(to);
       else setStatus("sent");
