@@ -14,6 +14,7 @@ import type {
   TeamMember,
 } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
+import { LazyMap } from "@/components/ui/LazyMap";
 import { Inline, Rich } from "@/components/ui/Rich";
 import { ArrowRight, Minus, Phone, Pin, Plus } from "@/components/ui/Icons";
 import { LeadForm } from "@/components/forms/LeadForm";
@@ -112,7 +113,7 @@ export function OfficeList({ offices }: { s: OfficeListSection; offices: Office[
               <h2 className="h-sub">{o.label}</h2>
               <OfficeContact o={o} address={o.address} />
             </div>
-            <iframe title={`Map of the ${o.name} office`} src={mapSrc(o.mapQuery, 15)} loading="lazy" className="h-[240px] w-full rounded-[14px] border-0 grayscale-[45%] sepia-[12%] md:h-full md:min-h-[280px]" referrerPolicy="no-referrer-when-downgrade" />
+            <LazyMap title={`Map of the ${o.name} office`} src={mapSrc(o.mapQuery, 15)} className="h-[240px] w-full rounded-[14px] border-0 grayscale-[45%] sepia-[12%] md:h-full md:min-h-[280px]" />
             <div className="relative min-h-[240px] overflow-hidden rounded-[14px]">
               <Picture img={o.image} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
             </div>

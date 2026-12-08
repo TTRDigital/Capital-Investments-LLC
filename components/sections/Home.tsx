@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { ComparisonSection, Img, OfficeMapsSection, Office, TeamCarouselSection, TeamMember } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
+import { LazyMap } from "@/components/ui/LazyMap";
 import { Carousel } from "@/components/ui/Carousel";
 import { Phone, Pin } from "@/components/ui/Icons";
 import { CheckMark, PillButton, Reveal, Rule, Section, Title } from "@/components/sections/parts";
@@ -135,7 +136,7 @@ export function OfficeMaps({ s, offices }: { s: OfficeMapsSection; offices: Offi
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {offices.map((o) => (
             <Reveal key={o.key} className="card overflow-hidden p-2.5">
-              <iframe title={`Map of the ${o.name} office`} src={mapSrc(o.mapQuery)} loading="lazy" className="h-[260px] w-full rounded-[14px] border-0 grayscale-[45%] sepia-[12%] md:h-[320px]" referrerPolicy="no-referrer-when-downgrade" />
+              <LazyMap title={`Map of the ${o.name} office`} src={mapSrc(o.mapQuery)} className="h-[260px] w-full rounded-[14px] border-0 grayscale-[45%] sepia-[12%] md:h-[320px]" />
               <div className="px-5 pb-6 pt-7 md:px-8 md:pb-8">
                 <h3 className="h-sub">{o.label}</h3>
                 <p className="mt-3 flex gap-2.5 text-[15px] leading-relaxed">
