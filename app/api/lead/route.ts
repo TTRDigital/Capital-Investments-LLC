@@ -129,5 +129,5 @@ export async function POST(req: Request) {
     console.error("[lead] could not send to TTR OS", String(e).slice(0, 200));
     return reply(502, { ok: false, error: "Please call us instead." });
   }
-  return reply(200, { ok: true });
+  return reply(200, { ok: true, delivered: true });
 }
