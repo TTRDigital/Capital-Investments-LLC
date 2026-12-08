@@ -84,6 +84,7 @@ export const fallbackSettings: SiteSettings = {
         },
       ],
     },
+    { label: "Beyond the Deal", href: "/beyond-the-deal/" },
     {
       label: "Service Area",
       href: "/locations/",
