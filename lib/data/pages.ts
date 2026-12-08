@@ -173,7 +173,7 @@ export const fallbackPages: Page[] = [
         "heading": "About Us",
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
-          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+          "With offices in Tysons, Washington DC, Bethesda and Miami, we’re here to help."
         ],
         "image": {
           "src": "/images/team/group-photo-logo-tab.webp",
@@ -324,9 +324,11 @@ export const fallbackPages: Page[] = [
       },
       {
         "_type": "officeMaps",
-        "heading": "Two Convenient Locations",
+        "heading": "Our Offices",
         "offices": [
           "tysons",
+          "dc",
+          "bethesda",
           "miami"
         ],
         "_key": "s7"
@@ -6554,7 +6556,7 @@ export const fallbackPages: Page[] = [
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
           "Our team helps owners, investors and businesses with commercial real estate brokerage, leasing, investment sales and property management, backed by in-house legal review.",
-          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+          "With offices in Tysons, Washington DC, Bethesda and Miami, we’re here to help."
         ],
         "image": {
           "src": "/images/events/desk-review.webp",
