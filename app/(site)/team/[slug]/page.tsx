@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTeam, getTeamMember } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbSchema, personSchema } from "@/lib/schema";
+import { seoSchema, teamJsonLd } from "@/lib/page-schema";
 import { JsonLd } from "@/components/ui/JsonLd";
 import Link from "next/link";
 import { Picture } from "@/components/ui/Picture";
@@ -29,11 +29,9 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const m = await getTeamMember(slug);
   if (!m) notFound();
-  const path = `/team/${m.slug}/`;
   return (
     <>
-      <JsonLd data={personSchema(m, path)} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Our Team", path: "/our-team/" }, { name: m.name, path }])} />
+      {(seoSchema(m.seo) ?? teamJsonLd(m)).map((d, i) => <JsonLd key={i} data={d} />)}
       <section className="bg-paper pb-20 pt-10 md:pb-32 md:pt-16">
         <div className="container-box">
           <nav aria-label="Breadcrumb" className="caps text-muted">

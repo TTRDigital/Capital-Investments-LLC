@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { getSiteSettings } from "@/lib/content";
 import { businessSchema } from "@/lib/schema";
 import { revealScript } from "@/lib/reveal-script";
@@ -40,6 +41,9 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       <script src="https://portal.ttrdigitalmarketing.com/api/site/script/5a23a7758595" data-site={TTR_SITE} defer />
       <ReviewBar />
+      {/* TTR OS edit link (TTR-3855): does nothing without the edit token in the URL fragment. Loaded at browser idle,
+          after everything else, so it can never hold up the page or move anything; a failed load is ignored. */}
+      <Script src="https://portal.ttrdigitalmarketing.com/api/site/edit/bar" strategy="lazyOnload" />
     </>
   );
 }

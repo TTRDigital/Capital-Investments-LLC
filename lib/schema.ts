@@ -1,6 +1,6 @@
-import type { Office, SiteSettings, TeamMember } from "@/lib/types";
-import { absoluteUrl } from "@/lib/site";
-import { plain } from "@/components/ui/Rich";
+import type { Office, SiteSettings, TeamMember } from "./types.ts";
+import { absoluteUrl } from "./site.ts";
+import { plain } from "./plain.ts";
 
 /* JSON-LD built only from facts on the site (offices, phones, social profiles). No ratings or reviews. */
 

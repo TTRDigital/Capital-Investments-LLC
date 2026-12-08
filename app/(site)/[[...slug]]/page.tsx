@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPage, getPages, getSiteSettings, getTeam } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
+import { pageJsonLd, seoSchema, trail } from "@/lib/page-schema";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import type { Page } from "@/lib/types";
@@ -35,18 +35,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return pageMetadata(page.seo, page.path, heroImg?.image);
 }
 
-/** Breadcrumb trail from the URL: each parent path that is a page. */
-function trail(page: Page, pages: Page[]) {
-  const parts = page.path.split("/").filter(Boolean);
-  const items: { label: string; href?: string; path: string }[] = [{ label: "Home", href: "/", path: "/" }];
-  parts.forEach((_, i) => {
-    const path = `/${parts.slice(0, i + 1).join("/")}/`;
-    const p = pages.find((x) => x.path === path);
-    if (p) items.push({ label: p.title, href: path === page.path ? undefined : path, path });
-  });
-  return items;
-}
-
 export default async function SitePage({ params }: { params: Promise<Params> }) {
   const path = toPath((await params).slug);
   const [page, pages, settings, team] = await Promise.all([getPage(path), getPages(), getSiteSettings(), getTeam()]);
@@ -55,12 +43,11 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
   // A page TTR OS wrote is laid out in the service pages' own sections (TTR-3659, TTR-3766: no new design).
   const ttr = isContentPage(page, BUILT_IN);
   const sections = ttr ? asServiceSections(page, settings) : page.sections;
-  const faqs = sections.flatMap((s) => (s._type === "faq" ? s.items : []));
+  // The page's own JSON-LD: seo.schema from Sanity when it is valid, else built here (lib/page-schema.ts).
+  const ld = seoSchema(page.seo) ?? pageJsonLd(page, crumbs, sections);
   return (
     <>
-      {path !== "/" ? <JsonLd data={breadcrumbSchema(crumbs.map((c) => ({ name: c.label, path: c.path })))} /> : null}
-      {page.group === "services" && path !== "/services/" ? <JsonLd data={serviceSchema(page.title, page.seo.description, page.path)} /> : null}
-      {faqs.length ? <JsonLd data={faqSchema(faqs)} /> : null}
+      {ld.map((d, i) => <JsonLd key={i} data={d} />)}
       {ttr ? (
         <div {...DESIGN_ATTR}>
           <ContentSchema page={page} faqs={[]} image="/images/team/group-photo-white-2.webp" />

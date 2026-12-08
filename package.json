@@ -8,7 +8,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --no-warnings --test lib/*.test.ts",
-    "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts"
+    "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts",
+    "load:pages": "node --experimental-strip-types --no-warnings scripts/load-pages.ts",
+    "check:load-schema": "jiti scripts/check-load-schema.ts",
+    "check:live-text": "node --experimental-strip-types --no-warnings scripts/check-live-text.ts"
   },
   "dependencies": {
     "@portabletext/react": "^8.0.1",

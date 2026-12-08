@@ -17,6 +17,23 @@ export const seo = defineType({
     defineField({ name: "description", title: "Meta description", type: "text", rows: 3, description: "Aim for under 160 characters.", validation: (r) => r.max(170).warning("Long descriptions may be cut off in Google.") }),
     defineField({ name: "image", title: "Social share image", type: "altImage", description: "1200 x 630. Leave empty to use the page's banner photo." }),
     defineField({ name: "noIndex", title: "Hide from search engines", type: "boolean", initialValue: false }),
+    defineField({
+      name: "schema",
+      title: "Structured data (JSON-LD)",
+      type: "text",
+      rows: 8,
+      description: "This page's own JSON-LD: one object or a list. When filled it replaces what the page builds (breadcrumbs, service, FAQ, person). Leave empty to use the built one.",
+      validation: (r) =>
+        r.custom((v) => {
+          if (!v) return true;
+          try {
+            JSON.parse(String(v));
+            return true;
+          } catch {
+            return "Not valid JSON";
+          }
+        }),
+    }),
   ],
 });
 
@@ -33,6 +50,10 @@ export const altImage = defineType({
       type: "string",
       description: 'Describe the photo for people who cannot see it, e.g. "Capital Investment LLC office building in Bethesda, MD". Leave empty only for decorative graphics.',
     }),
+    // The site's own file (public/images) when no photo is uploaded here (TTR-3851): the loader fills these, an upload wins.
+    defineField({ name: "src", title: "Site file", type: "string", readOnly: true, hidden: ({ parent }) => !parent?.src || !!parent?.asset }),
+    defineField({ name: "width", type: "number", readOnly: true, hidden: true }),
+    defineField({ name: "height", type: "number", readOnly: true, hidden: true }),
   ],
 });
 

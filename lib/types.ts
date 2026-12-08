@@ -13,7 +13,8 @@
 export type Img = { src: string; alt: string; width: number; height: number };
 export type Link = { label: string; href: string };
 export type Rich = string[];
-export type Seo = { title: string; description: string; noIndex?: boolean; image?: Img };
+/** `schema`: the page's own JSON-LD as text (one object or a list). When valid it replaces the JSON-LD the page builds (lib/page-schema.ts). */
+export type Seo = { title: string; description: string; noIndex?: boolean; image?: Img; schema?: string };
 
 /** A card / list entry: title plus paragraphs (bullets allowed). */
 export type Item = { title: string; text: Rich; icon?: Img; href?: string };

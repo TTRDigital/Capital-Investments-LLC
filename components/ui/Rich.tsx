@@ -86,4 +86,4 @@ export function HeadingText({ text }: { text: string }) {
   return <Inline text={text} />;
 }
 
-export const plain = (s: string) => s.replace(/\*\*|\*|_(?=\S)|(?<=\S)_|\[([^\]]+)\]\([^)]*\)/g, (m, label) => label ?? "").replace(/\n/g, " ");
+export { plain } from "@/lib/plain";
