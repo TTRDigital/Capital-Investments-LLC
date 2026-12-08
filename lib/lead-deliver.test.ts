@@ -4,8 +4,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deliverLead, deliverLeadWithFile, isTestLead, siteKey, ttrOsBody, SITE_ORIGIN, type Lead } from "./lead-deliver.ts";
-import { RESUME_ACCEPT, resumeProblem } from "./lead-options.ts";
+import { deliverLead, deliverLeadWithFile, isTestLead, resumeNotSent, siteKey, ttrOsBody, SITE_ORIGIN, type Lead } from "./lead-deliver.ts";
+import { RESUME_ACCEPT, RESUME_SERVER_PROBLEM, resumeProblem, resumeTooBigToSend } from "./lead-options.ts";
 
 /*
  * TTR-3952: Capital's website leads go to TTR OS's CRM, never to GoHighLevel or any webhook.
@@ -149,7 +149,8 @@ test("when the file arrives, no 'not delivered' text goes anywhere (TTR OS email
     for (const [, v] of fd.entries()) if (typeof v === "string") assert.doesNotMatch(v, /not delivered|did not reach|email it/i);
   });
   const route = readFileSync(join(ROOT, "app/api/lead/route.ts"), "utf8");
-  assert.doesNotMatch(route, /not delivered|resume_file/, "the route no longer adds a resume placeholder to the fields");
+  assert.doesNotMatch(route, /not delivered/, "the old placeholder is gone");
+  assert.match(route, /if \(hasResume && !resumeFile\) fields\.resume_file = resumeNotSent\(resumeName\);/, "the route adds the note only when the file is not being sent");
 });
 
 test("if the file post fails, the lead still goes the plain way, saying the file did not arrive", async () => {
@@ -163,12 +164,33 @@ test("if the file post fails, the lead still goes the plain way, saying the file
   });
 });
 
-test("resume files: PDF, DOC, DOCX, RTF, TXT, JPG, PNG under 4 MB, in the form's own words", () => {
+test("resume files: today's visible words, 5 MB visible limit, the file sent only up to 4 MB", () => {
   for (const n of ["a.pdf", "a.DOC", "a.docx", "a.rtf", "a.txt", "a.jpg", "a.jpeg", "a.png"]) assert.equal(resumeProblem(n, 1000), undefined, n);
-  assert.equal(resumeProblem("a.exe", 1000), "Please attach a PDF, Word, RTF, TXT, JPG or PNG file.");
-  assert.equal(resumeProblem("a.pdf", 4 * 1024 * 1024 + 1), "Please attach a file under 4 MB.");
-  assert.equal(resumeProblem("a.pdf", 4 * 1024 * 1024), undefined);
+  assert.equal(resumeProblem("a.exe", 1000), "Please attach a PDF or Word document.");
+  assert.equal(resumeProblem("a.pdf", 5 * 1024 * 1024 + 1), "Please attach a file under 5 MB.");
+  assert.equal(resumeProblem("a.pdf", 5 * 1024 * 1024), undefined, "4 to 5 MB is not refused");
+  assert.equal(resumeProblem("a.pdf", 4 * 1024 * 1024 + 1), undefined);
+  assert.equal(RESUME_SERVER_PROBLEM, "Please attach a PDF or Word document under 5 MB.");
+  assert.equal(resumeTooBigToSend(4 * 1024 * 1024), false);
+  assert.equal(resumeTooBigToSend(4 * 1024 * 1024 + 1), true);
+  assert.equal(resumeNotSent("Pat-CV.pdf"), "Pat-CV.pdf (the file did not reach TTR OS: ask the person to email it)");
   assert.equal(RESUME_ACCEPT, ".pdf,.doc,.docx,.rtf,.txt,.jpg,.jpeg,.png");
+});
+
+test("a 4 to 5 MB resume: the lead lands without the file, saying so, and no new words are shown", async () => {
+  await quiet(async () => {
+    const { calls, fn } = mockFetch([200]);
+    const lead = { ...CAREERS, fields: { ...CAREERS.fields, resume_file: resumeNotSent("Pat-Example-CV.pdf") } };
+    assert.equal(await deliverLead(lead, {}, fn), true);
+    assert.equal(calls[0].url, "https://portal.ttrdigitalmarketing.com/api/site/form");
+    assert.equal(new URLSearchParams(String(calls[0].init.body)).get("f_resume_file"), "Pat-Example-CV.pdf (the file did not reach TTR OS: ask the person to email it)");
+  });
+  const form = readFileSync(join(ROOT, "components/forms/LeadForm.tsx"), "utf8");
+  assert.match(form, /if \(resumeTooBigToSend\(file\.size\)\) body\.set\("resume_skipped", file\.name\);\s*else body\.set\("resume", file\);/);
+  const route = readFileSync(join(ROOT, "app/api/lead/route.ts"), "utf8");
+  assert.match(route, /resumeTooBigToSend\(resumeFile\.size\)\) resumeFile = null/);
+  assert.match(route, /fd\.get\("resume_skipped"\)/);
+  for (const src of [form, route, readFileSync(join(ROOT, "lib/lead-options.ts"), "utf8")]) assert.doesNotMatch(src, /4 MB"|RTF, TXT, JPG/, "no new visible wording");
 });
 
 /** Webhook addresses: a lead must never go to one, and the address must never be committed. */

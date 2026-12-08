@@ -1,8 +1,8 @@
-import { MIN_FILL_MS, attributionKeys, resumeProblem } from "@/lib/lead-options";
+import { MIN_FILL_MS, RESUME_SERVER_PROBLEM, attributionKeys, resumeProblem, resumeTooBigToSend } from "@/lib/lead-options";
 import { after } from "next/server";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
 import { pathOf, refusedPayload, sendRefused } from "@/lib/refused-report";
-import { deliverLead, deliverLeadWithFile, SITE_ORIGIN } from "@/lib/lead-deliver";
+import { deliverLead, deliverLeadWithFile, resumeNotSent, SITE_ORIGIN } from "@/lib/lead-deliver";
 
 /*
  * Lead forms (contact, consultation, careers; the first two take an optional
@@ -12,7 +12,7 @@ import { deliverLead, deliverLeadWithFile, SITE_ORIGIN } from "@/lib/lead-delive
  *   TTR_SITE_KEY   optional, the public site key from TTR OS (Capital > Integrations); else
  *                  NEXT_PUBLIC_TTR_SITE_KEY, else Capital's key, which also ships in every page
  *   TTR_OS_URL     optional, default https://portal.ttrdigitalmarketing.com
- * A careers resume is sent to TTR OS with the lead (PDF, Word, RTF, TXT, JPG or PNG, under 4 MB).
+ * A careers resume is sent to TTR OS with the lead when it is up to 4 MB; a 4 to 5 MB file is kept back and the lead says so.
  */
 export const runtime = "nodejs";
 
@@ -58,12 +58,17 @@ export async function POST(req: Request) {
       const fd = await req.formData();
       input = JSON.parse(String(fd.get("payload") ?? ""));
       const f = fd.get("resume");
+      const skipped = fd.get("resume_skipped");
       if (f && typeof f === "object" && "name" in f) {
         hasResume = true;
         resumeFile = f as File;
         resumeName = String(resumeFile.name).replace(/[^A-Za-z0-9._-]+/g, "-").slice(0, 120);
-        const problem = resumeProblem(resumeName, resumeFile.size);
-        if (problem) return reply(422, { ok: false, error: "Please check the form.", fields: { resume: problem } });
+        if (resumeProblem(resumeName, resumeFile.size)) return reply(422, { ok: false, error: "Please check the form.", fields: { resume: RESUME_SERVER_PROBLEM } });
+        if (resumeTooBigToSend(resumeFile.size)) resumeFile = null; // 4 to 5 MB: the lead goes without it
+      } else if (typeof skipped === "string" && skipped) {
+        // The form kept a 4 to 5 MB file back (too big to send through Vercel): the lead goes without it.
+        hasResume = true;
+        resumeName = skipped.replace(/[^A-Za-z0-9._-]+/g, "-").slice(0, 120);
       }
     } else {
       input = JSON.parse((await req.text()).slice(0, 64 * 1024));
@@ -125,6 +130,7 @@ export async function POST(req: Request) {
     test: input.test === 1 || input.test === "1" || input.test === true ? "1" : "",
   };
   for (const k of attributionKeys) fields[k] = text(input[k], 200);
+  if (hasResume && !resumeFile) fields.resume_file = resumeNotSent(resumeName);
 
   const leadOut = {
     form: verdict.possibleSpam ? `${SPAM_LABEL}: ${form}` : form,

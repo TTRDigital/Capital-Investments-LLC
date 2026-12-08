@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { preloadRecaptcha, recaptchaToken } from "@/lib/spam-guard";
-import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, type FormKind } from "@/lib/lead-options";
+import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, resumeTooBigToSend, type FormKind } from "@/lib/lead-options";
 import { leadDelivered, sendLead } from "@/lib/conversions";
 
 /*
@@ -135,7 +135,9 @@ export function LeadForm({
       if (kind === "careers" && file) {
         const body = new FormData();
         body.set("payload", JSON.stringify(payload));
-        body.set("resume", file);
+        // A 4 to 5 MB file is too big to send through Vercel: the lead goes without it, named so the team can ask for it.
+        if (resumeTooBigToSend(file.size)) body.set("resume_skipped", file.name);
+        else body.set("resume", file);
         res = await fetch("/api/lead/", { method: "POST", body });
       } else {
         res = await fetch("/api/lead/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

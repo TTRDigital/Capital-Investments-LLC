@@ -77,6 +77,9 @@ async function post(url: string, init: RequestInit, fetchFn: typeof fetch): Prom
   throw last;
 }
 
+/** The f_resume_file text when the file did not reach TTR OS (the file post failed, or the file was too big to send). */
+export const resumeNotSent = (name: string) => `${name} (the file did not reach TTR OS: ask the person to email it)`;
+
 export type Attachment = { name: string; type: string; bytes: Blob };
 
 /** The multipart body for /api/site/form/file: every field of ttrOsBody, plus the file under f_resume_file. */
@@ -115,7 +118,7 @@ export async function deliverLeadWithFile(lead: Lead, file: Attachment, env: Rec
     return true;
   } catch (e) {
     console.error("[lead] resume file post failed, sending the lead without the file:", String(e).slice(0, 200));
-    return deliverLead({ ...lead, fields: { ...lead.fields, resume_file: `${file.name} (the file did not reach TTR OS: ask the person to email it)` } }, env, fetchFn);
+    return deliverLead({ ...lead, fields: { ...lead.fields, resume_file: resumeNotSent(file.name) } }, env, fetchFn);
   }
 }
 
