@@ -47,7 +47,7 @@ export function OfficeCards({ s, offices }: { s: OfficeCardsSection; offices: Of
     <Section>
       <div className="container-box">
         <SectionHeader eyebrow={s.eyebrow} heading={s.heading} />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={`mt-12 grid gap-5 sm:grid-cols-2 ${offices.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {offices.map((o) => (
             <Reveal as="li" key={o.key} className="card overflow-hidden p-2.5">
               <Picture img={o.image} sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] h-auto w-full rounded-[14px] object-cover" />

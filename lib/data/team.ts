@@ -14,14 +14,14 @@ export const fallbackTeam: TeamMember[] = [
       "height": 1404
     },
     "bio": [
-      "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+      "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and offices in Washington DC, Tysons VA, and Miami, FL.",
       "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
       "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate.",
       "Partner with Reza Sabaii, Esq. for unparalleled expertise and a proactive approach to your commercial real estate needs.",
       "## Areas of Expertise",
       "Reza specializes in income-producing commercial assets: retail centers, office buildings, mixed-use properties, and multi-family investments. His practice covers acquisitions, dispositions, leasing, and commercial real estate financing, including 1031 exchange advisory. He represents both landlords and tenants, with a dedicated tenant-representation practice serving restaurant, medical, and dental clients.",
       "## Markets Served",
-      "Reza is active in Houston, Texas; Washington, D.C.; and Richmond, Virginia, backed by Capital Investment LLC offices in Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+      "Reza is active in Houston, Texas; Washington, D.C.; and Richmond, Virginia, backed by Capital Investment LLC offices in Washington DC, Tysons VA, and Miami, FL.",
       "## Background",
       "With more than 15 years in commercial real estate, Reza is the founder and President of Capital Investment LLC and serves as its Principal Broker. He holds a Juris Doctor from the George Washington University Law School.",
       "## Professional Profiles",
@@ -32,7 +32,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 419,
     "seo": {
       "title": "Reza Sabaii, ESQ., Principal Broker | Capital Investment LLC",
-      "description": "Reza Sabaii, ESQ. is the Principal Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Reza Sabaii, ESQ. is the Principal Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -57,7 +57,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 520,
     "seo": {
       "title": "David Krucoff, Associate Broker | Capital Investment LLC",
-      "description": "David Krucoff is an Associate Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "David Krucoff is an Associate Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -78,7 +78,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 534,
     "seo": {
       "title": "Mani Milan, MPS, Senior Vice President | Capital Investment LLC",
-      "description": "Mani Milan, MPS is a Senior Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Mani Milan, MPS is a Senior Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -101,7 +101,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 542,
     "seo": {
       "title": "Brooke Fontan, Vice President | Capital Investment LLC",
-      "description": "Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -123,7 +123,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 2377,
     "seo": {
       "title": "Justin Katz, Vice President | Capital Investment LLC",
-      "description": "Justin Katz is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Justin Katz is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -144,7 +144,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 537,
     "seo": {
       "title": "Christina Davies, Project Development | Capital Investment LLC",
-      "description": "Christina Davies works in Project Development at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Christina Davies works in Project Development at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -165,7 +165,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 538,
     "seo": {
       "title": "Boyd Lawrence, Real Estate Associate | Capital Investment LLC",
-      "description": "Boyd Lawrence is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Boyd Lawrence is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -187,7 +187,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 539,
     "seo": {
       "title": "Yassin Kadir, Real Estate Associate | Capital Investment LLC",
-      "description": "Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -215,7 +215,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 543,
     "seo": {
       "title": "Mikayel Aakil-Bey, Real Estate Associate | Capital Investment LLC",
-      "description": "Mikayel Aakil-Bey is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Mikayel Aakil-Bey is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -241,7 +241,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 545,
     "seo": {
       "title": "Ali Tofigh, ESQ, Real Estate Associate | Capital Investment LLC",
-      "description": "Ali Tofigh, ESQ is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Ali Tofigh, ESQ is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -262,7 +262,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 546,
     "seo": {
       "title": "Adam Benaim, Real Estate Associate | Capital Investment LLC",
-      "description": "Adam Benaim is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Adam Benaim is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -283,7 +283,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 547,
     "seo": {
       "title": "Sarah Lescallett, Real Estate Associate | Capital Investment LLC",
-      "description": "Sarah Lescallett is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Sarah Lescallett is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -307,7 +307,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 548,
     "seo": {
       "title": "Steven P. Moskowitz, Real Estate Associate",
-      "description": "Steven P. Moskowitz is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Steven P. Moskowitz is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -330,7 +330,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 549,
     "seo": {
       "title": "Cason Chatham, Real Estate Associate | Capital Investment LLC",
-      "description": "Cason Chatham is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Cason Chatham is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -353,7 +353,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 553,
     "seo": {
       "title": "Xandria Baleno, Real Estate Associate | Capital Investment LLC",
-      "description": "Xandria Baleno is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Xandria Baleno is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -376,7 +376,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 2088,
     "seo": {
       "title": "Catina Rhinehart, Real Estate Associate | Capital Investment LLC",
-      "description": "Catina Rhinehart is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Catina Rhinehart is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -399,7 +399,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 2742,
     "seo": {
       "title": "Ramzah Khan, Real Estate Associate | Capital Investment LLC",
-      "description": "Ramzah Khan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Ramzah Khan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -424,7 +424,7 @@ export const fallbackTeam: TeamMember[] = [
     "wpId": 2743,
     "seo": {
       "title": "Monica Morfin, Real Estate Associate | Capital Investment LLC",
-      "description": "Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
   {
@@ -445,7 +445,7 @@ export const fallbackTeam: TeamMember[] = [
     ],
     "seo": {
       "title": "Donya Taylor, Real Estate Associate | Capital Investment LLC",
-      "description": "Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami."
+      "description": "Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami."
     }
   },
 ];
