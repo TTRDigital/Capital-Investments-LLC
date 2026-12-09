@@ -40,16 +40,6 @@ export const fallbackSettings: SiteSettings = {
       mapQuery: "777 Brickell Avenue, Suite 160 Miami, FL 33131",
       image: images.miami,
     },
-    {
-      key: "bethesda",
-      name: "Bethesda, MD",
-      label: "Bethesda, MD",
-      address: "7809 Woodmont Ave #3A, Bethesda, MD 20814",
-      longAddress: "Bethesda, MD Office: 7809 Woodmont Ave #3A, Bethesda, MD 20814",
-      phone: "(240) 792-7525",
-      mapQuery: "7809 Woodmont Ave #3a, Bethesda, MD 20814",
-      image: images.bethesda,
-    },
   ],
   contactOffices: ["tysons", "miami"],
   social: [
