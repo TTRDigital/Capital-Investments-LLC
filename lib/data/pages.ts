@@ -1622,7 +1622,7 @@ export const fallbackPages: Page[] = [
     "group": "services",
     "order": 6,
     "seo": {
-      "title": "Commercial Property Management | Capital Investment LLC",
+      "title": "Property Management in DC & Miami | Capital Investment LLC",
       "description": "Property management for commercial owners in Washington DC, Virginia, Maryland and Miami, handled by the Capital Investment LLC team."
     },
     "sections": [
@@ -6532,7 +6532,7 @@ export const fallbackPages: Page[] = [
     "order": 24,
     "seo": {
       "title": "About Us | Capital Investment LLC",
-      "description": "Capital Investment LLC was founded by Attorney Reza Sabaii in 2014. Commercial real estate sales, acquisitions, valuations, property management and development in DC, Virginia, Maryland and Miami."
+      "description": "Founded by Attorney Reza Sabaii in 2014. Commercial real estate sales, acquisitions, valuations, property management and development in DC, VA, MD and Miami."
     },
     "sections": [
       {

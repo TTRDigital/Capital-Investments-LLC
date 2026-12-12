@@ -25,6 +25,14 @@ export const moves: Move[] = [
   { from: "/team/john-daly/", to: "/our-team/", why: "has left the firm" },
   { from: "/team/alex-parra/", to: "/our-team/", why: "has left the firm" },
   { from: "/team/connor-zarebi/", to: "/our-team/", why: "has left the firm" },
+  // Old WordPress team profiles with no page on the new site (404 before this, found in Search Console, TTR-4132).
+  { from: "/team/june-webb/", to: "/our-team/", why: "old profile, no page on the new site" },
+  { from: "/team/raghav-dumera/", to: "/our-team/", why: "old profile, no page on the new site" },
+  { from: "/team/kate-greenberg/", to: "/our-team/", why: "old profile, no page on the new site" },
+  { from: "/team/ross-wiczer/", to: "/our-team/", why: "old profile, no page on the new site" },
+  { from: "/team/monique-fray/", to: "/our-team/", why: "old profile, no page on the new site" },
+  { from: "/team/morgan-poirier/", to: "/our-team/", why: "old profile, no page on the new site" },
+  { from: "/about/our-team/", to: "/our-team/", why: "old WordPress team page address" },
   // The client has no newsletter: the signup pages are gone, the contact page is the closest match.
   { from: "/subscribe/", to: "/contact-us/", why: "newsletter signup removed" },
   { from: "/confirmation-thank-you/", to: "/contact-us/", why: "newsletter thank-you page removed" },

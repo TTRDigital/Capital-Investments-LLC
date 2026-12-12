@@ -25,6 +25,13 @@ Undo: delete the row in `lib/url-map.ts`. To undo everything, revert the PR.
 | `/team/john-daly/` | `/our-team/` | 301, person has left the firm (Reza, TTR-1419); profile, menu, carousel, sitemap and schema entries removed; old photo URLs answer 410 |
 | `/team/alex-parra/` | `/our-team/` | 301, person has left the firm (Reza, TTR-1419); profile, menu, carousel, sitemap and schema entries removed; old photo URLs answer 410 |
 | `/team/connor-zarebi/` | `/our-team/` | 301, person has left the firm (Reza, TTR-1419); profile, menu, carousel, sitemap and schema entries removed; old photo URLs answer 410 |
+| `/team/june-webb/` | `/our-team/` | 301, old WordPress profile with no page on the new site (was 404; in Search Console; TTR-4132) |
+| `/team/raghav-dumera/` | `/our-team/` | 301, old WordPress profile with no page on the new site (was 404; in Search Console; TTR-4132) |
+| `/team/kate-greenberg/` | `/our-team/` | 301, old WordPress profile with no page on the new site (was 404; in Search Console; TTR-4132) |
+| `/team/ross-wiczer/` | `/our-team/` | 301, old WordPress profile with no page on the new site (was 404; in Search Console; TTR-4132) |
+| `/team/monique-fray/` | `/our-team/` | 301, old WordPress profile with no page on the new site (was 404; in Search Console; TTR-4132) |
+| `/team/morgan-poirier/` | `/our-team/` | 301, old WordPress profile with no page on the new site (was 404; in Search Console; TTR-4132) |
+| `/about/our-team/` | `/our-team/` | 301, old WordPress team page address (was 404; TTR-4132) |
 | `/subscribe/` | `/contact-us/` | 301, newsletter removed (client has no newsletter) |
 | `/confirmation-thank-you/` | `/contact-us/` | 301, same |
 | `/newsletter-subscribe-thank-you/` | `/contact-us/` | 301, same |
