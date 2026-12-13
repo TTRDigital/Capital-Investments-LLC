@@ -9,7 +9,7 @@ export const fallbackPages: Page[] = [
     "order": 1,
     "seo": {
       "title": "Capital Investment LLC | Commercial Real Estate Advisors",
-      "description": "Offices in Tysons VA, Washington DC, Bethesda MD and Miami FL. Commercial leasing, investment sales, property management and valuation."
+      "description": "Offices in Tysons VA, Washington DC and Miami FL. Commercial leasing, investment sales, property management and valuation."
     },
     "sections": [
       {
@@ -173,7 +173,7 @@ export const fallbackPages: Page[] = [
         "heading": "About Us",
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
-          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+          "With offices in Tysons, Washington, D.C., and Miami, we’re here to help you succeed."
         ],
         "image": {
           "src": "/images/team/group-photo-logo-tab.webp",
@@ -2103,7 +2103,7 @@ export const fallbackPages: Page[] = [
     "order": 8,
     "seo": {
       "title": "Service Areas: DC, VA, MD and Miami | Capital Investment LLC",
-      "description": "Markets served by Capital Investment LLC: Washington DC, Northern Virginia, Maryland and Miami, with offices in Tysons, Washington DC, Bethesda and Miami."
+      "description": "Markets served by Capital Investment LLC: Washington DC, Northern Virginia, Maryland and Miami, with offices in Tysons, Washington DC and Miami."
     },
     "sections": [
       {
@@ -2127,8 +2127,7 @@ export const fallbackPages: Page[] = [
         "offices": [
           "tysons",
           "dc",
-          "miami",
-          "bethesda"
+          "miami"
         ],
         "_key": "s2"
       },
@@ -5069,7 +5068,7 @@ export const fallbackPages: Page[] = [
     "order": 19,
     "seo": {
       "title": "Commercial Real Estate in Maryland | Capital Investment LLC",
-      "description": "Commercial real estate in Maryland: leasing, investment sales, property management and valuation. Bethesda office at 7809 Woodmont Ave, (240) 792-7525."
+      "description": "Commercial real estate in Maryland: leasing, investment sales, property management and valuation."
     },
     "sections": [
       {
@@ -6422,8 +6421,8 @@ export const fallbackPages: Page[] = [
     "group": "company",
     "order": 24,
     "seo": {
-      "title": "Offices in Tysons, DC, Bethesda and Miami",
-      "description": "Addresses and phone numbers for the Capital Investment LLC offices in Tysons VA, Washington DC, Bethesda MD and Miami FL."
+      "title": "Offices in Tysons, DC and Miami",
+      "description": "Addresses and phone numbers for the Capital Investment LLC offices in Tysons VA, Washington DC and Miami FL."
     },
     "sections": [
       {
@@ -6444,8 +6443,7 @@ export const fallbackPages: Page[] = [
         "offices": [
           "tysons",
           "dc",
-          "miami",
-          "bethesda"
+          "miami"
         ],
         "_key": "s2"
       },
@@ -6554,7 +6552,7 @@ export const fallbackPages: Page[] = [
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
           "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
-          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+          "With offices in Tysons, Washington, D.C., and Miami, we’re here to help you succeed."
         ],
         "image": {
           "src": "/images/events/desk-review.webp",
@@ -6575,7 +6573,7 @@ export const fallbackPages: Page[] = [
         "name": "Reza Sabaii, Esq.",
         "role": "Founder & President · Principal Broker",
         "text": [
-          "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+          "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and offices in Washington DC, Tysons VA, and Miami, FL.",
           "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
           "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate."
         ],
@@ -6687,8 +6685,7 @@ export const fallbackPages: Page[] = [
         "offices": [
           "tysons",
           "dc",
-          "miami",
-          "bethesda"
+          "miami"
         ],
         "_key": "a6"
       },

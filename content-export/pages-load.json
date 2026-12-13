@@ -205,7 +205,7 @@
         "heading": "About Us",
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
-          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+          "With offices in Tysons, Washington, D.C., and Miami, we’re here to help you succeed."
         ],
         "image": {
           "_type": "altImage",
@@ -395,7 +395,7 @@
     "seo": {
       "_type": "seo",
       "title": "Capital Investment LLC | Commercial Real Estate Advisors",
-      "description": "Offices in Tysons VA, Washington DC, Bethesda MD and Miami FL. Commercial leasing, investment sales, property management and valuation.",
+      "description": "Offices in Tysons VA, Washington DC and Miami FL. Commercial leasing, investment sales, property management and valuation.",
       "schema": "[]"
     }
   },
@@ -2521,8 +2521,7 @@
         "offices": [
           "tysons",
           "dc",
-          "miami",
-          "bethesda"
+          "miami"
         ]
       },
       {
@@ -2880,7 +2879,7 @@
     "seo": {
       "_type": "seo",
       "title": "Service Areas: DC, VA, MD and Miami | Capital Investment LLC",
-      "description": "Markets served by Capital Investment LLC: Washington DC, Northern Virginia, Maryland and Miami, with offices in Tysons, Washington DC, Bethesda and Miami.",
+      "description": "Markets served by Capital Investment LLC: Washington DC, Northern Virginia, Maryland and Miami, with offices in Tysons, Washington DC and Miami.",
       "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Locations\",\"item\":\"https://www.capitalinvestmentllc.com/locations/\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What types of commercial properties do you specialize in?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We specialize in a variety of commercial properties, including office spaces, retail locations, industrial facilities, and multifamily residential units. Our team is equipped to assist with all aspects of commercial real estate.\"}},{\"@type\":\"Question\",\"name\":\"How can I determine the value of my commercial property?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our team offers comprehensive commercial real estate valuation and consultation services. We analyze market trends, property conditions, and comparable sales to provide you with an accurate valuation.\"}},{\"@type\":\"Question\",\"name\":\"What areas do you serve?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Capital Investment has offices in Miami, Florida, the Washington D.C. metro area, Virginia, and Maryland, allowing us to offer localized expertise and personalized service across these regions.\"}},{\"@type\":\"Question\",\"name\":\"Do you provide property management services?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes, we offer full-service property management, including tenant representation, lease negotiations, and ongoing property maintenance to ensure your investment is well-managed.\"}},{\"@type\":\"Question\",\"name\":\"How do you help clients find off-market opportunities?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our extensive network and partnerships with landlords give us exclusive access to off-market opportunities. We leverage these connections to provide our clients with unique investment options that may not be available through traditional channels.\"}},{\"@type\":\"Question\",\"name\":\"How can I get started with your services?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Getting started is easy! Simply contact your nearest Capital Investment office via phone or email to schedule a consultation. Our team will discuss your needs and outline how we can assist you in achieving your commercial real estate goals.\"}}]}]"
     }
   },
@@ -6436,7 +6435,7 @@
     "seo": {
       "_type": "seo",
       "title": "Commercial Real Estate in Maryland | Capital Investment LLC",
-      "description": "Commercial real estate in Maryland: leasing, investment sales, property management and valuation. Bethesda office at 7809 Woodmont Ave, (240) 792-7525.",
+      "description": "Commercial real estate in Maryland: leasing, investment sales, property management and valuation.",
       "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Locations\",\"item\":\"https://www.capitalinvestmentllc.com/locations/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Commercial Real Estate Services in Maryland\",\"item\":\"https://www.capitalinvestmentllc.com/locations/maryland/\"}]}]"
     }
   },
@@ -7696,8 +7695,7 @@
         "offices": [
           "tysons",
           "dc",
-          "miami",
-          "bethesda"
+          "miami"
         ]
       },
       {
@@ -7798,8 +7796,8 @@
     ],
     "seo": {
       "_type": "seo",
-      "title": "Offices in Tysons, DC, Bethesda and Miami",
-      "description": "Addresses and phone numbers for the Capital Investment LLC offices in Tysons VA, Washington DC, Bethesda MD and Miami FL.",
+      "title": "Offices in Tysons, DC and Miami",
+      "description": "Addresses and phone numbers for the Capital Investment LLC offices in Tysons VA, Washington DC and Miami FL.",
       "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Offices\",\"item\":\"https://www.capitalinvestmentllc.com/offices/\"}]}]"
     }
   },
@@ -7832,7 +7830,7 @@
         "text": [
           "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
           "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
-          "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
+          "With offices in Tysons, Washington, D.C., and Miami, we’re here to help you succeed."
         ],
         "image": {
           "_type": "altImage",
@@ -7854,7 +7852,7 @@
         "name": "Reza Sabaii, Esq.",
         "role": "Founder & President · Principal Broker",
         "text": [
-          "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+          "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and offices in Washington DC, Tysons VA, and Miami, FL.",
           "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
           "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate."
         ],
@@ -7987,8 +7985,7 @@
         "offices": [
           "tysons",
           "dc",
-          "miami",
-          "bethesda"
+          "miami"
         ]
       },
       {
@@ -8452,14 +8449,14 @@
       "height": 1404
     },
     "bio": [
-      "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and four office locations including Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+      "Reza Sabaii is the Principal Broker at Capital Investment LLC – a cutting edge commercial real estate company founded ten years ago which currently has twenty real estate associates and offices in Washington DC, Tysons VA, and Miami, FL.",
       "His extensive knowledge in commercial real estate encompasses acquisitions, dispositions, leasing, and financing. Reza’s strategic insights and meticulous attention to detail have earned him a reputation as a trusted advisor to developers, investors, and corporations seeking to maximize their real estate portfolios.",
       "Reza holds a Juris Doctor degree from the George Washington University Law School and has the respect of industry leaders because of his wealth of expertise in all aspects of commercial real estate.",
       "Partner with Reza Sabaii, Esq. for unparalleled expertise and a proactive approach to your commercial real estate needs.",
       "## Areas of Expertise",
       "Reza specializes in income-producing commercial assets: retail centers, office buildings, mixed-use properties, and multi-family investments. His practice covers acquisitions, dispositions, leasing, and commercial real estate financing, including 1031 exchange advisory. He represents both landlords and tenants, with a dedicated tenant-representation practice serving restaurant, medical, and dental clients.",
       "## Markets Served",
-      "Reza is active in Houston, Texas; Washington, D.C.; and Richmond, Virginia, backed by Capital Investment LLC offices in Washington DC, Tysons VA, Bethesda MD, and Miami, FL.",
+      "Reza is active in Houston, Texas; Washington, D.C.; and Richmond, Virginia, backed by Capital Investment LLC offices in Washington DC, Tysons VA, and Miami, FL.",
       "## Background",
       "With more than 15 years in commercial real estate, Reza is the founder and President of Capital Investment LLC and serves as its Principal Broker. He holds a Juris Doctor from the George Washington University Law School.",
       "## Professional Profiles",
@@ -8475,8 +8472,8 @@
     "seo": {
       "_type": "seo",
       "title": "Reza Sabaii, ESQ., Principal Broker | Capital Investment LLC",
-      "description": "Reza Sabaii, ESQ. is the Principal Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/#person\",\"name\":\"Reza Sabaii, ESQ.\",\"jobTitle\":\"Principal Broker\",\"url\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/reza-sabaii.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Reza Sabaii, ESQ. is the Principal Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"sameAs\":[\"https://www.linkedin.com/in/reza-sabaii/\",\"https://www.loopnet.com/commercial-real-estate-brokers/profile/reza-sabaii/pgtt4erb/39922577\",\"https://www.homes.com/real-estate-agents/reza-sabaii/wg37z0j/\",\"https://thebrokerlist.com/reza-sabaii\",\"https://www.showcase.com/p/reza-sabaii/7697071/\"],\"alumniOf\":{\"@type\":\"CollegeOrUniversity\",\"name\":\"George Washington University\"},\"telephone\":\"+12025805010\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Reza Sabaii, ESQ.\",\"item\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/\"}]}]"
+      "description": "Reza Sabaii, ESQ. is the Principal Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/#person\",\"name\":\"Reza Sabaii, ESQ.\",\"jobTitle\":\"Principal Broker\",\"url\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/reza-sabaii.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Reza Sabaii, ESQ. is the Principal Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"sameAs\":[\"https://www.linkedin.com/in/reza-sabaii/\",\"https://www.loopnet.com/commercial-real-estate-brokers/profile/reza-sabaii/pgtt4erb/39922577\",\"https://www.homes.com/real-estate-agents/reza-sabaii/wg37z0j/\",\"https://thebrokerlist.com/reza-sabaii\",\"https://www.showcase.com/p/reza-sabaii/7697071/\"],\"alumniOf\":{\"@type\":\"CollegeOrUniversity\",\"name\":\"George Washington University\"},\"telephone\":\"+12025805010\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Reza Sabaii, ESQ.\",\"item\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/\"}]}]"
     }
   },
   {
@@ -8508,8 +8505,8 @@
     "seo": {
       "_type": "seo",
       "title": "David Krucoff, Associate Broker | Capital Investment LLC",
-      "description": "David Krucoff is an Associate Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/david-krucoff/#person\",\"name\":\"David Krucoff\",\"jobTitle\":\"Associate Broker\",\"url\":\"https://www.capitalinvestmentllc.com/team/david-krucoff/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/david-krucoff.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"David Krucoff is an Associate Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+12024377443\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"David Krucoff\",\"item\":\"https://www.capitalinvestmentllc.com/team/david-krucoff/\"}]}]"
+      "description": "David Krucoff is an Associate Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/david-krucoff/#person\",\"name\":\"David Krucoff\",\"jobTitle\":\"Associate Broker\",\"url\":\"https://www.capitalinvestmentllc.com/team/david-krucoff/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/david-krucoff.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"David Krucoff is an Associate Broker at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+12024377443\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"David Krucoff\",\"item\":\"https://www.capitalinvestmentllc.com/team/david-krucoff/\"}]}]"
     }
   },
   {
@@ -8537,8 +8534,8 @@
     "seo": {
       "_type": "seo",
       "title": "Mani Milan, MPS, Senior Vice President | Capital Investment LLC",
-      "description": "Mani Milan, MPS is a Senior Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/mani-milan-mps/#person\",\"name\":\"Mani Milan, MPS\",\"jobTitle\":\"Senior Vice President\",\"url\":\"https://www.capitalinvestmentllc.com/team/mani-milan-mps/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/mani-milan.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Mani Milan, MPS is a Senior Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+13018010904\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Mani Milan, MPS\",\"item\":\"https://www.capitalinvestmentllc.com/team/mani-milan-mps/\"}]}]"
+      "description": "Mani Milan, MPS is a Senior Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/mani-milan-mps/#person\",\"name\":\"Mani Milan, MPS\",\"jobTitle\":\"Senior Vice President\",\"url\":\"https://www.capitalinvestmentllc.com/team/mani-milan-mps/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/mani-milan.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Mani Milan, MPS is a Senior Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+13018010904\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Mani Milan, MPS\",\"item\":\"https://www.capitalinvestmentllc.com/team/mani-milan-mps/\"}]}]"
     }
   },
   {
@@ -8568,8 +8565,8 @@
     "seo": {
       "_type": "seo",
       "title": "Brooke Fontan, Vice President | Capital Investment LLC",
-      "description": "Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/brooke-fontan/#person\",\"name\":\"Brooke Fontan\",\"jobTitle\":\"Vice President\",\"url\":\"https://www.capitalinvestmentllc.com/team/brooke-fontan/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/brooke-fontan.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+15713549167\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Brooke Fontan\",\"item\":\"https://www.capitalinvestmentllc.com/team/brooke-fontan/\"}]}]"
+      "description": "Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/brooke-fontan/#person\",\"name\":\"Brooke Fontan\",\"jobTitle\":\"Vice President\",\"url\":\"https://www.capitalinvestmentllc.com/team/brooke-fontan/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/brooke-fontan.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Brooke Fontan is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+15713549167\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Brooke Fontan\",\"item\":\"https://www.capitalinvestmentllc.com/team/brooke-fontan/\"}]}]"
     }
   },
   {
@@ -8598,8 +8595,8 @@
     "seo": {
       "_type": "seo",
       "title": "Justin Katz, Vice President | Capital Investment LLC",
-      "description": "Justin Katz is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/justin-katz/#person\",\"name\":\"Justin Katz\",\"jobTitle\":\"Vice President\",\"url\":\"https://www.capitalinvestmentllc.com/team/justin-katz/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/justin-katz.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Justin Katz is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+12029610922\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Justin Katz\",\"item\":\"https://www.capitalinvestmentllc.com/team/justin-katz/\"}]}]"
+      "description": "Justin Katz is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/justin-katz/#person\",\"name\":\"Justin Katz\",\"jobTitle\":\"Vice President\",\"url\":\"https://www.capitalinvestmentllc.com/team/justin-katz/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/justin-katz.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Justin Katz is a Vice President at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+12029610922\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Justin Katz\",\"item\":\"https://www.capitalinvestmentllc.com/team/justin-katz/\"}]}]"
     }
   },
   {
@@ -8627,8 +8624,8 @@
     "seo": {
       "_type": "seo",
       "title": "Christina Davies, Project Development | Capital Investment LLC",
-      "description": "Christina Davies works in Project Development at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/christina-davies/#person\",\"name\":\"Christina Davies\",\"jobTitle\":\"Project Development\",\"url\":\"https://www.capitalinvestmentllc.com/team/christina-davies/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/christina-davies.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Christina Davies works in Project Development at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+17039300585\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Christina Davies\",\"item\":\"https://www.capitalinvestmentllc.com/team/christina-davies/\"}]}]"
+      "description": "Christina Davies works in Project Development at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/christina-davies/#person\",\"name\":\"Christina Davies\",\"jobTitle\":\"Project Development\",\"url\":\"https://www.capitalinvestmentllc.com/team/christina-davies/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/christina-davies.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Christina Davies works in Project Development at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+17039300585\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Christina Davies\",\"item\":\"https://www.capitalinvestmentllc.com/team/christina-davies/\"}]}]"
     }
   },
   {
@@ -8656,8 +8653,8 @@
     "seo": {
       "_type": "seo",
       "title": "Boyd Lawrence, Real Estate Associate | Capital Investment LLC",
-      "description": "Boyd Lawrence is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/boyd-lawrence/#person\",\"name\":\"Boyd Lawrence\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/boyd-lawrence/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/boyd-lawrence.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Boyd Lawrence is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+15712254707\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Boyd Lawrence\",\"item\":\"https://www.capitalinvestmentllc.com/team/boyd-lawrence/\"}]}]"
+      "description": "Boyd Lawrence is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/boyd-lawrence/#person\",\"name\":\"Boyd Lawrence\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/boyd-lawrence/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/boyd-lawrence.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Boyd Lawrence is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+15712254707\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Boyd Lawrence\",\"item\":\"https://www.capitalinvestmentllc.com/team/boyd-lawrence/\"}]}]"
     }
   },
   {
@@ -8686,8 +8683,8 @@
     "seo": {
       "_type": "seo",
       "title": "Yassin Kadir, Real Estate Associate | Capital Investment LLC",
-      "description": "Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/yassin-kadir/#person\",\"name\":\"Yassin Kadir\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/yassin-kadir/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/yassin-kadir.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+12403899064\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Yassin Kadir\",\"item\":\"https://www.capitalinvestmentllc.com/team/yassin-kadir/\"}]}]"
+      "description": "Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/yassin-kadir/#person\",\"name\":\"Yassin Kadir\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/yassin-kadir/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/yassin-kadir.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Yassin Kadir is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+12403899064\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Yassin Kadir\",\"item\":\"https://www.capitalinvestmentllc.com/team/yassin-kadir/\"}]}]"
     }
   },
   {
@@ -8722,8 +8719,8 @@
     "seo": {
       "_type": "seo",
       "title": "Mikayel Aakil-Bey, Real Estate Associate | Capital Investment LLC",
-      "description": "Mikayel Aakil-Bey is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/mikayel-aakil-bey/#person\",\"name\":\"Mikayel Aakil-Bey\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/mikayel-aakil-bey/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/mikayel-aakil-bey.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Mikayel Aakil-Bey is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"sameAs\":[\"https://www.loopnet.com/commercial-real-estate-brokers/profile/mikayel-aakil-bey/8062w53b/40177975\",\"https://www.showcase.com/p/mikayel-aakil_bey/173965451/\"],\"telephone\":\"+13019569625\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Mikayel Aakil-Bey\",\"item\":\"https://www.capitalinvestmentllc.com/team/mikayel-aakil-bey/\"}]}]"
+      "description": "Mikayel Aakil-Bey is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/mikayel-aakil-bey/#person\",\"name\":\"Mikayel Aakil-Bey\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/mikayel-aakil-bey/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/mikayel-aakil-bey.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Mikayel Aakil-Bey is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"sameAs\":[\"https://www.loopnet.com/commercial-real-estate-brokers/profile/mikayel-aakil-bey/8062w53b/40177975\",\"https://www.showcase.com/p/mikayel-aakil_bey/173965451/\"],\"telephone\":\"+13019569625\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Mikayel Aakil-Bey\",\"item\":\"https://www.capitalinvestmentllc.com/team/mikayel-aakil-bey/\"}]}]"
     }
   },
   {
@@ -8756,8 +8753,8 @@
     "seo": {
       "_type": "seo",
       "title": "Ali Tofigh, ESQ, Real Estate Associate | Capital Investment LLC",
-      "description": "Ali Tofigh, ESQ is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/ali-tofigh-esq/#person\",\"name\":\"Ali Tofigh, ESQ\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/ali-tofigh-esq/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/ali-tofigh.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Ali Tofigh, ESQ is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"sameAs\":[\"https://www.linkedin.com/in/ali-tofigh-68a73861/\"],\"telephone\":\"+15104735221\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Ali Tofigh, ESQ\",\"item\":\"https://www.capitalinvestmentllc.com/team/ali-tofigh-esq/\"}]}]"
+      "description": "Ali Tofigh, ESQ is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/ali-tofigh-esq/#person\",\"name\":\"Ali Tofigh, ESQ\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/ali-tofigh-esq/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/ali-tofigh.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Ali Tofigh, ESQ is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"sameAs\":[\"https://www.linkedin.com/in/ali-tofigh-68a73861/\"],\"telephone\":\"+15104735221\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Ali Tofigh, ESQ\",\"item\":\"https://www.capitalinvestmentllc.com/team/ali-tofigh-esq/\"}]}]"
     }
   },
   {
@@ -8785,8 +8782,8 @@
     "seo": {
       "_type": "seo",
       "title": "Adam Benaim, Real Estate Associate | Capital Investment LLC",
-      "description": "Adam Benaim is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/adam-benaim/#person\",\"name\":\"Adam Benaim\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/adam-benaim/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/adam-benaim.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Adam Benaim is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+13019066200\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Adam Benaim\",\"item\":\"https://www.capitalinvestmentllc.com/team/adam-benaim/\"}]}]"
+      "description": "Adam Benaim is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/adam-benaim/#person\",\"name\":\"Adam Benaim\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/adam-benaim/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/adam-benaim.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Adam Benaim is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+13019066200\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Adam Benaim\",\"item\":\"https://www.capitalinvestmentllc.com/team/adam-benaim/\"}]}]"
     }
   },
   {
@@ -8814,8 +8811,8 @@
     "seo": {
       "_type": "seo",
       "title": "Sarah Lescallett, Real Estate Associate | Capital Investment LLC",
-      "description": "Sarah Lescallett is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/sarah-lescallett/#person\",\"name\":\"Sarah Lescallett\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/sarah-lescallett/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/sarah-lescallett.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Sarah Lescallett is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+17036238465\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Sarah Lescallett\",\"item\":\"https://www.capitalinvestmentllc.com/team/sarah-lescallett/\"}]}]"
+      "description": "Sarah Lescallett is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/sarah-lescallett/#person\",\"name\":\"Sarah Lescallett\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/sarah-lescallett/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/sarah-lescallett.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Sarah Lescallett is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+17036238465\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Sarah Lescallett\",\"item\":\"https://www.capitalinvestmentllc.com/team/sarah-lescallett/\"}]}]"
     }
   },
   {
@@ -8846,8 +8843,8 @@
     "seo": {
       "_type": "seo",
       "title": "Steven P. Moskowitz, Real Estate Associate",
-      "description": "Steven P. Moskowitz is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/steven-p-moskowitz/#person\",\"name\":\"Steven P. Moskowitz\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/steven-p-moskowitz/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/steven-p-moskowitz.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Steven P. Moskowitz is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+16178187026\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Steven P. Moskowitz\",\"item\":\"https://www.capitalinvestmentllc.com/team/steven-p-moskowitz/\"}]}]"
+      "description": "Steven P. Moskowitz is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/steven-p-moskowitz/#person\",\"name\":\"Steven P. Moskowitz\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/steven-p-moskowitz/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/steven-p-moskowitz.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Steven P. Moskowitz is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+16178187026\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Steven P. Moskowitz\",\"item\":\"https://www.capitalinvestmentllc.com/team/steven-p-moskowitz/\"}]}]"
     }
   },
   {
@@ -8877,8 +8874,8 @@
     "seo": {
       "_type": "seo",
       "title": "Cason Chatham, Real Estate Associate | Capital Investment LLC",
-      "description": "Cason Chatham is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/cason-chatham/#person\",\"name\":\"Cason Chatham\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/cason-chatham/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/cason-chatham.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Cason Chatham is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+17706339169\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Cason Chatham\",\"item\":\"https://www.capitalinvestmentllc.com/team/cason-chatham/\"}]}]"
+      "description": "Cason Chatham is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/cason-chatham/#person\",\"name\":\"Cason Chatham\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/cason-chatham/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/cason-chatham.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Cason Chatham is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+17706339169\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Cason Chatham\",\"item\":\"https://www.capitalinvestmentllc.com/team/cason-chatham/\"}]}]"
     }
   },
   {
@@ -8908,8 +8905,8 @@
     "seo": {
       "_type": "seo",
       "title": "Xandria Baleno, Real Estate Associate | Capital Investment LLC",
-      "description": "Xandria Baleno is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/xandria-baleno/#person\",\"name\":\"Xandria Baleno\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/xandria-baleno/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/xandria-baleno.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Xandria Baleno is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+14435205408\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Xandria Baleno\",\"item\":\"https://www.capitalinvestmentllc.com/team/xandria-baleno/\"}]}]"
+      "description": "Xandria Baleno is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/xandria-baleno/#person\",\"name\":\"Xandria Baleno\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/xandria-baleno/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/xandria-baleno.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Xandria Baleno is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+14435205408\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Xandria Baleno\",\"item\":\"https://www.capitalinvestmentllc.com/team/xandria-baleno/\"}]}]"
     }
   },
   {
@@ -8939,8 +8936,8 @@
     "seo": {
       "_type": "seo",
       "title": "Catina Rhinehart, Real Estate Associate | Capital Investment LLC",
-      "description": "Catina Rhinehart is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/catina-rhinehart/#person\",\"name\":\"Catina Rhinehart\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/catina-rhinehart/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/catina-rhinehart.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Catina Rhinehart is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+19106700214\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Catina Rhinehart\",\"item\":\"https://www.capitalinvestmentllc.com/team/catina-rhinehart/\"}]}]"
+      "description": "Catina Rhinehart is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/catina-rhinehart/#person\",\"name\":\"Catina Rhinehart\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/catina-rhinehart/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/catina-rhinehart.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Catina Rhinehart is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+19106700214\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Catina Rhinehart\",\"item\":\"https://www.capitalinvestmentllc.com/team/catina-rhinehart/\"}]}]"
     }
   },
   {
@@ -8970,8 +8967,8 @@
     "seo": {
       "_type": "seo",
       "title": "Ramzah Khan, Real Estate Associate | Capital Investment LLC",
-      "description": "Ramzah Khan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/ramzah-khan/#person\",\"name\":\"Ramzah Khan\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/ramzah-khan/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/ramzah-khan.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Ramzah Khan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+12026182022\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Ramzah Khan\",\"item\":\"https://www.capitalinvestmentllc.com/team/ramzah-khan/\"}]}]"
+      "description": "Ramzah Khan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/ramzah-khan/#person\",\"name\":\"Ramzah Khan\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/ramzah-khan/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/ramzah-khan.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Ramzah Khan is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+12026182022\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Ramzah Khan\",\"item\":\"https://www.capitalinvestmentllc.com/team/ramzah-khan/\"}]}]"
     }
   },
   {
@@ -9003,8 +9000,8 @@
     "seo": {
       "_type": "seo",
       "title": "Monica Morfin, Real Estate Associate | Capital Investment LLC",
-      "description": "Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/monica-morfin/#person\",\"name\":\"Monica Morfin\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/monica-morfin/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/monica-morfin.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+18134401181\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Monica Morfin\",\"item\":\"https://www.capitalinvestmentllc.com/team/monica-morfin/\"}]}]"
+      "description": "Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/monica-morfin/#person\",\"name\":\"Monica Morfin\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/monica-morfin/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/monica-morfin.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Monica Morfin is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+18134401181\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Monica Morfin\",\"item\":\"https://www.capitalinvestmentllc.com/team/monica-morfin/\"}]}]"
     }
   },
   {
@@ -9032,8 +9029,8 @@
     "seo": {
       "_type": "seo",
       "title": "Donya Taylor, Real Estate Associate | Capital Investment LLC",
-      "description": "Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.",
-      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/donya-taylor/#person\",\"name\":\"Donya Taylor\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/donya-taylor/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/donya-taylor.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC, Bethesda and Miami.\",\"telephone\":\"+18473452536\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Donya Taylor\",\"item\":\"https://www.capitalinvestmentllc.com/team/donya-taylor/\"}]}]"
+      "description": "Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/donya-taylor/#person\",\"name\":\"Donya Taylor\",\"jobTitle\":\"Real Estate Associate\",\"url\":\"https://www.capitalinvestmentllc.com/team/donya-taylor/\",\"image\":\"https://www.capitalinvestmentllc.com/images/team/donya-taylor.webp\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"description\":\"Donya Taylor is a Real Estate Associate at Capital Investment LLC, a commercial real estate firm with offices in Tysons, DC and Miami.\",\"telephone\":\"+18473452536\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Team\",\"item\":\"https://www.capitalinvestmentllc.com/our-team/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Donya Taylor\",\"item\":\"https://www.capitalinvestmentllc.com/team/donya-taylor/\"}]}]"
     }
   }
 ]

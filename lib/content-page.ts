@@ -228,7 +228,6 @@ const ROW_PHOTOS = [
   { src: "/images/events/desk-review-2.webp", alt: "Capital Investment LLC advisors reviewing a transaction at a desk", width: 545, height: 427 },
   { src: "/images/events/three-professionals.webp", alt: "Three professionals in conversation at an industry event", width: 661, height: 731 },
   { src: "/images/offices/tysons-va.webp", alt: "Courthouse Center sign listing Capital Investment LLC at the Tysons, VA office", width: 1462, height: 1241 },
-  { src: "/images/offices/bethesda-md.webp", alt: "Capital Investment LLC office building in Bethesda, MD", width: 1462, height: 1271 },
 ];
 
 /** The landlord and tenant representation page's banner: the team photo, as on every service page. */

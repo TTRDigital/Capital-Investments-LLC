@@ -38,7 +38,7 @@ export const AUTHOR = {
 export const CREDENTIALS = [
   "Attorney-owned, founded in 2014",
   "Local expertise in DC, Maryland, Virginia and Florida",
-  "Offices in Washington DC, Tysons, Bethesda and Miami",
+  "Offices in Washington DC, Tysons and Miami",
   "In-house legal review",
 ];
 
@@ -60,6 +60,6 @@ export const SERVICE_PHOTOS: Record<string, Img> = {
   "/services/landlord-and-tenant-representation/": img("/images/events/advisors-talking.webp", "Capital Investment LLC advisors talking at an event", 603, 429),
   "/services/valuation-consultation/": img("/images/events/desk-review-2.webp", "Capital Investment LLC advisors reviewing a transaction at a desk", 545, 427),
   "/services/investment-sales-and-acquisition-services/": img("/images/events/partners-talking.webp", "Capital Investment LLC partners in conversation", 693, 450),
-  "/services/property-management/": img("/images/offices/bethesda-md.webp", "Capital Investment LLC office building in Bethesda, MD", 1462, 1271),
+  "/services/property-management/": img("/images/events/lounge-meeting.webp", "Advisors meeting with clients in a lounge", 603, 433),
   "/services/development-services-and-project-management/": img("/images/offices/tysons-va.webp", "Courthouse Center sign listing Capital Investment LLC at the Tysons, VA office", 1462, 1241),
 };
