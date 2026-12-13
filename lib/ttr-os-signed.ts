@@ -57,7 +57,8 @@ export function prepareSend(
 
 const word = (v: unknown) => (typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v) ? v : undefined);
 
-export type Answer = { delivered: boolean; retry: boolean; log?: string };
+/** delivered: TTR OS kept the lead. retry: worth one more try (5xx, 429). why: TTR OS's outcome and reason words, if any. log: one line for the logs. */
+export type Answer = { delivered: boolean; retry: boolean; why?: string; log?: string };
 
 /**
  * What TTR OS's answer means. Signed: only 200 with ok=true (outcome "lead" or "not_customer") is delivered. Unsigned
@@ -72,6 +73,7 @@ export function readAnswer(status: number, json: unknown, signed: boolean): Answ
   return {
     delivered,
     retry: status >= 500 || status === 429,
+    ...(why ? { why } : {}),
     log: `TTR OS answered ${status}${why ? ` (${why})` : ""}${signed ? "" : " to an unsigned send"}: lead not delivered there`,
   };
 }
