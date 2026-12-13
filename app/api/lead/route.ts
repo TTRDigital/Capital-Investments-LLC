@@ -12,6 +12,8 @@ import { deliverLead, deliverLeadWithFile, resumeNotSent, SITE_ORIGIN } from "@/
  *   TTR_SITE_KEY   optional, the public site key from TTR OS (Capital > Integrations); else
  *                  NEXT_PUBLIC_TTR_SITE_KEY, else Capital's key, which also ships in every page
  *   TTR_OS_URL     optional, default https://portal.ttrdigitalmarketing.com
+ *   TTR_FORM_SECRET the form secret from TTR OS (server only; lib/ttr-os-signed.ts). With it, a lead counts as sent only
+ *                  when TTR OS says it kept it; without it, TTR OS's empty answer can't tell a kept lead from a refused one.
  * A careers resume is sent to TTR OS with the lead when it is up to 4 MB; a 4 to 5 MB file is kept back and the lead says so.
  */
 export const runtime = "nodejs";
