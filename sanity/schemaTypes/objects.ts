@@ -321,6 +321,25 @@ export const contactForm = section("contactForm", "Contact form", [defineField({
 export const message = section("message", "Message", [heading(), paras()]);
 export const sitemapList = section("sitemapList", "HTML sitemap (automatic)", [heading()]);
 export const legal = section("legal", "Legal text", [heading("heading", "Main heading (H1)"), paras("body", "Text")]);
+export const spotlightItem = defineType({
+  name: "spotlightItem",
+  title: "Appearance",
+  type: "object",
+  fields: [
+    defineField({ name: "category", type: "string", options: { list: ["Panel Discussions", "Interviews", "Public Speaking", "Featured Appearances"] }, validation: (r) => r.required() }),
+    defineField({ name: "label", title: "Small label over the title", type: "string", description: 'e.g. "Industry Panel, September 2026"' }),
+    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "outlet", title: "Event or outlet", type: "string" }),
+    defineField({ name: "date", title: "Date (YYYY-MM or YYYY-MM-DD)", type: "string", description: "Used in the page's structured data." }),
+    defineField({ name: "city", type: "string" }),
+    defineField({ name: "role", type: "string" }),
+    image(),
+    defineField({ name: "buttonLabel", title: "Button text", type: "string", description: "The button shows only when the link is set." }),
+    defineField({ name: "href", title: "Link", type: "string" }),
+  ],
+  preview: { select: { title: "title", subtitle: "category", media: "image" } },
+});
+export const spotlight = section("spotlight", "Beyond the Deal (appearances by category)", [heading(), paras(), defineField({ name: "items", title: "Appearances", type: "array", of: [defineArrayMember({ type: "spotlightItem" })] })]);
 
 export const sectionTypes = [
   "hero",
@@ -357,6 +376,7 @@ export const sectionTypes = [
   "message",
   "sitemapList",
   "legal",
+  "spotlight",
 ] as const;
 
 /* ---------- Menu ---------- */
@@ -403,6 +423,7 @@ export const objectTypes = [
   stackRow,
   tab,
   faqItem,
+  spotlightItem,
   serviceBlock,
   serviceSlide,
   comparisonSide,
@@ -449,4 +470,5 @@ export const objectTypes = [
   message,
   sitemapList,
   legal,
+  spotlight,
 ];

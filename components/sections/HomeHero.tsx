@@ -14,6 +14,9 @@ import { PillButton } from "@/components/sections/parts";
  * service-area words and team photo strip are no longer shown here.)
  */
 
+/** The home page's one H1 (TTR-3846): what the firm is, and its four office markets. */
+export const HOME_H1 = "Commercial Real Estate Advisors in Northern Virginia, Washington DC, Maryland and Miami";
+
 type VideoSource = { src: string; type: string };
 
 /**
@@ -88,10 +91,13 @@ export function HomeHero({ s }: { s: HomeHeroSection }) {
         <div className="container-box w-full pb-14 pt-40 md:pb-20">
           {/* Redesign headline. Sanity is shared with the live site, so it is set here on staging;
               when the redesign ships, put it in Sanity (Home > hero heading) and use s.heading again. */}
-          <h1 className="font-serif text-[clamp(44px,6.6vw,100px)] font-normal leading-[1.02] tracking-[-0.015em] text-paper">
+          {/* The big line is the brand statement, not the page heading (TTR-3846): it is a styled <p> that looks
+              exactly as before. The page's one H1 is the small line under it, styled like the site's eyebrow. */}
+          <p className="font-serif text-[clamp(44px,6.6vw,100px)] font-normal leading-[1.02] tracking-[-0.015em] text-paper">
             Beyond <em className="italic text-gold">Brokerage.</em>
-          </h1>
+          </p>
           <span aria-hidden="true" className="mt-8 block h-px w-24 bg-paper/70" />
+          <h1 className="eyebrow mt-6 max-w-[34rem] !leading-[1.9] !text-paper/90 md:max-w-none">{HOME_H1}</h1>
         </div>
       </section>
       {/* The welcome text and the two buttons, as one calm centred statement below the banner. */}
