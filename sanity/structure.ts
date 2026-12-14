@@ -22,4 +22,6 @@ export const structure: StructureResolver = (S) =>
       S.listItem().title("All pages").icon(FileText).child(S.documentTypeList("page").title("All pages").defaultOrdering([{ field: "order", direction: "asc" }])),
       S.divider(),
       S.listItem().title("Team").icon(Users).child(S.documentTypeList("teamMember").title("Team").defaultOrdering([{ field: "order", direction: "asc" }])),
+      S.divider(),
+      S.listItem().title("Page additions (TTR OS)").icon(FileText).child(S.documentTypeList("pageAddition").title("Page additions (TTR OS)")),
     ]);

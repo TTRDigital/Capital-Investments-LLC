@@ -100,6 +100,8 @@ export type HomeHeroSection = Base & {
   button?: Link;
   galleryLeft: Img[];
   galleryRight: Img[];
+  /** The banner's H1 from a published TTR OS page addition (lib/page-addition.ts). Not in Sanity's page type: unset, the banner keeps its own words. */
+  h1?: string;
 };
 export type HomeServicesSection = Base & { _type: "homeServices"; heading: string; image?: Img; items: Item[] };
 export type ComparisonSection = Base & {

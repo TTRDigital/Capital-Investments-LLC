@@ -10,6 +10,7 @@ import { applyTeamOrder } from "@/lib/team-order";
 import { applyMemberTitles, fixDavidTitle } from "@/lib/title-override";
 import { withAboutLinks } from "@/lib/about-link";
 import { withAreaLinks, withTeamBanners } from "@/lib/hero-override";
+import { additionPath, asAddition, PAGE_ADDITION_QUERY, type PageAdditionDoc } from "@/lib/page-addition";
 import type { Office, Page, Post, SiteSettings, TeamMember } from "@/lib/types";
 
 /* ==========================================================================
@@ -83,3 +84,14 @@ export const getPosts = cache(async (): Promise<Post[]> => {
 export async function getPost(slug: string) {
   return (await getPosts()).find((p) => p.slug === slug);
 }
+
+/* ---------- Page additions from TTR OS (TTR-4331) ---------- */
+
+/**
+ * The addition TTR OS saved for the page at `path` (lib/page-addition.ts), or null. Published only, cached and refreshed like
+ * the pages (tag "pageAddition"; the publish webhook clears "sanity"); in a signed TTR OS preview the draft shows. No addition,
+ * or Sanity unreachable: the page shows its own content, unchanged.
+ */
+export const getPageAddition = cache(async (path: string): Promise<PageAdditionDoc | null> =>
+  asAddition(await sanityFetch<unknown>(PAGE_ADDITION_QUERY, { path: additionPath(path) }, ["pageAddition"])),
+);
