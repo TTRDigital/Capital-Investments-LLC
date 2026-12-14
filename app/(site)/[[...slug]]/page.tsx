@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPage, getPages, getSiteSettings, getTeam } from "@/lib/content";
+import { getPage, getPageAddition, getPages, getSiteSettings, getTeam } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { pageJsonLd, seoSchema, trail } from "@/lib/page-schema";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -9,6 +9,8 @@ import type { Page } from "@/lib/types";
 import { fallbackPages } from "@/lib/data/pages";
 import { DESIGN_ATTR, asServiceSections, isContentPage } from "@/lib/content-page";
 import { ContentSchema } from "@/components/sections/ContentParts";
+import { applyToPage } from "@/lib/page-addition";
+import { additionTest } from "@/lib/addition-test";
 
 /** Paths of the site's own pages. Any other page made only of text sections is a TTR OS page (lib/content-page.ts). */
 const BUILT_IN = new Set(fallbackPages.map((p) => p.path));
@@ -29,16 +31,30 @@ export async function generateStaticParams(): Promise<Params[]> {
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const page = await getPage(toPath((await params).slug));
+  const path = toPath((await params).slug);
+  const test = additionTest(path);
+  const page = await getPage(test?.base ?? path);
   if (!page) return {};
   const heroImg = page.sections.find((s) => s._type === "hero" || s._type === "homeHero") as { image?: Page["seo"]["image"] } | undefined;
-  return pageMetadata(page.seo, page.path, heroImg?.image);
+  const meta = pageMetadata(page.seo, page.path, heroImg?.image);
+  return test ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
 export default async function SitePage({ params }: { params: Promise<Params> }) {
   const path = toPath((await params).slug);
-  const [page, pages, settings, team] = await Promise.all([getPage(path), getPages(), getSiteSettings(), getTeam()]);
-  if (!page) notFound();
+  // A preview-only test address shows a real page with a fixed addition (lib/addition-test.ts); on the live site it is a 404.
+  const test = additionTest(path);
+  const [own, add, pages, settings, team] = await Promise.all([
+    getPage(test?.base ?? path),
+    test ? test.add : getPageAddition(path),
+    getPages(),
+    getSiteSettings(),
+    getTeam(),
+  ]);
+  if (!own) notFound();
+  // A published TTR OS page addition (lib/page-addition.ts, TTR-4331): the H1, the opening words and added sections, in this
+  // page's own sections. No addition, or one with nothing in it: the page is exactly as before.
+  const page = applyToPage(own, add);
   const crumbs = trail(page, pages);
   // A page TTR OS wrote is laid out in the service pages' own sections (TTR-3659, TTR-3766: no new design).
   const ttr = isContentPage(page, BUILT_IN);

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getTeam, getTeamMember } from "@/lib/content";
+import { getPageAddition, getTeam, getTeamMember } from "@/lib/content";
+import { applyToRich, hasAddition } from "@/lib/page-addition";
 import { pageMetadata } from "@/lib/seo";
 import { seoSchema, teamJsonLd } from "@/lib/page-schema";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -27,8 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function TeamMemberPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const m = await getTeamMember(slug);
+  const [m, add] = await Promise.all([getTeamMember(slug), getPageAddition(`/team/${slug}/`)]);
   if (!m) notFound();
+  // A published TTR OS page addition (lib/page-addition.ts, TTR-4331): the H1, the bio's opening words and added sections. None: as before.
+  const h1 = (hasAddition(add) && add.h1?.replace(/\*+/g, "").trim()) || m.name;
+  const bio = applyToRich(m.bio, add);
   return (
     <>
       {(seoSchema(m.seo) ?? teamJsonLd(m)).map((d, i) => <JsonLd key={i} data={d} />)}
@@ -67,10 +71,10 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
               </div>
             </div>
             <div>
-              <h1 className="h-page">{m.name}</h1>
+              <h1 className="h-page">{h1}</h1>
               <p className="eyebrow eyebrow-rule mt-6">{m.role}</p>
               <span className="mt-9 block h-px w-full bg-line" aria-hidden="true" />
-              <Rich paras={m.bio} className="mt-8 text-[16.5px] leading-[1.8] text-body" headingTag="h2" headingClass="text-[19px]" />
+              <Rich paras={bio} className="mt-8 text-[16.5px] leading-[1.8] text-body" headingTag="h2" headingClass="text-[19px]" />
               <div className="mt-10">
                 <PillButton link={{ label: "Let’s Chat", href: "#chat" }} />
               </div>

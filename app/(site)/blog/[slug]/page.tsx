@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPost, getPosts } from "@/lib/content";
+import { getPageAddition, getPost, getPosts } from "@/lib/content";
+import { applyToRich, hasAddition } from "@/lib/page-addition";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
@@ -26,8 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getPost((await params).slug);
-  if (!p) notFound();
+  const { slug } = await params;
+  const [post, add] = await Promise.all([getPost(slug), getPageAddition(`/blog/${slug}/`)]);
+  if (!post) notFound();
+  // A published TTR OS page addition (lib/page-addition.ts, TTR-4331): the H1, the opening words and added sections. None: as before.
+  const p = hasAddition(add) ? { ...post, title: add.h1?.replace(/\*+/g, "").trim() || post.title, body: applyToRich(post.body, add) } : post;
   const path = `/blog/${p.slug}/`;
   return (
     <>
