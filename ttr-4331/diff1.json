@@ -1,0 +1,834 @@
+[
+ {
+  "path": "/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3610,
+   3610
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/services/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   6972,
+   6972
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/services/investment-sales-and-acquisition-services/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   6818,
+   6818
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/services/landlord-and-tenant-representation/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   5270,
+   5270
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/services/development-services-and-project-management/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   5495,
+   5495
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/services/property-management/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4619,
+   4619
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/services/valuation-consultation/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   5325,
+   5325
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   5419,
+   5419
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/washington-dc/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   6546,
+   6546
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   7734,
+   7734
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/commercial-real-estate-services-in-central-business-district-miami/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3316,
+   3316
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/coral-gables-florida/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4034,
+   4034
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/commercial-real-estate-services-in-downtown-miami/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3403,
+   3403
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3656,
+   3656
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/commercial-real-estate-services-in-historic-district-miami/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3535,
+   3535
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/commercial-real-estate-services-in-miami-arts-and-entertainment-district/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3681,
+   3681
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-florida/commercial-real-estate-services-in-park-west-miami/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3662,
+   3662
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/virginia/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4816,
+   4816
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/maryland/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4924,
+   4924
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/brickell-miami/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4529,
+   4529
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/fairfax-county/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3411,
+   3411
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/miami-dade-county/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3713,
+   3713
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/locations/south-beach-florida/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3601,
+   3601
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/offices/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   587,
+   587
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/about-us/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   3503,
+   3503
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/our-team/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   735,
+   735
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/careers/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   911,
+   911
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/careers-in-miami-fl/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4458,
+   4458
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/careers-in-washington-dc-metro/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   4494,
+   4494
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/contact-us/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   820,
+   820
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/sitemap/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1081,
+   1081
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/privacy-policy/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   6789,
+   6789
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/terms-of-service/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   6446,
+   6446
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/reza-sabaii-esq/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   2282,
+   2282
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/david-krucoff/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1325,
+   1325
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/mani-milan-mps/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   599,
+   599
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/brooke-fontan/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1147,
+   1147
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/justin-katz/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1362,
+   1362
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/christina-davies/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   723,
+   723
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/boyd-lawrence/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   427,
+   427
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/yassin-kadir/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   657,
+   657
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/mikayel-aakil-bey/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1398,
+   1398
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/ali-tofigh-esq/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1031,
+   1031
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/adam-benaim/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   807,
+   807
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/sarah-lescallett/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   772,
+   772
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/steven-p-moskowitz/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   835,
+   835
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/cason-chatham/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1813,
+   1813
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/xandria-baleno/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1160,
+   1160
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/catina-rhinehart/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   884,
+   884
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/ramzah-khan/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1539,
+   1539
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/monica-morfin/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   1822,
+   1822
+  ],
+  "firstDiff": null
+ },
+ {
+  "path": "/team/donya-taylor/",
+  "status": true,
+  "title": true,
+  "h1": true,
+  "text": true,
+  "statusCode": [
+   200,
+   200
+  ],
+  "chars": [
+   812,
+   812
+  ],
+  "firstDiff": null
+ }
+]
