@@ -35,7 +35,7 @@ export const fallbackPages: Page[] = [
           "mp4Mobile": "/videos/miami-skyline-timelapse-854.mp4"
         },
         "text": [
-          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality."
+          "Welcome to Capital Investment, your trusted partner in business and financial growth. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality."
         ],
         "button": {
           "label": "Let's Chat",
@@ -172,7 +172,7 @@ export const fallbackPages: Page[] = [
         "variant": "about",
         "heading": "About Us",
         "text": [
-          "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
+          "Capital Investment LLC, founded by attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
           "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
         ],
         "image": {
@@ -324,7 +324,7 @@ export const fallbackPages: Page[] = [
       },
       {
         "_type": "officeMaps",
-        "heading": "Two Convenient Locations",
+        "heading": "MAIN OFFICE Locations",
         "offices": [
           "tysons",
           "miami"
@@ -3761,261 +3761,6 @@ export const fallbackPages: Page[] = [
     ]
   },
   {
-    "path": "/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/",
-    "title": "Commercial Real Estate Services in Government Center Miami",
-    "group": "locations",
-    "order": 14,
-    "seo": {
-      "title": "Government Center Miami Commercial Real Estate",
-      "description": "Commercial leasing, investment sales and property management near Miami's Government Center. Call the Capital Investment LLC Miami office on (305) 404-6426."
-    },
-    "sections": [
-      {
-        "_type": "hero",
-        "heading": "Expert Commercial Real Estate Services\nin Government Center Miami, FL",
-        "image": {
-          "src": "/images/places/miami-dade-courthouse.webp",
-          "alt": "Miami-Dade County Courthouse",
-          "width": 1988,
-          "height": 1848
-        },
-        "hFont": "serif",
-        "_key": "s1",
-        "overlay": 0.25,
-        "position": "bottom"
-      },
-      {
-        "_type": "intro",
-        "heading": "Your Partner for Commercial Real Estate Services in Government Center Miami, FL",
-        "text": [
-          "At [Capital Investment LLC](/), we specialize in commercial real estate services in Government Center Miami, one of the city’s most vital and centrally located districts for CRE investment and development. With its proximity to Downtown, Brickell, and major civic institutions, Government Center is a strong choice for its accessibility, commuter foot traffic, and expanding mix of government, retail, and office properties. If you’re looking for a partner to help you with acquisitions, tenant representation, or property consulting in Government Center Miami, our team of professional brokers is here to help you navigate this high-opportunity market with confidence."
-        ],
-        "image": {
-          "src": "/images/events/two-professionals.webp",
-          "alt": "Two Capital Investment LLC professionals at an event",
-          "width": 1306,
-          "height": 1010
-        },
-        "imageSide": "right",
-        "button": {
-          "label": "Let's Chat About Your Investment",
-          "href": "#chat"
-        },
-        "hFont": "serif",
-        "hAccent": true,
-        "_key": "s2"
-      },
-      {
-        "_type": "cardGrid",
-        "columns": 2,
-        "heading": "Why Government Center Miami Is a Prime Market",
-        "text": [
-          "Government Center is a dynamic core of civic, transit, and commercial activity, where real estate is driven by accessibility, redevelopment efforts, and public-private partnerships. Its strategic location near Downtown Miami and Brickell makes it a pivotal point for business and infrastructure, with direct connections to Metrorail, Metromover, and key municipal buildings."
-        ],
-        "items": [
-          {
-            "title": "Strong Demand Across Property Types",
-            "text": [
-              "With growth in government-adjacent office spaces, commercial lots, and new retail developments, demand for commercial real estate in Government Center continues to rise."
-            ]
-          },
-          {
-            "title": "Prime Location Advantages",
-            "text": [
-              "Surrounded by dense traffic zones like Downtown, Civic Center, and Brickell, Government Center offers unmatched transit accessibility and visibility."
-            ]
-          },
-          {
-            "title": "Dynamic Business Environment",
-            "text": [
-              "Anchored by Miami-Dade County Courthouse, Stephen P. Clark Government Center, and transit hubs, the district supports professional services, legal firms, and mixed-use projects."
-            ]
-          },
-          {
-            "title": "Resilience and Market Stability",
-            "text": [
-              "According to Colliers South Florida's Q4 2024 Market Report, Miami’s central business areas—including Government Center—have shown strong office and retail absorption trends, with average asking rents up 8.6%, signaling investor confidence and tenant demand."
-            ]
-          }
-        ],
-        "hFont": "serif",
-        "hAccent": true,
-        "_key": "s3"
-      },
-      {
-        "_type": "splitAccordion",
-        "heading": "Our Comprehensive CRE Services\nin Government Center Miami",
-        "text": [
-          "Capital Investment LLC offers a full suite of commercial real estate services in [Government Center Miami](https://en.wikipedia.org/wiki/Government_Center_%28Miami%29), built to support investors, developers, and property owners seeking to unlock long-term value in this core district."
-        ],
-        "image": {
-          "src": "/images/places/stephen-clark-center.webp",
-          "alt": "Stephen P. Clark Government Center, Miami",
-          "width": 1600,
-          "height": 1060
-        },
-        "imageSide": "right",
-        "items": [
-          {
-            "title": "Acquisitions & Sales",
-            "body": [
-              "- Transactional guidance for buyers, sellers, and investment groups",
-              "- Access to exclusive listings and off-market opportunities",
-              "- Support for acquiring investment property in Government Center Miami",
-              "- Deal structuring for office, retail, and mixed-use assets",
-              "**[Explore Our Acquisitions & Sales Service](/services/investment-sales-and-acquisition-services/)**"
-            ]
-          },
-          {
-            "title": "Development Services",
-            "body": [
-              "- Commercial lot services in Government Center Miami to secure development-ready parcels",
-              "- Site feasibility studies, zoning analysis, and permit coordination",
-              "- Full project oversight from pre-development to final delivery",
-              "**[Explore Our Development & Project Management Service](/services/development-services-and-project-management/)**"
-            ]
-          },
-          {
-            "title": "Landlord & Tenant Representation",
-            "body": [
-              "- Leasing strategy, marketing, and tenant attraction for landlords",
-              "- Site selection, lease negotiation, and space planning for tenants",
-              "- Balanced, results-driven representation",
-              "[**Explore Our Landlord & Tenant Representation Service**](/services/landlord-and-tenant-representation/)"
-            ]
-          },
-          {
-            "title": "Valuation & Consulting",
-            "body": [
-              "- [Strategic property consulting](/services/valuation-consultation/) in Government Center Miami for acquisition, repositioning, or refinancing",
-              "- Investment-grade real estate consulting in Government Center Miami guided by local zoning and market data",
-              "- Highest-and-best-use studies, absorption analysis, and compliance with Miami 21",
-              "**[Explore Our Valuation & Consulting Service](/services/valuation-consultation/)**"
-            ]
-          },
-          {
-            "title": "Property Management",
-            "body": [
-              "- Full-service commercial property services in Government Center Miami",
-              "- Operational efficiency through lease management, tenant relations, and facility oversight",
-              "- Scalable solutions for mixed-use, office, and civic-adjacent commercial assets",
-              "[**Explore Our Property Management Service**](/services/property-management/)"
-            ]
-          }
-        ],
-        "style": "check",
-        "hFont": "serif",
-        "hAccent": true,
-        "_key": "s4"
-      },
-      {
-        "_type": "cardGrid",
-        "columns": 2,
-        "heading": "Our Expertise in Government Center\n& Greater Miami",
-        "text": [
-          "At Capital Investment LLC, we understand the nuance and momentum of Government Center Miami’s commercial real estate market. With a pulse on civic trends, infrastructure expansion, and zoning updates, our team offers clients a clear path forward. Each Miami submarket presents unique opportunities, and we tailor our approach to deliver meaningful results.\n\nIn addition to Government Center, we’ve supported clients in:"
-        ],
-        "items": [
-          {
-            "title": "Brickell",
-            "text": [
-              "Miami’s financial heart, with demand for Class A office towers and luxury mixed-use"
-            ]
-          },
-          {
-            "title": "[Downtown Miami](/locations/miami-florida/commercial-real-estate-services-in-downtown-miami/)",
-            "text": [
-              "A high-density business and cultural district"
-            ],
-            "href": "/locations/miami-florida/commercial-real-estate-services-in-downtown-miami/"
-          },
-          {
-            "title": "Wynwood",
-            "text": [
-              "A creative hub for art, tech, and boutique retail"
-            ]
-          },
-          {
-            "title": "Civic Center",
-            "text": [
-              "Anchored by hospitals, courthouses, and public institutions"
-            ]
-          }
-        ],
-        "hFont": "serif",
-        "hAccent": true,
-        "_key": "s5"
-      },
-      {
-        "_type": "panel",
-        "columns": 3,
-        "heading": "Why Capital Investment LLC Stands Out",
-        "text": [],
-        "image": {
-          "src": "/images/team/group-photo-2024.webp",
-          "alt": "The Capital Investment LLC team under the company logo",
-          "width": 2400,
-          "height": 1420
-        },
-        "items": [
-          {
-            "title": "Tailored Solutions",
-            "text": [
-              "We align each strategy with your specific investment goals and the unique opportunities in Government Center Miami."
-            ]
-          },
-          {
-            "title": "Proven Track Record",
-            "text": [
-              "From complex acquisitions to long-term leasing, we’ve supported successful outcomes for a range of clients."
-            ]
-          },
-          {
-            "title": "Comprehensive Services",
-            "text": [
-              "All your commercial real estate needs—from acquisition to asset management—handled under one roof."
-            ]
-          },
-          {
-            "title": "Commitment to Excellence",
-            "text": [
-              "We take pride in delivering clear communication, reliable execution, and consistent results."
-            ]
-          },
-          {
-            "title": "Client-Centered",
-            "text": [
-              "Your priorities shape our approach. We work to earn your trust and deliver long-term value."
-            ]
-          },
-          {
-            "title": "Local Expertise with National Reach",
-            "text": [
-              "We combine deep knowledge of Government Center Miami with broad industry connections and market access."
-            ]
-          }
-        ],
-        "hFont": "serif",
-        "hAccent": true,
-        "_key": "s6"
-      },
-      {
-        "_type": "cta",
-        "heading": "Ready to Explore Commercial Real Estate Services\nin Government Center Miami?",
-        "text": [
-          "If you’re looking to invest, lease, or develop in one of Miami’s most connected districts, our team is ready to support your next move. Capital Investment LLC provides the expertise, tools, and local insight you need to succeed in Government Center. Book your consultation to learn more about our expert commercial real estate services in Government Center Miami today!"
-        ],
-        "button": {
-          "label": "Book Your Consultation",
-          "href": "#chat"
-        },
-        "hFont": "serif",
-        "hAccent": true,
-        "_key": "s7"
-      }
-    ]
-  },
-  {
     "path": "/locations/miami-florida/commercial-real-estate-services-in-historic-district-miami/",
     "title": "Commercial Real Estate Services in Historic District Miami",
     "group": "locations",
@@ -6552,8 +6297,8 @@ export const fallbackPages: Page[] = [
         "variant": "about",
         "heading": "Your Trusted Partner in *Commercial Real Estate*",
         "text": [
-          "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
-          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
+          "Capital Investment LLC, founded by attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
+          "Welcome to Capital Investment, your trusted partner in business and financial growth. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
           "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
         ],
         "image": {

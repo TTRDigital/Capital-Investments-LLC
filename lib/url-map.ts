@@ -12,7 +12,6 @@ const MIAMI = "/locations/miami-florida/";
 const hoods = [
   "commercial-real-estate-services-in-central-business-district-miami",
   "commercial-real-estate-services-in-downtown-miami",
-  "commercial-real-estate-services-in-government-center-miami",
   "commercial-real-estate-services-in-historic-district-miami",
   "commercial-real-estate-services-in-miami-arts-and-entertainment-district",
   "commercial-real-estate-services-in-park-west-miami",
@@ -43,6 +42,10 @@ export const moves: Move[] = [
     { from: `/locations/${h}/`, to: `${MIAMI}${h}/`, why: "neighbourhood page lives in the Miami folder" },
     { from: `/${h}/`, to: `${MIAMI}${h}/`, why: "neighbourhood page lives in the Miami folder" },
   ]),
+  // The client asked for the Government Center page to be deleted (no such place; Dec 21): old addresses go to the Miami page.
+  { from: `${MIAMI}commercial-real-estate-services-in-government-center-miami/`, to: MIAMI, why: "page deleted at the client's request" },
+  { from: "/locations/commercial-real-estate-services-in-government-center-miami/", to: MIAMI, why: "page deleted at the client's request" },
+  { from: "/commercial-real-estate-services-in-government-center-miami/", to: MIAMI, why: "page deleted at the client's request" },
   { from: "/investments-in-washington-d-c/", to: "/locations/washington-dc/", why: "one Washington DC page" },
   { from: "/locations/investments-in-miami/", to: MIAMI, why: "one Miami page" },
   { from: "/locations/investments-in-washington-dc/", to: "/locations/washington-dc/", why: "one Washington DC page" },
