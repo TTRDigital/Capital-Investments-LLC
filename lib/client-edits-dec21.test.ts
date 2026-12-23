@@ -21,7 +21,7 @@ const KEPT = "Agents who join work within that approach.";
 const faq = (...answer: string[]) => ({ _type: "faq", _key: "q", heading: "Questions", items: [{ _key: "a", question: "Who leads the firm?", answer }, { _key: "b", question: "How do I express interest?", answer: ["Call us."] }] });
 const careers = (section: unknown, seo: unknown = {}) => ({ _id: "page-careers", _type: "page", path: "/careers/", sections: [section], seo });
 
-/** Sanity as it was loaded on December 8: today's documents with the old words, the old page and its link. */
+/** What Sanity was loaded with on December 8, in the edited places: today's documents with the old words, page and link put back. */
 function oldDocs(): Loose[] {
   const back = (s: string) => s.replace("in business and financial growth", "in financial growth and wealth management").replace("founded by attorney Reza Sabaii in 2014,", "founded by Attorney Reza Sabaii in 2014,").replace("MAIN OFFICE Locations", "Two Convenient Locations");
   const docs = copy(pageDocs()) as Loose[];
@@ -58,27 +58,20 @@ test("the Government Center page is in no list of pages and no menu, and its add
   assert.deepEqual(resolve("/", "?page_id=2631"), { status: 301, to: MIAMI });
 });
 
-test("Careers: the sentence goes, in one paragraph or several, and the client's other words stay", () => {
-  const answers: [string[], string][] = [
-    [[`${WHO} ${OLD} ${KEPT}`], `${WHO} ${KEPT}`],
-    [[`${WHO} ${OLD}`, KEPT], `${WHO}\n${KEPT}`],
-    [[WHO, `${OLD} ${KEPT}`], `${WHO}\n${KEPT}`],
-    [[WHO, OLD, KEPT], `${WHO}\n${KEPT}`],
-    [[`${WHO} ${OLD}\n${KEPT}`], `${WHO}\n${KEPT}`],
-  ];
-  for (const [answer, want] of answers) {
-    const [doc] = withDec21Edits([careers(faq(...answer))]) as { sections: ReturnType<typeof faq>[] }[];
-    assert.equal(doc.sections[0].items[0].answer.map((p) => p.trim()).filter(Boolean).join("\n"), want);
-    assert.deepEqual(doc.sections[0].items[1], faq().items[1]);
-  }
+const careersAfter = (answer: string, schema?: string) => withDec21Edits([careers(faq(answer), { schema })])[0] as { sections: ReturnType<typeof faq>[]; seo: { schema: string } };
+
+test("Careers: the old words go, whatever their end, and the client's own words stay", () => {
+  for (const old of [OLD, `${OLD} We also train new agents.`, 'The firm is attorney-owned with in-house legal review, and it focuses on "middle-market"\nproperty.'])
+    for (const space of [" ", "\n", "\u00a0"]) assert.deepEqual(careersAfter(`${WHO} ${old}${space}${KEPT}`).sections, [faq(`${WHO} ${KEPT}`)]);
 });
 
 test("Careers: the answer Google reads (seo.schema) changes with it and stays valid", () => {
-  const ld = (answer: string) => [{ "@type": "FAQPage", mainEntity: [{ name: "Who leads the firm?", acceptedAnswer: { text: answer } }, { name: "Next?", acceptedAnswer: { text: KEPT } }] }];
-  for (const [was, now] of [[`${WHO} ${OLD} ${KEPT}`, `${WHO} ${KEPT}`], [`${WHO} ${OLD}`, `${WHO} ${OLD}`]]) {
-    const [doc] = withDec21Edits([careers(faq(), { schema: JSON.stringify(ld(was)) })]) as { seo: { schema: string } }[];
-    assert.deepEqual(seoSchema(doc.seo), ld(now));
-  }
+  const ld = (answer: string) => [{ "@type": "FAQPage", mainEntity: [{ name: "Who leads the firm?", acceptedAnswer: { text: answer } }, { name: "Next?", acceptedAnswer: { text: "Call us." } }] }];
+  assert.deepEqual(seoSchema(careersAfter("", JSON.stringify(ld(`${WHO} ${OLD} ${KEPT}`))).seo), ld(`${WHO} ${KEPT}`));
+});
+
+test("Careers: without the sentence that stays, nothing is cut", () => {
+  for (const answer of [`${WHO} ${OLD}`, `${WHO} ${OLD} Agents who join us learn that approach.`, `${WHO} The firm is attorney-owned. ${KEPT}`]) assert.deepEqual(careersAfter(answer).sections, [faq(answer)]);
 });
 
 test("new words, other words and other pages are left alone", () => {
@@ -86,7 +79,6 @@ test("new words, other words and other pages are left alone", () => {
   assert.deepEqual(withDec21Edits(now), now);
   const own = [
     { path: "/", sections: [{ heading: "Two Convenient Locations in Florida", text: ["Your partner in wealth management.", "Attorney Reza Sabaii founded the firm."] }] },
-    careers(faq(`${WHO} The firm is attorney-owned.`)),
     { path: "/about-us/", sections: [{ text: ["your trusted partner in financial growth and wealth management", "founded by Attorney Reza Sabaii in 2014", OLD] }] },
   ];
   assert.deepEqual(withDec21Edits(own), own);

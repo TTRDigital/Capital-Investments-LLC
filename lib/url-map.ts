@@ -43,7 +43,7 @@ export const moves: Move[] = [
     { from: `/${h}/`, to: `${MIAMI}${h}/`, why: "neighbourhood page lives in the Miami folder" },
   ]),
   // The client asked for the Government Center page to be deleted (no such place; Dec 21): old addresses go to the Miami page.
-  { from: `${MIAMI}commercial-real-estate-services-in-government-center-miami/`, to: MIAMI, why: "page deleted at the client's request" },
+  { from: "/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/", to: MIAMI, why: "page deleted at the client's request" },
   { from: "/locations/commercial-real-estate-services-in-government-center-miami/", to: MIAMI, why: "page deleted at the client's request" },
   { from: "/commercial-real-estate-services-in-government-center-miami/", to: MIAMI, why: "page deleted at the client's request" },
   { from: "/investments-in-washington-d-c/", to: "/locations/washington-dc/", why: "one Washington DC page" },

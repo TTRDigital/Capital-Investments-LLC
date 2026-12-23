@@ -3,7 +3,7 @@
  *
  * lib/data has the new words, but Sanity's words win (lib/merge.ts), so its documents are corrected here as they are
  * read, before anything else sees them (mergePages in lib/cms.ts). Nothing is written to Sanity. Each edit looks for
- * the exact old words on that one page: once Sanity has the new words, or any others, it does nothing.
+ * the old words on that one page: once they are gone from Sanity, it does nothing.
  *
  * Remove this file, its test and its call in lib/cms.ts once the same edits are made in /cms and the Government
  * Center page is deleted there. The redirects in lib/url-map.ts stay.
@@ -21,9 +21,9 @@ const EDITS: Record<string, [old: RegExp, now: string][]> = {
     [/founded by Attorney Reza Sabaii in 2014/g, "founded by attorney Reza Sabaii in 2014"],
     [/^Two Convenient Locations$/, "MAIN OFFICE Locations"],
   ],
-  // "Who leads the firm?": this sentence goes, up to the one the client kept or the end of the paragraph. Its last words
-  // aren't in the request, hence the pattern. It stops at a quote, so in seo.schema (JSON) it stays inside the answer.
-  "/careers/": [[/ ?The firm is attorney-owned with in-house legal review, and it focuses on[^"\n]*?(?=(?: Agents who join work within that approach\.)|$)/gm, ""]],
+  // "Who leads the firm?": the client took out what stood between "Principal Broker." and "Agents who join ...". The request
+  // cuts off the end of the old words, so they are matched up to the sentence that stays. Without that sentence: no change.
+  "/careers/": [[/The firm is attorney-owned with in-house legal review, and it focuses on[\s\S]*?\s+(?=Agents who join work within that approach\.)/g, ""]],
 };
 
 function walk(v: unknown, edits: [RegExp, string][]): unknown {
