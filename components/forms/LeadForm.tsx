@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { takeOver } from "@/lib/early-send";
 import { preloadRecaptcha, recaptchaToken } from "@/lib/spam-guard";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, resumeTooBigToSend, type FormKind } from "@/lib/lead-options";
+import { hasAreaCode } from "@/lib/phone";
 import { leadDelivered, sendLead } from "@/lib/conversions";
 
 /*
@@ -55,7 +56,7 @@ function validate(f: FieldDef, value: string, file: File | null): string | undef
   const v = value.trim();
   if (!v) return f.required ? `Please enter your ${f.label.toLowerCase()}.` : undefined;
   if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address.";
-  if (f.type === "tel" && (!/^[0-9()#&+*\-=. ]+$/.test(v) || v.replace(/\D/g, "").length < 10)) return "Please enter a phone number with area code.";
+  if (f.type === "tel" && !hasAreaCode(v)) return "Please enter a phone number with area code.";
   if (f.type === "text" && v.length < 2) return `Please enter your ${f.label.toLowerCase()}.`;
   if (f.type === "textarea" && v.length > 2000) return "Please keep your comment under 2,000 characters.";
   return undefined;
