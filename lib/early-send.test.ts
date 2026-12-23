@@ -102,3 +102,13 @@ test("an untouched form is not sent and counts from now", async () => {
   await new Promise((r) => setTimeout(r, 5));
   assert.equal(sent.length, 0);
 });
+
+test("a box unticked just before the fields are entered again stays unticked", async () => {
+  const name = field({ value: "Pat Example" });
+  const box = field({ type: "checkbox", value: "on", checked: true });
+  const form = { dataset: { early: "held" }, elements: redrawing(name, box), requestSubmit() {} };
+  takeOver(form as unknown as HTMLFormElement);
+  box.checked = false;
+  await new Promise((r) => setTimeout(r, 5));
+  assert.deepEqual([name.value, box.checked, box.seen], ["Pat Example", false, []]);
+});
