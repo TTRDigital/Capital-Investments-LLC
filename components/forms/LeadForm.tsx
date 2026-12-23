@@ -61,6 +61,9 @@ function validate(f: FieldDef, value: string, file: File | null): string | undef
   return undefined;
 }
 
+/** The form shrinks to its thank-you, which can leave that off a phone's screen. As a ref it runs once, when the note appears. */
+const showNote = (note: HTMLElement | null) => note?.scrollIntoView({ block: "center" });
+
 export function LeadForm({
   kind,
   consentText,
@@ -166,7 +169,7 @@ export function LeadForm({
 
   if (status === "sent") {
     return (
-      <p role="status" className={`mt-6 rounded-xl border px-5 py-4 font-serif text-[22px] leading-snug ${dark ? "border-white/15 text-white" : "border-line bg-paper text-ink"}`}>
+      <p ref={showNote} role="status" className={`mt-6 rounded-xl border px-5 py-4 font-serif text-[22px] leading-snug ${dark ? "border-white/15 text-white" : "border-line bg-paper text-ink"}`}>
         {SUCCESS[kind]}
       </p>
     );
@@ -262,7 +265,7 @@ export function LeadForm({
       </div>
 
       {status === "error" ? (
-        <p role="alert" className={`text-[14px] ${errCls}`}>
+        <p ref={showNote} role="alert" className={`text-[14px] ${errCls}`}>
           Something went wrong sending the form. Please try again, or call us at <a href="tel:+15715408688" className="font-semibold underline">(571) 540-8688</a>.
         </p>
       ) : null}
