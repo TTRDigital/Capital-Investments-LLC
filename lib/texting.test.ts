@@ -46,6 +46,29 @@ test("no other page changes, and a page that already has the words is left alone
   assert.deepEqual(renderedPages(once), renderedPages());
 });
 
+const legalPage = (path: string, ...bodies: unknown[]) => [{ path, sections: bodies.map((body) => ({ _type: "legal", heading: "X", body })) }] as unknown as Page[];
+
+test("the old claim that any form agrees to texts goes, however the paragraphs were joined or split", () => {
+  const old = "By submitting any form on our website, you consent to receive SMS and email messages from us.";
+  for (const pages of [
+    legalPage(PRIVACY_PATH, [`Communications & SMS Consent\n${old}\nWe do not sell it.`]),
+    legalPage(PRIVACY_PATH, ["Intro."], ["Communications & SMS Consent", old.replace("SMS and email", "text and email")]),
+    legalPage(PRIVACY_PATH, ["Intro.", "**Text messages (SMS).** Our own words.", old]),
+  ]) {
+    const after = body(withTextingWords(pages), PRIVACY_PATH).join("\n");
+    assert.doesNotMatch(after, /submitting any form[^\n]*(SMS|text)/);
+    assert.equal(after.match(/\*\*Text messages/g)?.length, 1);
+    if (/We do not sell it/.test(JSON.stringify(pages))) assert.match(after, /Communications & SMS Consent\n+We do not sell it\./);
+  }
+});
+
+test("a legal section with no text in Sanity still renders, with the words", () => {
+  for (const b of [undefined, null, []]) {
+    assert.deepEqual(body(withTextingWords(legalPage(PRIVACY_PATH, b)), PRIVACY_PATH), PRIVACY_WORDS);
+    assert.deepEqual(body(withTextingWords(legalPage(TERMS_PATH, b)), TERMS_PATH), [TERMS_WORDS]);
+  }
+});
+
 test("a page whose words were rearranged still gets the section, at the end", () => {
   const pages = [{ path: TERMS_PATH, sections: [{ _type: "legal", heading: "Terms", body: ["Hello."] }] }] as unknown as Page[];
   assert.deepEqual(body(withTextingWords(pages), TERMS_PATH), ["Hello.", TERMS_WORDS]);
@@ -55,6 +78,7 @@ test("the call box no longer asks for texts; a box edited in Sanity that never m
   assert.match(fallbackSettings.consentText, /SMS\/text/);
   assert.equal(withCallConsent(fallbackSettings).consentText, CALL_CONSENT);
   assert.doesNotMatch(CALL_CONSENT, /SMS|text|STOP/);
+  for (const t of ["Call me and send me texts.", "Calls and texting are fine."]) assert.equal(withCallConsent({ ...fallbackSettings, consentText: t }).consentText, CALL_CONSENT);
   const own = { ...fallbackSettings, consentText: "Please call me." };
   assert.equal(withCallConsent(own), own);
 });
