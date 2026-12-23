@@ -7,6 +7,7 @@ import { fallbackSettings } from "@/lib/data/site";
 import { fallbackPages } from "@/lib/data/pages";
 import { fallbackTeam } from "@/lib/data/team";
 import { applyTeamOrder } from "@/lib/team-order";
+import { withCallConsent, withTextingWords } from "@/lib/texting";
 import { applyMemberTitles, fixDavidTitle } from "@/lib/title-override";
 import { withAboutLinks } from "@/lib/about-link";
 import { withAreaLinks, withTeamBanners } from "@/lib/hero-override";
@@ -26,7 +27,7 @@ const isObj = (v: unknown): v is Loose => typeof v === "object" && v !== null &&
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const cms = await sanityFetch<Loose>(`*[_id == "siteSettings"][0]`, {}, ["siteSettings"]);
-  return withAboutLinks(merge(fallbackSettings, fromCms(cms)));
+  return withCallConsent(withAboutLinks(merge(fallbackSettings, fromCms(cms))));
 });
 
 export async function getOffice(key: string): Promise<Office | undefined> {
@@ -37,7 +38,7 @@ export async function getOffice(key: string): Promise<Office | undefined> {
 
 export const getPages = cache(async (): Promise<Page[]> => {
   const cms = await sanityFetch<Loose[]>(`*[_type == "page" && defined(path)] | order(order asc)`, {}, ["page"]);
-  return withAreaLinks(withTeamBanners(fixDavidTitle(mergePages(cms, fallbackPages))));
+  return withTextingWords(withAreaLinks(withTeamBanners(fixDavidTitle(mergePages(cms, fallbackPages)))));
 });
 
 export async function getPage(path: string): Promise<Page | undefined> {

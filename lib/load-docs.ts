@@ -1,6 +1,7 @@
 import { fallbackPages } from "./data/pages.ts";
 import { fallbackTeam } from "./data/team.ts";
 import { withAreaLinks, withTeamBanners } from "./hero-override.ts";
+import { withTextingWords } from "./texting.ts";
 import { applyMemberTitles, fixDavidTitle } from "./title-override.ts";
 import { applyTeamOrder } from "./team-order.ts";
 import { pageJsonLd, teamJsonLd, trail } from "./page-schema.ts";
@@ -84,7 +85,7 @@ export const memberId = (slug: string) => `teamMember-${slug}`;
 
 /** The pages and team as the site renders them with no Sanity documents (lib/content.ts). */
 export function renderedPages(pages: Page[] = fallbackPages): Page[] {
-  return withAreaLinks(withTeamBanners(fixDavidTitle(pages)));
+  return withTextingWords(withAreaLinks(withTeamBanners(fixDavidTitle(pages))));
 }
 export function renderedTeam(team: TeamMember[] = fallbackTeam): TeamMember[] {
   return applyMemberTitles(applyTeamOrder(team));
