@@ -143,7 +143,7 @@ export async function deliverLead(lead: Lead, env: Record<string, string | undef
     const f = lead.fields;
     console.error(
       "[lead] NOT delivered to TTR OS, enter it by hand:",
-      JSON.stringify({ form: lead.form, name: f.name, email: f.email, phone: f.phone, message: f.message, sms_consent: f.sms_consent, page: lead.pageUrl }),
+      JSON.stringify({ form: lead.form, name: f.name, email: f.email, phone: f.phone, message: f.message, page: lead.pageUrl }),
       String(e).slice(0, 200),
     );
     return false;
