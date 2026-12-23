@@ -1,5 +1,5 @@
-import { rules } from "@/lib/legacy-redirects";
-import { moves } from "@/lib/url-map";
+import { rules } from "./legacy-redirects.ts";
+import { moves } from "./url-map.ts";
 
 /*
  * One place that decides where an old address goes. Used by proxy.ts and by

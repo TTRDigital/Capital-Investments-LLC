@@ -22,7 +22,7 @@ export function sendLead(params: Record<string, string> = {}, w: Win = globalThi
 
 /**
  * True only when /api/lead says it delivered the form to TTR OS ({ ok: true, delivered: true }).
- * The spam trap also answers { ok: true } so a bot learns nothing: that is not a lead.
+ * Any other answer is not a lead.
  */
 export function leadDelivered(body: unknown) {
   return !!body && typeof body === "object" && (body as { delivered?: unknown }).delivered === true;
