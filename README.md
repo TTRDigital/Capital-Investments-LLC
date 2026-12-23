@@ -131,6 +131,8 @@ tags it test and sends no alert. A careers resume cannot be attached: the lead s
 for it by email. If TTR OS can't be reached the form says to call, and the lead's contact
 details are logged so they can be entered by hand. A send that the spam guard stops (too fast,
 or the hidden field filled in) isn't delivered and shows the same message, never a thank-you.
+A press on Send before the page's scripts are ready is kept and sent once they are, and nothing typed
+before that is lost (`lib/early-send.ts`).
 
 ## URLs
 

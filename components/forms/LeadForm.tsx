@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { takeOver } from "@/lib/early-send";
 import { preloadRecaptcha, recaptchaToken } from "@/lib/spam-guard";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, resumeTooBigToSend, type FormKind } from "@/lib/lead-options";
 import { leadDelivered, sendLead } from "@/lib/conversions";
@@ -88,7 +89,7 @@ export function LeadForm({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
-    startedAt.current = Date.now();
+    startedAt.current = formRef.current && takeOver(formRef.current) ? Math.round(performance.timeOrigin) : Date.now();
     preloadRecaptcha();
   }, []);
 
@@ -172,7 +173,7 @@ export function LeadForm({
   }
 
   return (
-    <form data-ttr-skip ref={formRef} onSubmit={onSubmit} noValidate className={`mt-6 space-y-4 text-left font-sans ${dark ? "text-white" : "text-ink"}`}>
+    <form data-ttr-skip data-early="" method="post" action="/api/lead/" ref={formRef} onSubmit={onSubmit} noValidate className={`group/form mt-6 space-y-4 text-left font-sans ${dark ? "text-white" : "text-ink"}`}>
       {fields.map((f) => {
         const id = `${uid}-${f.name}`;
         const bad = !!errors[f.name];
@@ -265,6 +266,17 @@ export function LeadForm({
           Something went wrong sending the form. Please try again, or call us at <a href="tel:+15715408688" className="font-semibold underline">(571) 540-8688</a>.
         </p>
       ) : null}
+
+      {/* For a press before the page is ready (lib/early-send.ts). */}
+      <p role="alert" className="hidden text-[14px] group-data-[early=held]/form:block">
+        Sending. One moment, please.
+      </p>
+      <p role="alert" className="hidden text-[14px] group-data-[early=late]/form:block">
+        Your message has not been sent yet. We are still trying. To reach us now, call <a href="tel:+15715408688" className="font-semibold underline">(571) 540-8688</a>.
+      </p>
+      <noscript>
+        <p className="text-[14px]">This form needs JavaScript. Please call us at (571) 540-8688.</p>
+      </noscript>
 
       <button
         type="submit"
