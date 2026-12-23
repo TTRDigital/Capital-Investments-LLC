@@ -99,7 +99,8 @@ export async function POST(req: Request) {
   if (form === "careers" && !hasResume) errors.resume = "Please attach your resume.";
   if (Object.keys(errors).length) return reply(422, { ok: false, error: "Please check the form.", fields: errors });
 
-  // Spam (lib/spam-guard.ts): a bot gets the usual ok answer and nothing is sent; a doubtful lead is still sent, marked "Possible spam".
+  // Spam (lib/spam-guard.ts): a doubtful lead is still sent, marked "Possible spam". For a "drop" nothing is sent, and the answer is an
+  // error, never ok: it could be a person (autofill and a quick press), who is then asked to try again or call. A second press goes through.
   const verdict = await guardLead({
     trap: input.website_url,
     elapsedMs: input.elapsed_ms,
@@ -110,7 +111,7 @@ export async function POST(req: Request) {
   });
   if (verdict.action === "drop") {
     reportRefused(host, pathOf(input.page_url, "/api/lead/"), verdict.reason);
-    return reply(200, { ok: true });
+    return reply(400, { ok: false, error: "Not sent. Please try again, or call us instead." });
   }
   const spam = verdict.note;
 

@@ -129,7 +129,8 @@ GoHighLevel and no webhook; `lib/lead-deliver.test.ts` fails if a webhook addres
 anywhere in the repository. A lead named "TTR TEST ..." is sent with `f_test=1`, so TTR OS
 tags it test and sends no alert. A careers resume cannot be attached: the lead says to ask
 for it by email. If TTR OS can't be reached the form says to call, and the lead's contact
-details are logged so they can be entered by hand.
+details are logged so they can be entered by hand. A send that the spam guard stops (too fast,
+or the hidden field filled in) isn't delivered and shows the same message, never a thank-you.
 
 ## URLs
 

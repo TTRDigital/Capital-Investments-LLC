@@ -144,7 +144,7 @@ export function LeadForm({
       }
       if (!res.ok) throw new Error(String(res.status));
       const body = await res.json().catch(() => null);
-      // One generate_lead, only for a form TTR OS received (not the spam trap's quiet "ok"; TTR-3844).
+      // One generate_lead, only for a form TTR OS received (TTR-3844).
       if (leadDelivered(body)) sendLead({ form: kind });
       const to = THANK_YOU[kind];
       if (to) router.push(to);
