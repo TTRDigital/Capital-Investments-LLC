@@ -23,6 +23,7 @@ for (const [name, pages] of [["built-in pages", () => fallbackPages], ["the same
     const at = after.indexOf(PRIVACY_WORDS[0]);
     assert.match(after[at - 1], /Communications & SMS Consent$/);
     assert.deepEqual(after.slice(at, at + 3), PRIVACY_WORDS);
+    assert.match(after[at + 1], /never sell or share your mobile number or your text message consent with third parties or affiliates for marketing or promotional purposes\./);
     assert.match(after[at + 3], /^We do not sell, rent, or share/);
     assert.equal(after.length, body(pages(), PRIVACY_PATH).length + 1);
   });

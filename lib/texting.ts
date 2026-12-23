@@ -26,7 +26,7 @@ export const CALL_CONSENT =
 
 export const PRIVACY_WORDS = [
   "By submitting any form on our website, you consent to receive email messages from **Capital Investment LLC** regarding your inquiries, scheduled consultations, and related updates.",
-  "**Text messages (SMS).** If you give us your mobile number and agree to receive texts, Capital Investment LLC will only text you the messages you asked for, such as consultation updates and replies to your requests. Message frequency varies. Message and data rates may apply. Reply STOP at any time to stop texts, or HELP for help. We never sell or share your mobile number or your texting consent with third parties or affiliates for their marketing.",
+  "**Text messages (SMS).** If you give us your mobile number and agree to receive texts, Capital Investment LLC will only text you the messages you asked for, such as consultation updates and replies to your requests. Message frequency varies. Message and data rates may apply. Reply STOP at any time to stop texts, or HELP for help. We never sell or share your mobile number or your text message consent with third parties or affiliates for marketing or promotional purposes.",
   "You can also opt out at any time by contacting us through our website.",
 ];
 
