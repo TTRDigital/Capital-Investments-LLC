@@ -47,10 +47,13 @@ export function withCallConsent(s: SiteSettings): SiteSettings {
 }
 
 const MENTIONS_TEXTS = /\bSMS\b|\btext(s|ed|ing)?\b/i;
-/** The old claims, one line each: that submitting any form agrees to texts, and how to stop those texts. */
-const OLD_PRIVACY = [/^.*\bsubmitting any form\b.*(\bSMS\b|\btext(s|ed|ing)?\b).*$/gim, /^Message and data rates may apply\. You can opt out at any time by replying.*$/gim];
+/** The old claims, as sentences: that submitting any form agrees to texts, and how to stop those texts. */
+const OLD_PRIVACY = [
+  /[^.\n]*\bsubmitting any form\b[^.\n]*\byou (?:consent|agree) to\b[^.\n]*(?:\bSMS\b|\btext(?:s|ing)?\b)[^.\n]*\.[^\S\n]*/gi,
+  /Message and data rates may apply\. You can opt out at any time by replying[^.\n]*\.[^\S\n]*/gi,
+];
 const isText = (p: unknown): p is string => typeof p === "string";
-const hasWords = (body: string[]) => body.some((p) => isText(p) && p.startsWith("**Text messages"));
+const hasWords = (body: string[]) => body.some((p) => isText(p) && /^[#*\s]*text messages\b/im.test(p));
 
 /** The paragraphs without the old claims. A paragraph that held nothing else goes. */
 function withoutOldClaims(body: string[]): string[] {
@@ -69,7 +72,7 @@ export function withTextingWords(pages: Page[]): Page[] {
   return pages.map((page) => {
     const privacy = page.path === PRIVACY_PATH;
     if (!privacy && page.path !== TERMS_PATH) return page;
-    const legal = page.sections.flatMap((s) => (s._type === "legal" ? [s.body ?? []] : []));
+    const legal = page.sections.flatMap((s) => (s._type === "legal" ? [privacy ? withoutOldClaims(s.body ?? []) : s.body ?? []] : []));
     const done = legal.some(hasWords);
     const place = (body: string[]) => body.findIndex((p) => isText(p) && (privacy ? /Communications & SMS Consent/.test(p) : /^##.*Changes to Terms/.test(p)));
     const target = Math.max(0, legal.findIndex((b) => place(b) >= 0));

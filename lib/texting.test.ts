@@ -62,6 +62,14 @@ test("the old claim that any form agrees to texts goes, however the paragraphs w
   }
 });
 
+test("only the old claim goes: other sentences on its line stay, and so does wording that says the opposite", () => {
+  const sell = "We do not sell, rent, or share your personal information.";
+  const joined = body(withTextingWords(legalPage(PRIVACY_PATH, [`Communications & SMS Consent\nBy submitting any form on our website, you consent to receive SMS and email messages from **Us LLC**. ${sell}`])), PRIVACY_PATH);
+  assert.equal(joined[0], `Communications & SMS Consent\n${sell}`);
+  const own = "**Text messages.** Submitting any form does not sign you up for texts; tick the box to get them.";
+  for (const p of [own, `Intro.\n${own}`, "## Text messages"]) assert.deepEqual(body(withTextingWords(legalPage(PRIVACY_PATH, [p])), PRIVACY_PATH), [p]);
+});
+
 test("a legal section with no text in Sanity still renders, with the words", () => {
   for (const b of [undefined, null, []]) {
     assert.deepEqual(body(withTextingWords(legalPage(PRIVACY_PATH, b)), PRIVACY_PATH), PRIVACY_WORDS);
