@@ -6297,8 +6297,8 @@ export const fallbackPages: Page[] = [
         "variant": "about",
         "heading": "Your Trusted Partner in *Commercial Real Estate*",
         "text": [
-          "Capital Investment LLC, founded by attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
-          "Welcome to Capital Investment, your trusted partner in business and financial growth. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
+          "Capital Investment LLC, founded by Attorney Reza Sabaii in 2014, offers expert services in real estate sales, acquisitions, valuations, property management, and development.",
+          "Welcome to Capital Investment, your trusted partner in financial growth and wealth management. With over 50 years of combined experience, our dedicated team is here to help you achieve your ideal financial future. Let us work together to turn your investment goals into reality.",
           "With offices in Miami, Washington, D.C., McLean, and Bethesda, we’re here to help you succeed."
         ],
         "image": {
