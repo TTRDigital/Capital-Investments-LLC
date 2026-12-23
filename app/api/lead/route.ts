@@ -2,6 +2,7 @@ import { MIN_FILL_MS, RESUME_SERVER_PROBLEM, attributionKeys, resumeProblem, res
 import { after } from "next/server";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
 import { pathOf, refusedPayload, sendRefused } from "@/lib/refused-report";
+import { smsConsentFields } from "@/lib/texting";
 import { deliverLead, deliverLeadWithFile, resumeNotSent, SITE_ORIGIN } from "@/lib/lead-deliver";
 
 /*
@@ -123,8 +124,10 @@ export async function POST(req: Request) {
     phone: lead.phone ?? "",
     message: lead.comment ?? "",
     position: text(input.position, 200),
-    consent: "yes",
-    consent_text: text(input.consent_text, 1000),
+    // Two separate answers: calls (the form cannot be sent without that box) and texts (optional), so "yes" to calls is never read as "yes" to texts.
+    call_consent: "yes",
+    call_consent_text: text(input.consent_text, 1000),
+    ...smsConsentFields(form, input.sms_consent),
     spam_check: spam,
     page_url: text(input.page_url, 1000),
     test: input.test === 1 || input.test === "1" || input.test === true ? "1" : "",

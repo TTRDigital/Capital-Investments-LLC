@@ -5,9 +5,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { preloadRecaptcha, recaptchaToken } from "@/lib/spam-guard";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, resumeTooBigToSend, type FormKind } from "@/lib/lead-options";
 import { leadDelivered, sendLead } from "@/lib/conversions";
+import { hasSmsBox, PRIVACY_PATH, SMS_CONSENT, TERMS_PATH } from "@/lib/texting";
 
 /*
- * The old site's four forms, same fields, plus a consent checkbox:
+ * The old site's four forms, same fields, plus a consent checkbox for calls, and on the first two
+ * an optional one for texts (lib/texting.ts):
  * - contact (Let's Chat popup, /contact-us/): Full Name*, Email*, Phone*, Comment
  * - consultation (footer, "be contacted"): Full Name*, Email*, Phone*, Comment
  * - careers (/careers-in-…/): Name*, Email Address*, Phone Number, Upload Resume*
@@ -84,6 +86,7 @@ export function LeadForm({
   const [values, setValues] = useState<Record<string, string>>({});
   const [file, setFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -121,6 +124,7 @@ export function LeadForm({
       ...(position ? { position } : {}),
       consent: true,
       consent_text: consentText,
+      sms_consent: smsConsent,
       website_url: honeypot,
       elapsed_ms: elapsed,
       recaptcha_token: token,
@@ -253,6 +257,24 @@ export function LeadForm({
           </p>
         ) : null}
       </div>
+
+      {hasSmsBox(kind) ? (
+        <div className={`flex items-start gap-3 text-[12.5px] leading-[1.55] ${dark ? "text-white/60" : "text-muted"}`}>
+          <input
+            id={`${uid}-sms`}
+            name="sms_consent"
+            type="checkbox"
+            checked={smsConsent}
+            onChange={(e) => setSmsConsent(e.target.checked)}
+            className="mt-[2px] h-4 w-4 shrink-0 accent-[#151a22]"
+          />
+          <label htmlFor={`${uid}-sms`} className="cursor-pointer">
+            {SMS_CONSENT} See our{" "}
+            <a href={PRIVACY_PATH} target="_blank" className="underline">Privacy Policy</a> and{" "}
+            <a href={TERMS_PATH} target="_blank" className="underline">Terms</a>.
+          </label>
+        </div>
+      ) : null}
 
       {/* Honeypot: hidden from people, tempting to bots. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
