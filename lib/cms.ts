@@ -1,5 +1,6 @@
 import { merge } from "./merge.ts";
 import { dataset, projectId } from "../sanity/env.ts";
+import { mendSlips } from "./text-slips.ts";
 import type { Img, Page, Section, TeamMember } from "./types.ts";
 
 /*
@@ -32,9 +33,10 @@ function localImage(v: Loose): Img | null {
   return { src: v.src, alt: String(v.alt ?? ""), width, height };
 }
 
-/** Walks CMS data: images become Img, Sanity bookkeeping keys (_id, _rev, _key on items, …) are dropped. */
+/** Walks CMS data: images become Img, Sanity bookkeeping keys (_id, _rev, _key on items, …) are dropped, known typing slips are mended. */
 export function fromCms(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(fromCms).filter((x) => x !== null && x !== undefined);
+  if (typeof v === "string") return mendSlips(v);
   if (!isObj(v)) return v;
   if (v._type === "altImage" || (isObj(v.asset) && typeof v.asset._ref === "string")) return sanityImage(v) ?? localImage(v);
   const out: Loose = {};

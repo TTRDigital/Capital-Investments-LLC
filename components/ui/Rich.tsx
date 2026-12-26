@@ -9,7 +9,8 @@ import { Fragment, type ReactNode } from "react";
 
 const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|(?<![\w])_(.+?)_(?![\w])|\*(.+?)\*|\n/g;
 
-export function Inline({ text, accentClass = "text-copper" }: { text: string; accentClass?: string }) {
+/** A title left empty in the CMS shows nothing. */
+export function Inline({ text = "", accentClass = "text-copper" }: { text?: string; accentClass?: string }) {
   const out: ReactNode[] = [];
   let last = 0;
   let i = 0;

@@ -1,10 +1,11 @@
 import type { FaqSection, ServiceSliderSection, SliderSection, SplitAccordionSection, TabsSection } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
-import { Inline, Rich } from "@/components/ui/Rich";
-import { Minus, Plus } from "@/components/ui/Icons";
+import { Inline, Rich, SmartLink } from "@/components/ui/Rich";
+import { ArrowRight, Minus, Plus } from "@/components/ui/Icons";
 import { ACCENT, Body, PillButton, Reveal, Rule, Section, SectionHeader, Title } from "@/components/sections/parts";
 import { TabsClient } from "@/components/sections/TabsClient";
 import { IndexList, ListLayout } from "@/components/sections/IndexList";
+import { pressTitle } from "@/lib/plain";
 
 const text = "text-[15px] leading-[1.75] text-body";
 
@@ -39,18 +40,26 @@ export function SplitAccordion({ s }: { s: SplitAccordionSection }) {
           {s.image ? <Picture img={s.image} sizes="(min-width: 768px) 45vw, 100vw" className="mt-12 h-auto w-full rounded-[24px] shadow-lift" /> : null}
         </Reveal>
         <Reveal className={`border-t border-line ${imgLeft ? "md:order-1" : ""}`}>
-          {s.items.map((it, i) => (
-            <details key={i} name={`acc-${s._key ?? "x"}`} open={i === 0 ? true : undefined} className="group border-b border-line">
-              <summary className="flex cursor-pointer items-center gap-5 py-6 text-left">
-                <span className="flex-1 font-serif text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-copper">{it.title}</span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper">
-                  <Plus className="acc-plus h-3 w-3" />
-                  <Minus className="acc-minus h-3 w-3" />
-                </span>
-              </summary>
-              <Rich paras={it.body} className={`pb-6 pr-12 ${text}`} />
-            </details>
-          ))}
+          {s.items.map((it, i) => {
+            const title = pressTitle(it.title);
+            return (
+              <details key={i} name={`acc-${s._key ?? "x"}`} open={i === 0 ? true : undefined} className="group border-b border-line">
+                <summary className="flex cursor-pointer items-center gap-5 py-6 text-left">
+                  <span className="flex-1 font-serif text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-copper"><Inline text={title.label} accentClass="italic" /></span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper">
+                    <Plus className="acc-plus h-3 w-3" />
+                    <Minus className="acc-minus h-3 w-3" />
+                  </span>
+                </summary>
+                <Rich paras={it.body} className={`pb-6 pr-12 ${text}`} />
+                {title.href ? (
+                  <SmartLink href={title.href} className="link-arrow mb-7">
+                    Learn more <ArrowRight className="h-3.5 w-3.5" />
+                  </SmartLink>
+                ) : null}
+              </details>
+            );
+          })}
         </Reveal>
       </div>
     </Section>
@@ -87,7 +96,7 @@ export function Faq({ s }: { s: FaqSection }) {
           {s.items.map((f, i) => (
             <details key={i} open={i === 0 ? true : undefined} className="group border-b border-line">
               <summary className="flex cursor-pointer items-center gap-5 py-6 text-left">
-                <span className="flex-1 font-serif text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-copper">{f.question}</span>
+                <span className="flex-1 font-serif text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-copper"><Inline text={pressTitle(f.question).label} accentClass="italic" /></span>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper">
                   <Plus className="acc-plus h-3 w-3" />
                   <Minus className="acc-minus h-3 w-3" />
@@ -119,7 +128,7 @@ export function ServiceSlider({ s }: { s: ServiceSliderSection }) {
                 <p className="caps text-muted" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="h-sub mt-4">{sl.title}</h3>
+                <h3 className="h-sub mt-4"><Inline text={sl.title} accentClass={ACCENT} /></h3>
                 <Rich paras={sl.text} className="mt-4 text-[16px] leading-[1.75] text-body" />
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {sl.bullets.map((b, j) => (
