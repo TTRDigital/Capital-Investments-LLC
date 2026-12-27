@@ -12,7 +12,7 @@ const quiet = () => {
 
 test("a normal lead is delivered with no mark", async () => {
   const v = await guardLead(human);
-  assert.deepEqual(v, { action: "deliver", possibleSpam: false, reasons: [], note: "ok" });
+  assert.deepEqual(v, { action: "deliver", possibleSpam: false, unverified: false, reasons: [], note: "ok" });
 });
 
 test("hidden field, missing timing and too fast are each dropped on their own", async () => {
@@ -74,16 +74,71 @@ test("reCAPTCHA: skipped without keys, strict with keys", async () => {
     assert.deepEqual(await guardLead({ ...human, recaptchaToken: "t", fetchFn: reply({ success: false }) }), { action: "drop", reason: "recaptcha-failed" });
     assert.deepEqual(await guardLead({ ...human, recaptchaToken: "t", fetchFn: reply({ success: true, score: 0.1 }) }), { action: "drop", reason: "recaptcha-score" });
     const low = await guardLead({ ...human, recaptchaToken: "t", fetchFn: reply({ success: true, score: 0.4 }) });
-    assert.ok(low.action === "deliver" && low.possibleSpam && low.reasons.includes("recaptcha-low-score"));
+    assert.ok(low.action === "deliver" && low.possibleSpam && !low.unverified && low.reasons.includes("recaptcha-low-score"));
     const good = await guardLead({ ...human, recaptchaToken: "t", fetchFn: reply({ success: true, score: 0.9 }) });
     assert.ok(good.action === "deliver" && !good.possibleSpam);
     const unreachable = await guardLead({ ...human, recaptchaToken: "t", fetchFn: down });
-    assert.ok(unreachable.action === "deliver" && unreachable.possibleSpam && unreachable.note === `${SPAM_LABEL}: recaptcha-unreachable`);
+    assert.ok(unreachable.action === "deliver" && unreachable.possibleSpam && unreachable.unverified && unreachable.note === `${SPAM_LABEL}: recaptcha-unreachable`);
     const err500 = await guardLead({ ...human, recaptchaToken: "t", fetchFn: reply({}, false) });
     assert.ok(err500.action === "deliver" && err500.possibleSpam);
   } finally {
     delete process.env.RECAPTCHA_SECRET_KEY;
     delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
     restore();
+  }
+});
+
+test("reCAPTCHA stopped in the browser: delivered as unverified, three times per address", async () => {
+  const restore = quiet();
+  const google = (async () => new Response(JSON.stringify({ success: false, "error-codes": ["browser-error"] }))) as typeof fetch;
+  process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY = "test-site";
+  try {
+    // No token, or one that Google says broke off in the browser: the same thing to the visitor, and one count.
+    for (const recaptchaToken of ["", " ", "t"]) {
+      const v = await guardLead({ ...human, recaptchaToken, ip: "192.0.2.1", fetchFn: google });
+      assert.deepEqual(v, { action: "deliver", possibleSpam: true, unverified: true, reasons: ["recaptcha-blocked"], note: `${SPAM_LABEL}: recaptcha-blocked` });
+    }
+    assert.deepEqual(await guardLead({ ...human, recaptchaToken: "", ip: "192.0.2.1" }), { action: "drop", reason: "recaptcha-blocked-limit" });
+    assert.equal((await guardLead({ ...human, recaptchaToken: "", ip: "192.0.2.2" })).action, "deliver");
+    // The other checks come first, and don't use up the three.
+    for (let i = 0; i < 3; i++) assert.deepEqual(await guardLead({ ...human, recaptchaToken: "", ip: "192.0.2.3", elapsedMs: 800 }), { action: "drop", reason: "too-fast" });
+    assert.equal((await guardLead({ ...human, recaptchaToken: "", ip: "192.0.2.3" })).action, "deliver");
+  } finally {
+    delete process.env.RECAPTCHA_SECRET_KEY;
+    delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+    restore();
+  }
+});
+
+test("the browser's token is empty, and never late, when reCAPTCHA is blocked, fails or doesn't answer", async (t) => {
+  const g = globalThis as Record<string, unknown>;
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY = "test-site";
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  /** A fresh copy of the module (it remembers a script that is loading), on a page where Google's script does this. */
+  const token = async (name: string, script: (s: { onload(): void; onerror(): void }) => void) => {
+    g.window = globalThis;
+    delete g.grecaptcha;
+    g.document = { createElement: () => ({}), head: { appendChild: script } };
+    const answer = (await import(`./spam-guard.ts?${name}`)).recaptchaToken() as Promise<string>;
+    for (let i = 0; i < 10; i++) await Promise.resolve();
+    t.mock.timers.tick(8000);
+    return answer;
+  };
+  const loads = (execute: () => Promise<unknown>, ready = (cb: () => void) => cb()) => (s: { onload(): void }) => {
+    g.grecaptcha = { ready, execute };
+    s.onload();
+  };
+  try {
+    assert.equal(await token("works", loads(async () => "token")), "token");
+    assert.equal(await token("blocked", (s) => s.onerror()), "");
+    assert.equal(await token("silent", () => {}), "");
+    assert.equal(await token("half", loads(async () => "token", () => {})), "");
+    assert.equal(await token("never-finishes", loads(() => new Promise(() => {}))), "");
+    assert.equal(await token("fails", loads(async () => { throw new Error("stopped"); })), "");
+    assert.equal(await token("empty", loads(async () => null)), "");
+  } finally {
+    for (const k of ["window", "document", "grecaptcha"]) delete g[k];
+    delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   }
 });

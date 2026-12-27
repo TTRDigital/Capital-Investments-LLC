@@ -84,3 +84,32 @@ test("a message TTR OS refuses is not thanked", async () => {
   assert.equal(r.status, 502);
   assert.equal(r.body.ok, false);
 });
+
+test("reCAPTCHA gave no answer: delivered and thanked, marked, with no yes to calls or texts", async () => {
+  process.env.RECAPTCHA_SECRET_KEY = "test-secret";
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY = "test-site";
+  // The second one has a token, but Google can't be reached.
+  const ttrOs = globalThis.fetch;
+  globalThis.fetch = ((url, init) => (String(url).includes("google") ? Promise.reject(new Error("offline")) : ttrOs(url, init))) as typeof fetch;
+  for (const [recaptcha_token, why] of [["", "recaptcha-blocked"], ["token", "recaptcha-unreachable"]]) {
+    assert.deepEqual(await send({ recaptcha_token, consent_text: "I agree to calls and texts.", sms_consent: true }), SENT);
+    const lead = leads.at(-1)!;
+    assert.equal(lead.get("f_form"), "Possible spam: contact");
+    assert.equal(lead.get("f_spam_check"), `Possible spam: ${why}. The robot check could not run, so no yes to calls or texts was recorded`);
+    assert.deepEqual([lead.get("f_name"), lead.get("f_phone"), lead.get("f_message")], [PERSON.full_name, PERSON.phone, PERSON.comment]);
+    assert.deepEqual([...lead].filter(([k]) => k.includes("consent")), [["f_sms_consent", "no"]]);
+  }
+  assert.deepEqual(refusals, []);
+
+  // A send without the field is not from the form.
+  assert.equal((await send()).status, 400);
+  assert.equal(leads.length, 2);
+  assert.deepEqual(refusals, ["recaptcha"]);
+});
+
+test("without reCAPTCHA the lead is as before, yes included", async () => {
+  assert.deepEqual(await send({ recaptcha_token: "", consent_text: "I agree to calls and texts." }), SENT);
+  const [lead] = leads;
+  assert.deepEqual([lead.get("f_form"), lead.get("f_spam_check")], ["contact", "ok"]);
+  assert.ok([...lead].some(([k, v]) => k.includes("consent") && v === "yes"));
+});
