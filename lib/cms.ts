@@ -1,6 +1,7 @@
 import { merge } from "./merge.ts";
 import { dataset, projectId } from "../sanity/env.ts";
 import type { Img, Page, Section, TeamMember } from "./types.ts";
+import { withSaferClaims } from "./safer-claims.ts";
 
 /*
  * Sanity documents -> the site's content shapes, merged over the built-in content (lib/data).
@@ -63,7 +64,7 @@ export function mergePages(cms: Loose[] | null | undefined, fallback: Page[]): P
   const merged = cms.map((doc) => {
     const c = fromCms(doc) as Partial<Page>;
     const base = byPath.get(c.path ?? "") ?? { path: c.path ?? "", title: c.title ?? "", group: "company" as const, order: 99, seo: { title: c.title ?? "", description: "" }, sections: [] };
-    const page = merge(base, c);
+    const page = withSaferClaims(merge(base, c));
     return { ...page, sections: page.sections.map(normalizeSection).filter((s): s is Section => !!s) };
   });
   const missing = fallback.filter((f) => !merged.some((m) => m.path === f.path));

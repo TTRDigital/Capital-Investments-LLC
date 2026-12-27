@@ -405,7 +405,7 @@ export const fallbackPages: Page[] = [
               "Our comprehensive and professional valuation and commercial real estate consulting services, offered in the vibrant Washington DC area, as well as in the neighboring states of Virginia, Maryland, and the sunny city of Miami, FL, are designed to assist property owners, investors, and businesses alike in gaining a thorough understanding of the true market value of their assets."
             ],
             "bullets": [
-              "Detailed market analysis and property appraisals to provide accurate valuations.",
+              "Detailed market analysis and broker price opinions for buyers and sellers.",
               "Consultation on property improvements to enhance market value.",
               "Insights on refinancing options and investment strategies.",
               "Assistance with decision-making for selling or acquiring properties."
@@ -423,7 +423,7 @@ export const fallbackPages: Page[] = [
               "We provide extensive strategic representation services designed specifically for landlords and tenants alike. Our dedicated team works tirelessly to ensure that every agreement reached is not only mutually beneficial but also satisfactory for all parties involved in the process, fostering a collaborative and positive experience."
             ],
             "bullets": [
-              "Detailed market analysis and property appraisals to provide accurate valuations.",
+              "Detailed market analysis and broker price opinions for buyers and sellers.",
               "Consultation on property improvements to enhance market value.",
               "Insights on refinancing options and investment strategies.",
               "Assistance with decision-making for selling or acquiring properties."
@@ -3026,7 +3026,7 @@ export const fallbackPages: Page[] = [
         "heading": "Why Invest in Miami: Tax Advantages and Key Benefits",
         "body": [
           "## Tax Advantages",
-          "Florida is known for its tax-friendly environment. With no state income tax and other favorable tax incentives, investing in commercial real estate here can enhance your overall returns and improve your bottom line.",
+          "Florida is known for its tax-friendly environment. With no state personal income tax and other favorable tax incentives, investing in commercial real estate here can enhance your overall returns and improve your bottom line.",
           "## Benefits in Miami",
           "- **Diverse Property Types:** South Florida offers a diverse range of commercial real estate options, from office spaces and retail outlets to industrial complexes and hospitality properties. This diversity allows you to tailor your investment strategy based on your risk tolerance, preferences, and market trends.",
           "- **Stable Real Estate Market:** Despite occasional market fluctuations, South Florida's real estate market has demonstrated resilience over the years. The area's desirability, coupled with careful urban planning, ensures a stable and appreciating market for commercial properties.",
@@ -3460,7 +3460,7 @@ export const fallbackPages: Page[] = [
           {
             "title": "Planning Review",
             "text": [
-              "New development or major renovations may require Architectural Review Board and Planning & Zoning Board approvals"
+              "Most exterior work, even painting, signs, windows and awnings, usually needs approval from the City Architect or Board of Architects. Larger projects may also go to the Planning & Zoning Board and the City Commission"
             ]
           }
         ],
@@ -5747,7 +5747,7 @@ export const fallbackPages: Page[] = [
           {
             "title": "Hospitality & Event Properties",
             "text": [
-              "With its close proximity to D.C., Fairfax hosts steady business travel and tourism. Boutique hotels and short-term rental buildings continue to gain traction."
+              "With its close proximity to D.C., Fairfax hosts steady business travel and tourism. Boutique hotels continue to gain traction."
             ]
           },
           {
@@ -6345,7 +6345,7 @@ export const fallbackPages: Page[] = [
           {
             "title": "Oceanfront Development",
             "text": [
-              "Properties east of Collins must comply with Coastal Construction Control Line (CCCL) regulations, which add permitting layers and structural requirements."
+              "Near the beach, building or digging seaward of the Coastal Construction Control Line (CCCL) needs a state permit unless exempt. The line is set by survey, not by street, so check the state’s online map and confirm with a survey."
             ]
           }
         ],
