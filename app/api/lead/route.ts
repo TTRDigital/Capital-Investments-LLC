@@ -133,6 +133,12 @@ export async function POST(req: Request) {
     test: input.test === 1 || input.test === "1" || input.test === true ? "1" : "",
   };
   for (const k of attributionKeys) fields[k] = text(input[k], 200);
+  if (verdict.unverified) {
+    // It could be a program that typed in somebody else's number, so it signs nobody up for calls or texts.
+    for (const k of Object.keys(fields)) if (k.includes("consent")) fields[k] = "";
+    fields.sms_consent = "no";
+    fields.spam_check = `${spam}. The robot check could not run, so no yes to calls or texts was recorded`;
+  }
   if (hasResume && !resumeFile) fields.resume_file = resumeNotSent(resumeName);
 
   const leadOut = {

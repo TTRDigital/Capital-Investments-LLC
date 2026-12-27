@@ -3,15 +3,19 @@
  * Water Damage Pro, Capital Investment, Pro Wildlife Removal): change it in all of them together.
  *
  * Server (app/api/.../route): `const verdict = await guardLead({...})`
- *   - "drop": answer the usual ok reply and send nothing (hidden field filled, no fill time, sent too fast,
- *     reCAPTCHA token missing or rejected). A count line is logged with the reason, never the person's details.
+ *   - "drop": send nothing (hidden field filled, no fill time, sent too fast, reCAPTCHA token rejected or not sent at
+ *     all). A count line is logged with the reason, never the person's details.
  *   - "deliver": send the lead. When `possibleSpam` is true, put `SPAM_LABEL` first in the subject or tags so the
  *     team can filter it (links, Cyrillic or Chinese text, SEO / backlink / crypto / loan pitches, low reCAPTCHA score,
- *     Google not reachable). A doubtful lead is never thrown away.
+ *     Google not reachable). A doubtful lead is never thrown away. `unverified` is true when reCAPTCHA is set up but gave
+ *     no answer about this visitor: an ad blocker or an office network can stop it in the browser, and the person can't tell.
+ *     The route must then leave out any yes to calls or texts: the number could be somebody else's.
  *   `rateLimited(ip)` is a separate per-address limit (5 per 10 minutes per server instance).
  *
  * reCAPTCHA v3 is optional: only when RECAPTCHA_SECRET_KEY and NEXT_PUBLIC_RECAPTCHA_SITE_KEY are both set is a token
- * required and checked with Google. Browser: `await recaptchaToken("lead")` (empty string when not set up).
+ * required and checked with Google. Browser: `await recaptchaToken("lead")` (empty string when not set up or stopped).
+ * The form always sends the field, so an empty one means that the browser got no token: that lead is delivered as
+ * unverified, at most 3 per 10 minutes per address and server instance. A send without the field didn't come from the form.
  *
  * No imports, so `node --experimental-strip-types` can run the tests and both the browser and the server can use it.
  */
@@ -19,6 +23,7 @@
 export const SPAM_LABEL = "Possible spam";
 
 const RATE_MAX = 5;
+const UNVERIFIED_MAX = 3; // of those, without a reCAPTCHA token
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RECAPTCHA_DROP_BELOW = 0.3; // v3 score under this: dropped
 const RECAPTCHA_FLAG_BELOW = 0.5; // under this: delivered as possible spam
@@ -34,19 +39,24 @@ export function logRefused(reason: string): void {
 
 /* ---------- Per-address rate limit (memory of this server instance) ---------- */
 
-const hits = new Map<string, number[]>();
-export function rateLimited(ip: string, now = Date.now()): boolean {
+/** Counts one more for this address, and says whether that is more than `max` in the window. */
+function over(hits: Map<string, number[]>, max: number, ip: string, now: number): boolean {
   const key = ip || "unknown";
   const list = (hits.get(key) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
   list.push(now);
   hits.set(key, list);
   if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < RATE_WINDOW_MS)) hits.delete(k);
-  if (list.length > RATE_MAX) {
-    logRefused("rate-limit");
-    return true;
-  }
-  return false;
+  return list.length > max;
 }
+
+const hits = new Map<string, number[]>();
+export function rateLimited(ip: string, now = Date.now()): boolean {
+  const limited = over(hits, RATE_MAX, ip, now);
+  if (limited) logRefused("rate-limit");
+  return limited;
+}
+
+const unverifiedHits = new Map<string, number[]>();
 
 /** The visitor's address as Vercel passes it. */
 export const clientIp = (req: Request) =>
@@ -84,11 +94,17 @@ export function contentFlags(texts: string[]): string[] {
 const siteKey = () => (process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "").trim();
 export const recaptchaEnabled = () => !!siteKey() && !!(process.env.RECAPTCHA_SECRET_KEY ?? "").trim();
 
-type Verify = { kind: "pass" } | { kind: "drop"; reason: string } | { kind: "flag"; reason: string };
+type Verify = { kind: "pass" } | { kind: "drop"; reason: string } | { kind: "flag"; reason: string; unverified?: true };
 
-async function verifyRecaptcha(token: string, ip: string, fetchFn: typeof fetch): Promise<Verify> {
-  if (!token) return { kind: "drop", reason: "recaptcha-missing" };
-  let data: { success?: boolean; score?: number };
+/** The browser got no answer from reCAPTCHA. Anyone can claim that, so few of these are let through. */
+const blocked = (ip: string): Verify =>
+  over(unverifiedHits, UNVERIFIED_MAX, ip, Date.now()) ? { kind: "drop", reason: "recaptcha-blocked-limit" } : { kind: "flag", reason: "recaptcha-blocked", unverified: true };
+
+async function verifyRecaptcha(sent: unknown, ip: string, fetchFn: typeof fetch): Promise<Verify> {
+  if (typeof sent !== "string") return { kind: "drop", reason: "recaptcha-missing" };
+  const token = sent.trim().slice(0, 4000);
+  if (!token) return blocked(ip);
+  let data: { success?: boolean; score?: number; "error-codes"?: string[] };
   try {
     const res = await fetchFn("https://www.google.com/recaptcha/api/siteverify", {
       method: "POST",
@@ -99,8 +115,9 @@ async function verifyRecaptcha(token: string, ip: string, fetchFn: typeof fetch)
     if (!res.ok) throw new Error(String(res.status));
     data = await res.json();
   } catch {
-    return { kind: "flag", reason: "recaptcha-unreachable" };
+    return { kind: "flag", reason: "recaptcha-unreachable", unverified: true };
   }
+  if (data["error-codes"]?.includes("browser-error")) return blocked(ip); // a token, but the check broke off in the browser
   if (!data.success) return { kind: "drop", reason: "recaptcha-failed" };
   if (typeof data.score === "number") {
     if (data.score < RECAPTCHA_DROP_BELOW) return { kind: "drop", reason: "recaptcha-score" };
@@ -127,7 +144,7 @@ export type GuardInput = {
 
 export type GuardVerdict =
   | { action: "drop"; reason: string }
-  | { action: "deliver"; possibleSpam: boolean; reasons: string[]; note: string };
+  | { action: "deliver"; possibleSpam: boolean; unverified: boolean; reasons: string[]; note: string };
 
 export async function guardLead(g: GuardInput): Promise<GuardVerdict> {
   const drop = (reason: string): GuardVerdict => {
@@ -140,14 +157,17 @@ export async function guardLead(g: GuardInput): Promise<GuardVerdict> {
   if (g.elapsedMs < g.minFillMs) return drop("too-fast");
 
   const reasons = contentFlags(g.texts);
+  let unverified = false;
   if (recaptchaEnabled()) {
-    const token = typeof g.recaptchaToken === "string" ? g.recaptchaToken.trim().slice(0, 4000) : "";
-    const v = await verifyRecaptcha(token, g.ip ?? "", g.fetchFn ?? fetch);
+    const v = await verifyRecaptcha(g.recaptchaToken, g.ip ?? "", g.fetchFn ?? fetch);
     if (v.kind === "drop") return drop(v.reason);
-    if (v.kind === "flag") reasons.push(v.reason);
+    if (v.kind === "flag") {
+      reasons.push(v.reason);
+      unverified = !!v.unverified;
+    }
   }
   const possibleSpam = reasons.length > 0;
-  return { action: "deliver", possibleSpam, reasons, note: possibleSpam ? `${SPAM_LABEL}: ${reasons.join(", ")}` : "ok" };
+  return { action: "deliver", possibleSpam, unverified, reasons, note: possibleSpam ? `${SPAM_LABEL}: ${reasons.join(", ")}` : "ok" };
 }
 
 /* ---------- Browser: get a reCAPTCHA v3 token ---------- */
@@ -179,14 +199,15 @@ export function preloadRecaptcha(): void {
   if (key && typeof window !== "undefined") void loadRecaptcha(key);
 }
 
-/** A token for the submit, or "" when reCAPTCHA is not set up or could not load. */
+/** How long a send waits for reCAPTCHA, loading included. After that it goes without a token. */
+const TOKEN_WAIT_MS = 8000;
+
+/** A token for the submit, or "" when reCAPTCHA is not set up, could not load or did not answer in time. */
 export async function recaptchaToken(action = "lead"): Promise<string> {
   const key = siteKey();
   if (!key || typeof window === "undefined") return "";
-  try {
-    const g = await Promise.race([loadRecaptcha(key), new Promise<null>((r) => setTimeout(() => r(null), 5000))]);
-    return g ? await g.execute(key, { action }) : "";
-  } catch {
-    return "";
-  }
+  const token = loadRecaptcha(key)
+    .then((g) => g?.execute(key, { action }))
+    .catch(() => "");
+  return (await Promise.race([token, new Promise<string>((r) => setTimeout(() => r(""), TOKEN_WAIT_MS))])) || "";
 }
