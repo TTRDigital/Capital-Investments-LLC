@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Img } from "@/lib/types";
+import { altFor } from "@/lib/seo-overrides";
 
 /**
  * next/image with the static-export loader.
@@ -27,7 +28,8 @@ export function Picture({
 }) {
   if (!img?.src) return null;
   const loading = priority || eager ? ("eager" as const) : ("lazy" as const);
-  const common = { src: img.src, alt: img.alt ?? "", sizes, className, quality: 82, ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
+  // A photo with no alt text of its own takes the one seo/overrides.json holds for it, if any (lib/seo-overrides.ts).
+  const common = { src: img.src, alt: altFor(img.alt, [img.src]), sizes, className, quality: 82, ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
   if (fill || !img.width || !img.height) return <Image {...common} alt={common.alt} fill />;
   return <Image {...common} alt={common.alt} width={img.width} height={img.height} />;
 }

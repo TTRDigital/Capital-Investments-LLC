@@ -5,7 +5,7 @@ import { getPost, getPosts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
 import { Picture } from "@/components/ui/Picture";
 import { Rich } from "@/components/ui/Rich";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -31,19 +31,23 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const path = `/blog/${p.slug}/`;
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: p.title,
-          datePublished: p.date,
-          description: p.seo.description || undefined,
-          image: p.image ? absoluteUrl(p.image.src) : undefined,
-          url: absoluteUrl(path),
-          author: p.author ? { "@type": "Person", name: p.author.name, url: absoluteUrl(`/team/${p.author.slug}/`) } : { "@type": "Organization", name: "Capital Investment LLC" },
-          publisher: { "@type": "Organization", name: "Capital Investment LLC" },
-        }}
-      />
+      {/* One slot with the page's own block, so the ids React gives the rest of the page stay the same. */}
+      <>
+        <PageJsonLd path={path} />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: p.title,
+            datePublished: p.date,
+            description: p.seo.description || undefined,
+            image: p.image ? absoluteUrl(p.image.src) : undefined,
+            url: absoluteUrl(path),
+            author: p.author ? { "@type": "Person", name: p.author.name, url: absoluteUrl(`/team/${p.author.slug}/`) } : { "@type": "Organization", name: "Capital Investment LLC" },
+            publisher: { "@type": "Organization", name: "Capital Investment LLC" },
+          }}
+        />
+      </>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog/" }, { name: p.title, path }])} />
       <article className="bg-paper pb-20 pt-10 md:pb-32 md:pt-16">
         <div className="container-box">
