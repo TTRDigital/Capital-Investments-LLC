@@ -4,10 +4,12 @@ import type { SiteSettings } from "@/lib/types";
  * The About Us page (/about-us/) is new in the redesign. Sanity holds the menu
  * and footer for the live site too, so the links are added here, after the
  * settings are loaded: "About Us" first in the About dropdown, and the footer's
- * "About Us" link pointed at it. Service Area is reduced to the four states, Careers to one link. Remove this (and its call in lib/content.ts)
+ * "About Us" link pointed at it. "Blog" goes last in the same dropdown, since the
+ * blog page lists the guides (lib/guides.ts). Service Area is reduced to the four states, Careers to one link. Remove this (and its call in lib/content.ts)
  * once the links are in Sanity.
  */
 export const ABOUT_PATH = "/about-us/";
+const BLOG_PATH = "/blog/";
 
 const fixSuite = <T extends object>(o: T): T => JSON.parse(JSON.stringify(o).replace(/Suite 110\b/g, "Suite 460"));
 
@@ -27,7 +29,10 @@ export function withAboutLinks(s: SiteSettings): SiteSettings {
   const menu2 = menu.map((item) => {
     if (item.label === "Service Area") return { ...item, children: states };
     // Careers is one link; its page lets people choose Miami FL or Washington DC Metro.
-    if (item.label === "About") return { ...item, children: item.children?.map((c) => (c.href === "/careers/" ? { label: c.label, href: c.href } : c)) };
+    if (item.label === "About") {
+      const children = (item.children ?? []).filter((c) => c.href !== BLOG_PATH).map((c) => (c.href === "/careers/" ? { label: c.label, href: c.href } : c));
+      return { ...item, children: [...children, { label: "Blog", href: BLOG_PATH }] };
+    }
     return item;
   });
   const footerQuickLinks = s.footerQuickLinks.map((l) => (l.label === "About Us" ? { ...l, href: ABOUT_PATH } : l));

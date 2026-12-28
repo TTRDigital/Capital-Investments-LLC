@@ -66,6 +66,11 @@ Any field left empty in Sanity falls back to the built-in content, so a page is
 never blank. Publishing in Sanity triggers a rebuild once the publish webhook is
 set up (below).
 
+**Blog page (`/blog/`):** lists the blog posts, then the guides that TTR OS saved as pages. A page made only of text
+is a guide when its address starts with how-, what-, why-, when- or which-, or ends in -guide, -process, -trends or
+-checklist (`lib/guides.ts`); town and service pages stay off the list. A new guide shows by itself, above the first
+ten, whose order is set there; one with another kind of address, or hidden from search engines, does not.
+
 ## Loading the pages into Sanity through TTR OS (TTR-3851)
 
 `npm run load:pages` builds one document per page (33 `page`) and team profile (19 `teamMember`) from the
