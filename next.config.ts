@@ -14,6 +14,11 @@ const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.g
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  experimental: {
+    // The site's CSS (about 15 KB) goes in the page itself instead of two files the browser must fetch before it can paint
+    // (PageSpeed: "Stop styles and scripts from holding up the page"; TTR-5671). Same styles.
+    inlineCss: true,
+  },
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",
