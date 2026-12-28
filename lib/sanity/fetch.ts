@@ -18,6 +18,7 @@ async function previewToken(): Promise<string | undefined> {
  * - Published content comes from the API CDN and is kept for REVALIDATE_SECONDS; the publish webhook
  *   (app/api/revalidate) clears it at once (tag "sanity").
  * - In draft preview the live API is read with SANITY_READ_TOKEN (the CDN only has published content) and nothing is cached.
+ *   With `publishedOnly` drafts stay out there too: for lists, so one page's preview link doesn't show every unpublished article.
  * - Never throws: returns null on any failure so pages fall back to
  *   lib/content.ts defaults and the site keeps working.
  */
@@ -25,10 +26,11 @@ export async function sanityFetch<T>(
   query: string,
   params: Record<string, unknown> = {},
   tags: string[] = [],
+  { publishedOnly = false } = {},
 ): Promise<T | null> {
   if (!projectId) return null;
 
-  const token = await previewToken();
+  const token = publishedOnly ? undefined : await previewToken();
   const search = new URLSearchParams({ query, perspective: token ? "drafts" : "published" });
   for (const [key, value] of Object.entries(params)) {
     search.set(`$${key}`, JSON.stringify(value));

@@ -6,6 +6,7 @@ import { fromCms, mergePages, mergeTeam } from "@/lib/cms";
 import { fallbackSettings } from "@/lib/data/site";
 import { fallbackPages } from "@/lib/data/pages";
 import { fallbackTeam } from "@/lib/data/team";
+import { guidesOf, type Guide } from "@/lib/guides";
 import { applyTeamOrder } from "@/lib/team-order";
 import { applyMemberTitles, fixDavidTitle } from "@/lib/title-override";
 import { withAboutLinks } from "@/lib/about-link";
@@ -44,6 +45,12 @@ export async function getPage(path: string): Promise<Page | undefined> {
   return (await getPages()).find((p) => p.path === path);
 }
 
+/** The published guides TTR OS saved as pages, for the blog page (lib/guides.ts). */
+export const getGuides = cache(async (): Promise<Guide[]> => {
+  const cms = await sanityFetch<Loose[]>(`*[_type == "page" && defined(path)] | order(_createdAt desc)`, {}, ["page"], { publishedOnly: true });
+  return guidesOf(fixDavidTitle(mergePages(cms, [])), new Set(fallbackPages.map((p) => p.path)), cms?.map((d) => String(d.path)));
+});
+
 /* ---------- Team ---------- */
 
 export const getTeam = cache(async (): Promise<TeamMember[]> => {
@@ -57,12 +64,13 @@ export async function getTeamMember(slug: string) {
 
 /* ---------- Blog ---------- */
 
-/** Published blog posts, newest first. There is no built-in fallback: with no posts in Sanity the list is empty. */
-export const getPosts = cache(async (): Promise<Post[]> => {
+/** Blog posts, newest first; in draft preview unpublished ones too, unless `publishedOnly` (the blog page). There is no built-in fallback: with no posts in Sanity the list is empty. */
+export const getPosts = cache(async (publishedOnly = false): Promise<Post[]> => {
   const cms = await sanityFetch<Loose[]>(
     `*[_type == "post" && defined(slug.current) && defined(date)] | order(date desc){..., "author": author->{ "slug": slug.current, name, role }}`,
     {},
     ["post", "teamMember"],
+    { publishedOnly },
   );
   return (cms ?? []).map((doc) => {
     const c = fromCms({ ...doc, slug: isObj(doc.slug) ? doc.slug.current : doc.slug }) as Partial<Post> & { seo?: Partial<Post["seo"]> };

@@ -4,7 +4,7 @@
  * existing Sanity documents cannot be edited from here, so this rewrites the
  * old title in code, after the Sanity fetch. Only strings that mention David
  * Krucoff are touched; every other string (other people's titles, bios) is left
- * as is. Remove this file (and its two calls in lib/content.ts) once Sanity is
+ * as is. Remove this file (and its calls in lib/content.ts) once Sanity is
  * updated.
  */
 const OLD_TITLE = "Executive Vice President";
