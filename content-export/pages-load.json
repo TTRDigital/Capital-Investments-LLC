@@ -8439,6 +8439,112 @@
     }
   },
   {
+    "_id": "page-beyond-the-deal",
+    "_type": "page",
+    "path": "/beyond-the-deal/",
+    "title": "Beyond the Deal",
+    "group": "company",
+    "order": 34,
+    "sections": [
+      {
+        "_key": "btd-hero",
+        "_type": "hero",
+        "heading": "Beyond *the Deal*",
+        "image": {
+          "_type": "altImage",
+          "alt": "Panelists on stage at The New Miami Workplace commercial real estate panel in Miami",
+          "src": "/images/spotlight/bisnow-panel.png",
+          "width": 1200,
+          "height": 816
+        },
+        "breadcrumbs": true
+      },
+      {
+        "_key": "btd-spotlight",
+        "_type": "spotlight",
+        "heading": "In the *Spotlight*",
+        "text": [
+          "Beyond the transaction, contributing to the conversations shaping commercial real estate, business and public policy.",
+          "Reza Sabaii, Esq. is the principal broker of Capital Investment LLC. [Read Reza's bio](/team/reza-sabaii-esq/)."
+        ],
+        "items": [
+          {
+            "_key": "i0",
+            "_type": "spotlightItem",
+            "category": "Panel Discussions",
+            "label": "Industry Panel, September 2026",
+            "title": "The New Miami Workplace: Reinventing Downtown Office",
+            "outlet": "Miami Downtown Development Authority Market Watch",
+            "date": "2026-09",
+            "city": "Miami, FL",
+            "role": "Panelist",
+            "image": {
+              "_type": "altImage",
+              "alt": "Panelists on stage at The New Miami Workplace panel, Miami Downtown Development Authority Market Watch",
+              "src": "/images/spotlight/bisnow-panel.png",
+              "width": 1200,
+              "height": 816
+            },
+            "buttonLabel": "View event coverage"
+          },
+          {
+            "_key": "i1",
+            "_type": "spotlightItem",
+            "category": "Featured Appearances",
+            "label": "International Business",
+            "title": "Miami-Dubai Business Dialogue",
+            "outlet": "International business and investment discussions",
+            "image": {
+              "_type": "altImage",
+              "alt": "Reza Sabaii with guests at the Miami-Dubai Business Dialogue",
+              "src": "/images/spotlight/miami-dubai.png",
+              "width": 800,
+              "height": 533
+            },
+            "buttonLabel": "Explore appearance"
+          },
+          {
+            "_key": "i2",
+            "_type": "spotlightItem",
+            "category": "Public Speaking",
+            "label": "Public Policy, November 2026",
+            "title": "Advocating for Miami's Business Community",
+            "outlet": "Public policy advocacy at Miami City Hall",
+            "date": "2026-11",
+            "city": "Miami, FL",
+            "role": "Speaker",
+            "image": {
+              "_type": "altImage",
+              "alt": "Reza Sabaii speaking at the podium at Miami City Hall",
+              "src": "/images/spotlight/miami-city-hall.png",
+              "width": 1200,
+              "height": 900
+            },
+            "buttonLabel": "Watch remarks"
+          }
+        ]
+      },
+      {
+        "_key": "btd-cta",
+        "_type": "cta",
+        "heading": "Speaking & Media *Inquiries*",
+        "text": [
+          "For speaking engagements, industry panels, interviews and media inquiries, connect with our team."
+        ],
+        "button": {
+          "label": "Contact Our Team",
+          "href": "/contact-us/"
+        }
+      }
+    ],
+    "seo": {
+      "_type": "seo",
+      "title": "Beyond the Deal | Reza Sabaii Panels, Talks and Media",
+      "description": "Reza Sabaii, Esq., principal broker at Capital Investment LLC, on industry panels, at Miami City Hall and in international business talks about commercial real estate.",
+      "schema": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.capitalinvestmentllc.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Beyond the Deal\",\"item\":\"https://www.capitalinvestmentllc.com/beyond-the-deal/\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/#person\",\"name\":\"Reza Sabaii\",\"honorificSuffix\":\"Esq.\",\"jobTitle\":\"Principal Broker\",\"url\":\"https://www.capitalinvestmentllc.com/team/reza-sabaii-esq/\",\"worksFor\":{\"@id\":\"https://www.capitalinvestmentllc.com/#organization\"},\"subjectOf\":{\"@type\":\"WebPage\",\"@id\":\"https://www.capitalinvestmentllc.com/beyond-the-deal/\",\"url\":\"https://www.capitalinvestmentllc.com/beyond-the-deal/\",\"name\":\"Beyond the Deal\"},\"performerIn\":[{\"@type\":\"Event\",\"name\":\"The New Miami Workplace: Reinventing Downtown Office\",\"description\":\"Miami Downtown Development Authority Market Watch\",\"startDate\":\"2026-09\",\"location\":{\"@type\":\"Place\",\"name\":\"Miami, FL\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Miami\",\"addressRegion\":\"FL\",\"addressCountry\":\"US\"}},\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"image\":\"https://www.capitalinvestmentllc.com/images/spotlight/bisnow-panel.png\"},{\"@type\":\"Event\",\"name\":\"Miami-Dubai Business Dialogue\",\"description\":\"International business and investment discussions\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"image\":\"https://www.capitalinvestmentllc.com/images/spotlight/miami-dubai.png\"},{\"@type\":\"Event\",\"name\":\"Advocating for Miami's Business Community\",\"description\":\"Public policy advocacy at Miami City Hall\",\"startDate\":\"2026-11\",\"location\":{\"@type\":\"Place\",\"name\":\"Miami, FL\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Miami\",\"addressRegion\":\"FL\",\"addressCountry\":\"US\"}},\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"image\":\"https://www.capitalinvestmentllc.com/images/spotlight/miami-city-hall.png\"}]}]"
+    }
+  },
+  {
     "_id": "teamMember-reza-sabaii-esq",
     "_type": "teamMember",
     "name": "Reza Sabaii, ESQ.",

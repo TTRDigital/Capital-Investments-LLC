@@ -40,7 +40,7 @@ function DesktopItem({ item, path, depth }: { item: MenuItem; path: string; dept
     </>
   );
   const cls = top
-    ? `relative flex h-[84px] items-center gap-1.5 px-3 text-[11.5px] font-semibold uppercase tracking-[0.2em] transition-colors hover:text-copper xl:px-4 ${current ? "text-copper" : "text-ink"}`
+    ? `relative flex h-[84px] items-center gap-1.5 whitespace-nowrap px-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-copper xl:px-4 xl:text-[11.5px] xl:tracking-[0.2em] ${current ? "text-copper" : "text-ink"}`
     : `flex items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-paper hover:text-copper ${current ? "text-copper" : "text-ink"}`;
   return (
     <li className="group/item relative" onMouseEnter={item.children ? place : undefined} onFocus={item.children ? place : undefined}>
@@ -131,7 +131,7 @@ export function Header({ menu, siteName, phone, offices = [] }: { menu: MenuItem
   return (
     <header className={`sticky top-0 z-50 border-b bg-paper/95 backdrop-blur transition-[border-color,box-shadow] duration-300 supports-[backdrop-filter]:bg-paper/85 ${scrolled || open ? "border-line shadow-[0_10px_30px_-24px_rgb(21_26_34/0.45)]" : "border-line/60"}`}>
       <div className="container-box flex h-[68px] items-center gap-4 min-[1025px]:h-[84px]">
-        <Link href="/" className="block w-[158px] shrink-0 min-[380px]:w-[184px] sm:w-[220px] lg:w-[260px] xl:w-[300px]" aria-label={`${siteName} home`}>
+        <Link href="/" className="block w-[158px] shrink-0 min-[380px]:w-[172px] min-[420px]:w-[184px] sm:w-[220px] lg:w-[260px] xl:w-[300px]" aria-label={`${siteName} home`}>
           <Picture img={images.logoInk} sizes="(min-width: 1280px) 300px, (min-width: 1025px) 260px, 220px" eager className="h-auto w-full" />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden min-[1025px]:block">

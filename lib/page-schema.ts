@@ -1,5 +1,5 @@
-import { breadcrumbSchema, faqSchema, personSchema, serviceSchema } from "./schema.ts";
-import type { FaqSection, Page, Section, Seo, TeamMember } from "./types.ts";
+import { breadcrumbSchema, faqSchema, personSchema, serviceSchema, spotlightSchema } from "./schema.ts";
+import type { FaqSection, Page, Section, Seo, SpotlightSection, TeamMember } from "./types.ts";
 
 /*
  * A page's own JSON-LD (not the firm and office blocks every page carries from the layout).
@@ -38,13 +38,14 @@ export function trail(page: Page, pages: Page[]): Crumb[] {
   return items;
 }
 
-/** The blocks app/(site)/[[...slug]]/page.tsx builds for a page: breadcrumbs (not on home), the service (service pages), the FAQ. */
+/** The blocks app/(site)/[[...slug]]/page.tsx builds for a page: breadcrumbs (not on home), the service (service pages), the FAQ, then one per Beyond the Deal (spotlight) section. */
 export function pageJsonLd(page: Page, crumbs: Crumb[], sections: Section[] = page.sections): Ld[] {
   const faqs = sections.flatMap((s) => (s._type === "faq" ? (s as FaqSection).items : []));
   return [
     ...(page.path !== "/" ? [breadcrumbSchema(crumbs.map((c) => ({ name: c.label, path: c.path })))] : []),
     ...(page.group === "services" && page.path !== "/services/" ? [serviceSchema(page.title, page.seo.description, page.path)] : []),
     ...(faqs.length ? [faqSchema(faqs)] : []),
+    ...sections.filter((s): s is SpotlightSection => s._type === "spotlight").map((s) => spotlightSchema(s.items, page.path)),
   ];
 }
 
