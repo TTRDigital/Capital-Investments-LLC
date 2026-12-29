@@ -7,11 +7,9 @@ import { siteUrl } from "@/lib/site";
  * in app/(site)/layout.tsx so the embedded Sanity Studio at /cms loads
  * without them. Two self-hosted typefaces (next/font): Cormorant Garamond
  * for display headings, Manrope for everything else.
- * Speed (TTR-6048): neither is preloaded. The preloads (about 100 KB) were fetched at high priority next to the
- * page's largest paint on a phone connection; text shows at once in next/font's size-matched fallback and swaps in.
  */
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap", variable: "--font-display", preload: false });
-const text = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-text", preload: false });
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap", variable: "--font-display" });
+const text = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-text" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
