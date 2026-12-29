@@ -12,12 +12,21 @@ type Ld = Record<string, unknown>;
 const isObj = (v: unknown): v is Ld => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** JSON-LD objects from seo.schema (one object or a list), or null when empty or not valid JSON. */
+const BUSINESS = /^(Organization|Corporation|LocalBusiness|RealEstateAgent|ProfessionalService|LegalService|FinancialService|.*Business)$/;
+/** Pure: whether a JSON-LD node is a business or organization (by its @type). */
+export function isBusinessNode(n: Record<string, unknown>): boolean {
+  const t = n["@type"];
+  return (Array.isArray(t) ? t : [t]).some((x) => typeof x === "string" && BUSINESS.test(x));
+}
+
 export function seoSchema(seo: Pick<Seo, "schema"> | undefined): Ld[] | null {
   const text = typeof seo?.schema === "string" ? seo.schema.trim() : "";
   if (!text) return null;
   try {
     const parsed: unknown = JSON.parse(text);
-    const list = (Array.isArray(parsed) ? parsed : [parsed]).filter(isObj);
+    // A business block typed into a page's own schema field would repeat the firm, which the site shell already describes on every page
+    // (lib/schema.ts): TTR OS counts two top-level business blocks on one page as a duplicate (TTR-5671). Those are left out.
+    const list = (Array.isArray(parsed) ? parsed : [parsed]).filter(isObj).filter((n) => !isBusinessNode(n));
     return list.length ? list : null;
   } catch {
     return null;
