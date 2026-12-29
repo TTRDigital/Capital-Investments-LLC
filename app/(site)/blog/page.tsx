@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
 import { Picture } from "@/components/ui/Picture";
 import { ArrowRight } from "@/components/ui/Icons";
 import { PillButton, Reveal, Rule } from "@/components/sections/parts";
@@ -23,7 +23,11 @@ export default async function BlogPage() {
   const posts = await getPosts();
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog/" }])} />
+      {/* One slot with the page's own block, so the ids React gives the rest of the page stay the same. */}
+      <>
+        <PageJsonLd path="/blog/" />
+        <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog/" }])} />
+      </>
       <section className="bg-paper pb-20 pt-10 md:pb-32 md:pt-16">
         <div className="container-box">
           <nav aria-label="Breadcrumb" className="caps mb-8 text-muted">

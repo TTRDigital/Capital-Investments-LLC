@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTeam, getTeamMember } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { seoSchema, teamJsonLd } from "@/lib/page-schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
 import Link from "next/link";
 import { Picture } from "@/components/ui/Picture";
 import { Rich } from "@/components/ui/Rich";
@@ -31,7 +31,11 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
   if (!m) notFound();
   return (
     <>
-      {(seoSchema(m.seo) ?? teamJsonLd(m)).map((d, i) => <JsonLd key={i} data={d} />)}
+      {/* One slot with the page's own blocks, so the ids React gives the rest of the page stay the same. */}
+      <>
+        <PageJsonLd path={`/team/${m.slug}/`} />
+        {(seoSchema(m.seo) ?? teamJsonLd(m)).map((d, i) => <JsonLd key={i} data={d} />)}
+      </>
       <section className="bg-paper pb-20 pt-10 md:pb-32 md:pt-16">
         <div className="container-box">
           <nav aria-label="Breadcrumb" className="caps text-muted">

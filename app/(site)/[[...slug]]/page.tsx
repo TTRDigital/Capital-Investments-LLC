@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getPage, getPages, getSiteSettings, getTeam } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { pageJsonLd, seoSchema, trail } from "@/lib/page-schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import type { Page } from "@/lib/types";
 import { fallbackPages } from "@/lib/data/pages";
@@ -47,7 +47,11 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
   const ld = seoSchema(page.seo) ?? pageJsonLd(page, crumbs, sections);
   return (
     <>
-      {ld.map((d, i) => <JsonLd key={i} data={d} />)}
+      {/* One slot with the page's own blocks, so the ids React gives the rest of the page stay the same. */}
+      <>
+        <PageJsonLd path={path} />
+        {ld.map((d, i) => <JsonLd key={i} data={d} />)}
+      </>
       {ttr ? (
         <div {...DESIGN_ATTR}>
           <ContentSchema page={page} faqs={[]} image="/images/team/group-photo-white-2.webp" />
