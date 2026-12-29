@@ -19,7 +19,8 @@ import { Inline, Rich } from "@/components/ui/Rich";
 import { ArrowRight, Minus, Phone, Pin, Plus } from "@/components/ui/Icons";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { mapSrc } from "@/components/sections/Home";
-import { Body, Reveal, Section, SectionHeader, Title } from "@/components/sections/parts";
+import { ACCENT, Body, Reveal, Section, SectionHeader, Title } from "@/components/sections/parts";
+import { plain, pressTitle } from "@/lib/plain";
 
 const tel = (p: string) => `tel:+1${p.replace(/\D/g, "").slice(-10)}`;
 
@@ -75,7 +76,7 @@ export function MarketSlider({ s }: { s: MarketSliderSection }) {
             <Reveal key={i} className="card flex flex-col overflow-hidden p-2.5">
               <Picture img={m.image} sizes="(min-width: 768px) 600px, 100vw" className="aspect-[16/9] h-auto w-full rounded-[14px] object-cover" />
               <div className="flex flex-1 flex-col px-5 pb-6 pt-7 md:px-8 md:pb-8">
-                <h3 className="h-sub">{m.title}</h3>
+                <h3 className="h-sub"><Inline text={m.title} accentClass={ACCENT} /></h3>
                 <p className="caps mt-3 text-copper">{m.subtitle}</p>
                 <Rich paras={m.text} className="mt-4 text-[15px] leading-[1.7] text-body" />
                 <h4 className="caps mt-7 text-ink">{m.citiesHeading}</h4>
@@ -184,7 +185,7 @@ export function Jobs({ s, consentText }: { s: JobsSection; consentText: string }
             {s.jobs.map((j, i) => (
               <details key={i} open={i === 0} className="group border-b border-line">
                 <summary className="flex cursor-pointer items-center gap-4 py-5">
-                  <span className="flex-1 font-serif text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-copper">{j.title}</span>
+                  <span className="flex-1 font-serif text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-copper"><Inline text={pressTitle(j.title).label} accentClass="italic" /></span>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper">
                     <Plus className="acc-plus h-3 w-3" />
                     <Minus className="acc-minus h-3 w-3" />
@@ -198,7 +199,7 @@ export function Jobs({ s, consentText }: { s: JobsSection; consentText: string }
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="card p-6 md:p-10">
             <h2 className="h-sub">{s.formHeading}</h2>
-            <LeadForm kind="careers" consentText={consentText} position={s.jobs[0]?.title} />
+            <LeadForm kind="careers" consentText={consentText} position={plain(s.jobs[0]?.title ?? "") || undefined} />
           </div>
         </div>
       </div>

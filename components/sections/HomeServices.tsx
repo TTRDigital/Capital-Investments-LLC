@@ -2,10 +2,11 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { HomeServicesSection, Img } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
-import { Rich } from "@/components/ui/Rich";
+import { Inline, Rich } from "@/components/ui/Rich";
 import { ArrowRight } from "@/components/ui/Icons";
 import { Reveal, Rule, Section, Title } from "@/components/sections/parts";
 import { StackFx } from "@/components/sections/StackFx";
+import { pressTitle } from "@/lib/plain";
 
 /**
  * A photo for each service, by the page it links to (all are the client's own
@@ -49,7 +50,7 @@ export function HomeServices({ s }: { s: HomeServicesSection }) {
                     <p className="caps mt-5 text-gold" aria-hidden="true">
                       {num} / {String(s.items.length).padStart(2, "0")}
                     </p>
-                    <h3 className="mt-3 font-serif text-[28px] font-normal leading-[1.15] text-paper md:text-[34px] lg:text-[40px]">{it.title}</h3>
+                    <h3 className="mt-3 font-serif text-[28px] font-normal leading-[1.15] text-paper md:text-[34px] lg:text-[40px]"><Inline text={pressTitle(it.title).label} accentClass="italic" /></h3>
                   </div>
                   <div className="glass w-full p-5 md:w-[360px] md:shrink-0 md:p-6">
                     <p className="caps text-gold">Our Service</p>

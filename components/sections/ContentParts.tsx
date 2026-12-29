@@ -6,6 +6,7 @@ import { Inline, Rich } from "@/components/ui/Rich";
 import { Picture } from "@/components/ui/Picture";
 import { ArrowUpRight, CheckCircle, MinusSquare, Phone, PlusSquare } from "@/components/ui/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { pressTitle } from "@/lib/plain";
 import { siteUrl } from "@/lib/site";
 
 /*
@@ -96,7 +97,7 @@ export function FaqList({ faqs, tone = "cream" }: { faqs: Faq[]; tone?: "cream" 
       {faqs.map((f, i) => (
         <details key={i} open={i === 0 ? true : undefined} className={`group rounded-[14px] ${tone === "cream" ? "bg-cream-2" : "bg-white shadow-[0_4px_24px_0_rgb(0_0_0/0.05)]"}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-[16px] px-[18px] py-[16px] font-sans text-[16px] font-semibold leading-[1.45] text-[#1f2124] md:px-[26px] md:py-[20px] md:text-[17px]">
-            <span>{f.question}</span>
+            <span><Inline text={pressTitle(f.question).label} accentClass="italic" /></span>
             <PlusSquare className="acc-plus h-[16px] w-[16px] shrink-0 text-[#d5b49e]" />
             <MinusSquare className="acc-minus h-[16px] w-[16px] shrink-0 text-copper" />
           </summary>

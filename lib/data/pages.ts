@@ -1282,7 +1282,7 @@ export const fallbackPages: Page[] = [
         "heading": "Secure Your Expert Commercial Real Estate Representation",
         "text": [
           "Let Capital Investment LLC be your trusted partner for Commercial Landlord and Tenant Representation in Washington DC & Miami. Our dedicated team is here to help you navigate every step with confidence and achieve your real estate goals.",
-          "Ready to simplify your landlord or tenant experience in Washington DC or Miami? Contact Capital Investment LLC us today for expert commercial real estate representation and to discover how our expertise can support your commercial property needs and create successful, lasting partnerships."
+          "Ready to simplify your landlord or tenant experience in Washington DC or Miami? Contact Capital Investment LLC today for expert commercial real estate representation and to discover how our expertise can support your commercial property needs and create successful, lasting partnerships."
         ],
         "button": {
           "label": "Let's Chat",
@@ -1510,7 +1510,7 @@ export const fallbackPages: Page[] = [
         "_type": "whyList",
         "heading": "Why Choose *Capital Investment LLC?*",
         "text": [
-          "With over 10 years of experience in the Washington DC and Miami commercial real estate development management services, Capital Investment LLC provides unmatched local expertise, a strong network of partners, and a proven track record in delivering quality, sustainable developments. wWe stand out for our commitment to delivering strategic support and valuable market insights in key real estate markets in the U.S. Our team focuses on providing the guidance and project management expertise needed to make informed decisions, manage risks, and optimize opportunities at every stage of development."
+          "With over 10 years of experience in the Washington DC and Miami commercial real estate development management services, Capital Investment LLC provides unmatched local expertise, a strong network of partners, and a proven track record in delivering quality, sustainable developments. We stand out for our commitment to delivering strategic support and valuable market insights in key real estate markets in the U.S. Our team focuses on providing the guidance and project management expertise needed to make informed decisions, manage risks, and optimize opportunities at every stage of development."
         ],
         "image": {
           "src": "/images/events/advisors-talking.webp",
@@ -3417,18 +3417,18 @@ export const fallbackPages: Page[] = [
             "title": "Prime Commercial Districts",
             "text": [
               "Coral Gables is home to some of South Florida’s most desirable commercial corridors, each offering distinct advantages for investors and businesses. From luxury retail to modern office space, these submarkets define the city’s commercial identity.",
-              "- **Miracle Mile -**Ideal for boutique retail, high-end restaurants, and creative office space",
+              "- **Miracle Mile -** Ideal for boutique retail, high-end restaurants, and creative office space",
               "- **Ponce de Leon Blvd -** A hub for luxury office buildings and mixed-use development",
-              "- **Douglas Entrance & Alhambra Circle -**A business-friendly zone for Class A office and medical tenants"
+              "- **Douglas Entrance & Alhambra Circle -** A business-friendly zone for Class A office and medical tenants"
             ]
           },
           {
             "title": "Market Snapshot",
             "text": [
               "Coral Gables stands out for its real estate stability, [strong office market](https://www.commercialsearch.com/news/colliers-vp-on-how-coral-gables-is-cementing-its-status-as-a-top-office-market/), and consistent investor confidence. Known as a preferred location for corporate headquarters, law firms, and financial institutions, the city offers high tenant demand and resilient property performance. Here’s a quick look at key market indicators shaping commercial real estate in the area:",
-              "- **Property Values:**Stable and appreciating due to limited supply and consistent demand",
-              "- **Rental Rates:**High, particularly in Class A office and retail properties",
-              "- **Cap Rates:**Moderate to low, reflecting the area’s appeal as a long-term, low-risk investment"
+              "- **Property Values:** Stable and appreciating due to limited supply and consistent demand",
+              "- **Rental Rates:** High, particularly in Class A office and retail properties",
+              "- **Cap Rates:** Moderate to low, reflecting the area’s appeal as a long-term, low-risk investment"
             ]
           }
         ],
@@ -3648,25 +3648,25 @@ export const fallbackPages: Page[] = [
         "columns": 2,
         "heading": "Why Downtown Miami?",
         "text": [
-          "Downtown Miami has emerged as one of the most attractive urban investment hubs in the U.S., fueled by population growth, luxury developments, and business relocation from other metro areas. According to[Benoit Properties](https://www.benoitproperties.com/news/why-downtown-miami-is-a-hotspot-for-real-estate-investors/), the area’s transformation into a live-work-play destination continues to attract both domestic and international investors."
+          "Downtown Miami has emerged as one of the most attractive urban investment hubs in the U.S., fueled by population growth, luxury developments, and business relocation from other metro areas. According to [Benoit Properties](https://www.benoitproperties.com/news/why-downtown-miami-is-a-hotspot-for-real-estate-investors/), the area’s transformation into a live-work-play destination continues to attract both domestic and international investors."
         ],
         "items": [
           {
             "title": "Key Commercial Districts",
             "text": [
               "Downtown Miami offers several high-potential submarkets ideal for commercial real estate investments:",
-              "- **Central Business District (CBD):**Miami’s financial core, with corporate offices, law firms, and government agencies",
+              "- **Central Business District (CBD):** Miami’s financial core, with corporate offices, law firms, and government agencies",
               "- **Miami Worldcenter:** An urban mega-development ideal for retail, hotel, and luxury residential integration",
-              "- **Flagler Street District:**A revitalizing corridor with value-add retail and office opportunities",
-              "- **Biscayne Boulevard Corridor:**Home to museums, cultural venues, and upscale commercial properties"
+              "- **Flagler Street District:** A revitalizing corridor with value-add retail and office opportunities",
+              "- **Biscayne Boulevard Corridor:** Home to museums, cultural venues, and upscale commercial properties"
             ]
           },
           {
             "title": "Market Snapshot",
             "text": [
-              "- **Property Values:**Rising steadily due to infrastructure investment and limited land availability",
-              "- **Rental Rates:**Competitive Class A rates, particularly for high-rise office and retail",
-              "- **Cap Rates:**Generally low, signaling market stability and investor confidence"
+              "- **Property Values:** Rising steadily due to infrastructure investment and limited land availability",
+              "- **Rental Rates:** Competitive Class A rates, particularly for high-rise office and retail",
+              "- **Cap Rates:** Generally low, signaling market stability and investor confidence"
             ]
           }
         ],
@@ -3679,7 +3679,7 @@ export const fallbackPages: Page[] = [
         "columns": 3,
         "heading": "Zoning & Planning Considerations",
         "text": [
-          "Navigating Downtown Miami’s _Miami 21 zoning code_is essential to maximizing development potential. We provide strategic guidance on:",
+          "Navigating Downtown Miami’s _Miami 21 zoning code_ is essential to maximizing development potential. We provide strategic guidance on:",
           "Our expert property consulting in Downtown Miami ensures that your project remains compliant, efficient, and profitable."
         ],
         "items": [
@@ -4666,7 +4666,7 @@ export const fallbackPages: Page[] = [
               "- Full-service commercial property services in Park West Miami",
               "- Asset performance optimization through maintenance oversight, lease administration, and tenant coordination",
               "- Scalable solutions for retail centers, office buildings, and mixed-use developments",
-              "**[**Explore Our Property Management Service**](/services/property-management/)**"
+              "**[Explore Our Property Management Service](/services/property-management/)**"
             ]
           }
         ],
@@ -4810,7 +4810,7 @@ export const fallbackPages: Page[] = [
         "_type": "intro",
         "heading": "Your Trusted Advisors in *Virginia’s Thriving Real Estate Market*",
         "text": [
-          "Virginia’s commercial real estate market is hub of growth and innovation, experiencing dynamic shifts, offering incredible opportunities for investors and businesses alike. From industrial properties in Richmond to mixed-use developments in Arlington, Virginia is a hub of growth and innovation. At Capital Investment LLC, we specialize in delivering tailored Commercial Real Estate Services in Virginia, including property acquisitions, sales, and management. Our local expertise will guide you through Virginia’s dynamic real estate landscape. Partner with us to capitalize on Virginia’s expanding opportunities."
+          "Virginia’s commercial real estate market is experiencing dynamic shifts, offering incredible opportunities for investors and businesses alike. From industrial properties in Richmond to mixed-use developments in Arlington, Virginia is a hub of growth and innovation. At Capital Investment LLC, we specialize in delivering tailored Commercial Real Estate Services in Virginia, including property acquisitions, sales, and management. Our local expertise will guide you through Virginia’s dynamic real estate landscape. Partner with us to capitalize on Virginia’s expanding opportunities."
         ],
         "image": {
           "src": "/images/events/two-professionals.webp",
@@ -5504,7 +5504,7 @@ export const fallbackPages: Page[] = [
         "variant": "process",
         "heading": "Our Comprehensive Commercial Real Estate Services in Brickell & Miami FL",
         "text": [
-          "We offer a full range of[commercial real estate services](/services/) tailored to meet the unique demands of the Brickell market. Whether you’re an investor, developer, or business owner, our expertise and local insights will help you navigate the complexities of Brickell’s competitive real estate landscape."
+          "We offer a full range of [commercial real estate services](/services/) tailored to meet the unique demands of the Brickell market. Whether you’re an investor, developer, or business owner, our expertise and local insights will help you navigate the complexities of Brickell’s competitive real estate landscape."
         ],
         "items": [
           {
@@ -5512,7 +5512,7 @@ export const fallbackPages: Page[] = [
             "text": [
               "- **Market Analysis & Search** – We analyze current market trends to find the best investment opportunities in Brickell.",
               "- **Office Spaces** – Guidance on purchasing luxury office buildings in prime Brickell locations.",
-              "- **Retail & Mixed-Use Developments** – Finding high-traffic retail or mixed-use spaces or mixed-use for both short-term and long-term gains.",
+              "- **Retail & Mixed-Use Developments** – Finding high-traffic retail or mixed-use spaces for both short-term and long-term gains.",
               "- **Sale Transactions** – Full support with negotiating and closing deals on Brickell commercial properties."
             ]
           },
@@ -5561,7 +5561,7 @@ export const fallbackPages: Page[] = [
         "_type": "cardGrid",
         "heading": "Our Comprehensive Commercial Real Estate Services in Brickell & Miami FL",
         "text": [
-          "At Capital Investment LLC, we don’t just handle real estate – we take the time to really understand what you’re looking for and craft solutions that fit your vision in Brickell and other[areas we serve](/locations/)."
+          "At Capital Investment LLC, we don’t just handle real estate – we take the time to really understand what you’re looking for and craft solutions that fit your vision in Brickell and other [areas we serve](/locations/)."
         ],
         "items": [
           {
@@ -6302,18 +6302,18 @@ export const fallbackPages: Page[] = [
             "title": "Collins Avenue",
             "text": [
               "This corridor blends oceanfront luxury with commercial activity, featuring hotels, mixed-use spaces, and high-end storefronts.",
-              "- **Property Values:**Range from moderate to high, depending on block and frontage",
-              "- **Rental Rates:**Competitive, with demand for hospitality and luxury retail",
-              "- **Cap Rates:**Balanced, depending on asset class and location"
+              "- **Property Values:** Range from moderate to high, depending on block and frontage",
+              "- **Rental Rates:** Competitive, with demand for hospitality and luxury retail",
+              "- **Cap Rates:** Balanced, depending on asset class and location"
             ]
           },
           {
             "title": "Washington Avenue",
             "text": [
               "A redeveloping corridor ripe for mixed-use, office, and value-add opportunities.",
-              "- **Property Values:**Rising due to public-private revitalization initiatives",
-              "- **Rental Rates:**Increasing, especially for modernized or repositioned assets",
-              "- **Cap Rates:**Higher than Ocean Drive, offering upside for investors targeting repositioning"
+              "- **Property Values:** Rising due to public-private revitalization initiatives",
+              "- **Rental Rates:** Increasing, especially for modernized or repositioned assets",
+              "- **Cap Rates:** Higher than Ocean Drive, offering upside for investors targeting repositioning"
             ]
           }
         ],

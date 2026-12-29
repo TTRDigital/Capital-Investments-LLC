@@ -51,6 +51,8 @@ Text fields are arrays of paragraphs. Inside a paragraph:
 - `## Heading` starts a sub-heading, `- ` a bullet, `1. ` a numbered item
 - `**bold**`, `_italic_`, `*accent*` (copper text in headings), `[label](/path/)` links
 - `\n` is a line break
+- A title that is pressed to open an answer shows a `[label](/path/)` link as its label, with the link as
+  "Learn more" inside the answer (`pressTitle` in `lib/plain.ts`)
 
 ## Editing in /cms
 

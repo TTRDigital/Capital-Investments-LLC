@@ -5,6 +5,7 @@ import { Picture } from "@/components/ui/Picture";
 import { LazyMap } from "@/components/ui/LazyMap";
 import { Carousel } from "@/components/ui/Carousel";
 import { Phone, Pin } from "@/components/ui/Icons";
+import { Inline } from "@/components/ui/Rich";
 import { CheckMark, PillButton, Reveal, Rule, Section, Title } from "@/components/sections/parts";
 
 const tel = (p: string) => `tel:+1${p.replace(/\D/g, "").slice(-10)}`;
@@ -34,7 +35,7 @@ export function Comparison({ s }: { s: ComparisonSection }) {
       {good ? <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-bronze/30 blur-[90px]" aria-hidden="true" /> : null}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h3 className={`font-serif text-[28px] font-normal leading-tight md:text-[32px] ${good ? "text-paper" : "text-muted"}`}>{side.title}</h3>
+          <h3 className={`font-serif text-[28px] font-normal leading-tight md:text-[32px] ${good ? "text-paper" : "text-muted"}`}><Inline text={side.title} accentClass="italic" /></h3>
         </div>
         <Picture img={side.icon} sizes="44px" className={`h-auto w-10 ${good ? "brightness-0 invert" : "opacity-50 grayscale"}`} />
       </div>

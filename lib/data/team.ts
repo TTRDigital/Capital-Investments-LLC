@@ -138,7 +138,7 @@ export const fallbackTeam: TeamMember[] = [
       "height": 990
     },
     "bio": [
-      "Christina has an extensive background in real estate that includes procuring, capitalizing, developing and leasing commercial real estate. Prior to joining Capital Investment LLC, Christina served as Director of Retail Real Estate Services at Madison Marquette where she was involved with the strategy, leasing and execution of the 1.2 Million square feet of retail and commercial projects and was part of the The District Wharf development project, a $2 Billion, 3.2 million square feet of World Class waterfront mixed-use development on the Potomac River in Washington, DC.",
+      "Christina has an extensive background in real estate that includes procuring, capitalizing, developing and leasing commercial real estate. Prior to joining Capital Investment LLC, Christina served as Director of Retail Real Estate Services at Madison Marquette where she was involved with the strategy, leasing and execution of the 1.2 Million square feet of retail and commercial projects and was part of The District Wharf development project, a $2 Billion, 3.2 million square feet of World Class waterfront mixed-use development on the Potomac River in Washington, DC.",
       "Contact me:\nM: [(703) 930-0585](tel:+17039300585)\n[christina@capitalinvestmentllc.com](mailto:christina@capitalinvestmentllc.com)"
     ],
     "wpId": 537,
@@ -299,7 +299,7 @@ export const fallbackTeam: TeamMember[] = [
     },
     "bio": [
       "With extensive experience in the sales and leasing of retail, office, industrial, and medical spaces, he welcomes the opportunity to service clients in Maryland, D.C., and Virginia. He is especially skilled at negotiating complicated transactions and putting deals together.",
-      "He highlights the sale of a 3-building portfolio in Newton, MA, to the Russian School for Math for $7 million Sublease of restaurant space for Caffe Nero 2,736 SF to Yum Corp. in Brighton, MA.",
+      "He highlights the sale of a 3-building portfolio in Newton, MA, to the Russian School for Math for $7 million, and the sublease of restaurant space for Caffe Nero, 2,736 SF, to Yum Corp. in Brighton, MA.",
       "He and his wife relocated from Boston, MA, to Montgomery County, MD, to be close to their daughter, son-in-law, and grandson, who live in the area.",
       "Hobbies include biking, tennis, traveling, and going to the beach.",
       "Contact me:\nM: [(617) 818-7026](tel:+16178187026)\n[steven@capitalinvestmentllc.com](mailto:steven@capitalinvestmentllc.com)"
@@ -369,7 +369,7 @@ export const fallbackTeam: TeamMember[] = [
     },
     "bio": [
       "Catina began her Multifamily career in 2003 assisting investors and clients in all aspects from development, financing, buying, selling and managing apartment communities through North Carolina and many other states.\nHer extensive experience in budgets, financial reporting and proformas gives clients confidence in choosing the best deal to add to their real estate portfolio.",
-      "Her authenticity and passion to help clients is what has led to her success in hundreds of transactions. She has earned her real estate license in North Carolina, West Virginia and Virginia along with her Unlimited General Contractor’s license .",
+      "Her authenticity and passion to help clients is what has led to her success in hundreds of transactions. She has earned her real estate license in North Carolina, West Virginia and Virginia along with her Unlimited General Contractor’s license.",
       "Catina strongly believes building relationships is the most important foundation of real estate transactions.",
       "Contact Catina:\nM: [(910) 670-0214](tel:+19106700214)\n[catina@capitalinvestmentllc.com](mailto:catina@capitalinvestmentllc.com)"
     ],

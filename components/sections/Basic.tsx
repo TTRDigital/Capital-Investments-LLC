@@ -74,7 +74,7 @@ export function Intro({ s }: { s: IntroSection }) {
       <div className="container-box grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-28">
         <Reveal className={imgLeft ? "md:order-2" : ""}>
           <Title text={s.heading} align="left" />
-          {s.subheading ? <p className="mt-4 font-serif text-[22px] italic leading-snug text-copper md:text-[26px]">{s.subheading}</p> : null}
+          {s.subheading ? <p className="mt-4 font-serif text-[22px] italic leading-snug text-copper md:text-[26px]"><Inline text={s.subheading} accentClass="" /></p> : null}
           <Rule className="mt-8 text-copper" />
           <Body paras={s.text} className={`mt-8 ${s.variant === "about" ? "lead" : "text-[16px]"}`} />
           {s.button ? (
@@ -101,7 +101,7 @@ export function Panel({ s }: { s: PanelSection }) {
   return (
     <Section tone="sand">
       <ListLayout heading={s.heading} text={s.text} image={s.image} icon={s.icon}>
-        {s.subheading ? <h3 className="mb-6 font-serif text-[24px] font-normal leading-snug text-ink md:text-[28px]">{s.subheading}</h3> : null}
+        {s.subheading ? <h3 className="mb-6 font-serif text-[24px] font-normal leading-snug text-ink md:text-[28px]"><Inline text={s.subheading} accentClass={ACCENT} /></h3> : null}
         <IndexList items={s.items} name={`panel-${s._key ?? "x"}`} />
       </ListLayout>
     </Section>
@@ -177,7 +177,7 @@ export function Steps({ s }: { s: StepsSection }) {
                 {num(i)}
               </span>
               {it.icon ? <Picture img={it.icon} sizes="80px" className="h-14 w-auto" /> : null}
-              <h3 className="h-card mt-7">{it.title}</h3>
+              <h3 className="h-card mt-7"><Inline text={it.title} accentClass={ACCENT} /></h3>
               <ItemText text={it.text} className="mt-3" />
             </Reveal>
           ))}
