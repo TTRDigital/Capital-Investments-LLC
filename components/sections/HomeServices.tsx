@@ -10,14 +10,14 @@ import { StackFx } from "@/components/sections/StackFx";
 /**
  * A photo for each service, by the page it links to (all are the client's own
  * photos from the service and location pages). The CMS item has no photo
- * field yet, so they are set here; decorative (the title carries the meaning).
+ * field yet, so they are set here, each with the alt text it has on those pages (TTR OS counts an empty alt as missing, TTR-5671).
  */
 const PHOTOS: Record<string, Img> = {
-  "/services/investment-sales-and-acquisition-services/": { src: "/images/places/dc-office-tower.webp", alt: "", width: 1218, height: 1118 },
-  "/services/valuation-consultation/": { src: "/images/places/richmond-skyline.webp", alt: "", width: 1220, height: 1116 },
-  "/services/landlord-and-tenant-representation/": { src: "/images/places/downtown-miami-street.webp", alt: "", width: 1220, height: 1116 },
-  "/services/property-management/": { src: "/images/places/maryland-office-building.webp", alt: "", width: 1220, height: 1116 },
-  "/services/development-services-and-project-management/": { src: "/images/places/miami-beach-aerial.webp", alt: "", width: 1218, height: 1118 },
+  "/services/investment-sales-and-acquisition-services/": { src: "/images/places/dc-office-tower.webp", alt: "Modern glass office tower in Washington, D.C.", width: 1218, height: 1118 },
+  "/services/valuation-consultation/": { src: "/images/places/richmond-skyline.webp", alt: "Richmond, Virginia skyline", width: 1220, height: 1116 },
+  "/services/landlord-and-tenant-representation/": { src: "/images/places/downtown-miami-street.webp", alt: "Street corner in downtown Miami", width: 1220, height: 1116 },
+  "/services/property-management/": { src: "/images/places/maryland-office-building.webp", alt: "Modern glass office building in Maryland", width: 1220, height: 1116 },
+  "/services/development-services-and-project-management/": { src: "/images/places/miami-beach-aerial.webp", alt: "Aerial view of Miami Beach, Florida", width: 1218, height: 1118 },
 };
 
 /**
@@ -41,7 +41,7 @@ export function HomeServices({ s }: { s: HomeServicesSection }) {
             const num = String(i + 1).padStart(2, "0");
             const inner = (
               <>
-                <Picture img={photo ? { ...photo, alt: "" } : undefined} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]" />
+                <Picture img={photo} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/15 md:bg-gradient-to-r md:from-ink/85 md:via-ink/45 md:to-ink/20" aria-hidden="true" />
                 <div className="flex h-full flex-col justify-end gap-6 p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-12 lg:p-14">
                   <div className="max-w-[460px]">

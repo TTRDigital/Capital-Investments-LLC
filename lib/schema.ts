@@ -14,9 +14,10 @@ function postal(o: Office) {
 const ORG_ID = () => `${absoluteUrl("/")}#organization`;
 
 /**
- * The firm plus one branch per office, all built from the Site settings (no ratings, reviews or prices).
- * Each node is its own top-level block (not one @graph), so checkers that read only top-level @type
- * still find the business type on every page (TTR-2880). The @id links between them are unchanged.
+ * The firm, with one branch per office inside it (department), all built from the Site settings (no ratings, reviews or prices).
+ * The firm is its own top-level block (not one @graph), so checkers that read only top-level @type still find the business type on
+ * every page (TTR-2880). The branches sit inside it, not as top-level blocks of their own: TTR OS counts more than one top-level
+ * business block on a page as a duplicate (TTR-5671). Each branch keeps its @id, name, address, phone and map link.
  */
 export function businessSchema(s: SiteSettings): Record<string, unknown>[] {
   const sameAs = s.social.map((x) => x.href);
@@ -38,18 +39,17 @@ export function businessSchema(s: SiteSettings): Record<string, unknown>[] {
       address: postal(s.offices[0]),
       areaServed: ["Washington, DC", "Virginia", "Maryland", "Miami, FL"],
       contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: s.phone, email: s.email, areaServed: "US" }],
+      department: s.offices.map((o) => ({
+        "@type": "RealEstateAgent",
+        "@id": `${absoluteUrl("/offices/")}#${o.key}`,
+        name: `${s.name}, ${o.name}`,
+        url: absoluteUrl("/offices/"),
+        parentOrganization: { "@id": ORG_ID() },
+        address: postal(o),
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.mapQuery)}`,
+        ...(o.phone ? { telephone: o.phone } : {}),
+      })),
     },
-    ...s.offices.map((o) => ({
-      ...ctx,
-      "@type": "RealEstateAgent",
-      "@id": `${absoluteUrl("/offices/")}#${o.key}`,
-      name: `${s.name}, ${o.name}`,
-      url: absoluteUrl("/offices/"),
-      parentOrganization: { "@id": ORG_ID() },
-      address: postal(o),
-      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.mapQuery)}`,
-      ...(o.phone ? { telephone: o.phone } : {}),
-    })),
     { ...ctx, "@type": "WebSite", "@id": `${absoluteUrl("/")}#website`, url: absoluteUrl("/"), name: s.name, inLanguage: "en-US", publisher: { "@id": ORG_ID() } },
   ];
 }

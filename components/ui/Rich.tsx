@@ -15,7 +15,7 @@ export function Inline({ text, accentClass = "text-copper" }: { text: string; ac
   let i = 0;
   for (const m of text.matchAll(TOKEN)) {
     if (m.index! > last) out.push(<Fragment key={i++}>{text.slice(last, m.index)}</Fragment>);
-    if (m[1]) out.push(<SmartLink key={i++} href={m[2]}>{<Inline text={m[1]} accentClass={accentClass} />}</SmartLink>);
+    if (m[1]) out.push(<SmartLink key={i++} href={m[2]}>{<Inline text={m[1]} accentClass={accentClass} />}{urlHint(m[1])}</SmartLink>);
     else if (m[3]) out.push(<strong key={i++} className="font-bold">{<Inline text={m[3]} accentClass={accentClass} />}</strong>);
     else if (m[4]) out.push(<em key={i++}>{m[4]}</em>);
     else if (m[5]) out.push(<span key={i++} className={accentClass}>{m[5]}</span>);
@@ -24,6 +24,18 @@ export function Inline({ text, accentClass = "text-copper" }: { text: string; ac
   }
   if (last < text.length) out.push(<Fragment key={i++}>{text.slice(last)}</Fragment>);
   return <>{out}</>;
+}
+
+/**
+ * A link whose words are a bare web address ("https://www.linkedin.com/in/...") gets a few hidden words naming the site, for screen
+ * readers and search engines (Lighthouse "Links do not have descriptive text", phone SEO 92 on a team page; TTR-5671). Nothing
+ * changes on screen.
+ */
+function urlHint(label: string): ReactNode {
+  if (!/^https?:\/\/\S+$/.test(label.trim())) return null;
+  let host = "";
+  try { host = new URL(label.trim()).hostname.replace(/^www\./, ""); } catch { return null; }
+  return <span className="sr-only">{` (${host} page)`}</span>;
 }
 
 export function SmartLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
