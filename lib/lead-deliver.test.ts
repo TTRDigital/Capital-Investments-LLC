@@ -5,6 +5,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deliverLead, deliverLeadWithFile, isTestLead, resumeNotSent, siteKey, ttrOsBody, SITE_ORIGIN, type Lead } from "./lead-deliver.ts";
+import { signature } from "./ttr-os-signed.ts";
 import { RESUME_ACCEPT, RESUME_SERVER_PROBLEM, resumeProblem, resumeTooBigToSend } from "./lead-options.ts";
 
 /*
@@ -25,13 +26,16 @@ const LEAD: Lead = {
 };
 
 type Call = { url: string; init: RequestInit };
-function mockFetch(statuses: number[]) {
+/** A fake TTR OS: each call answers the next status. A 200 carries TTR OS's JSON (ok=true unless `bodies` says otherwise); 0 is a network error. */
+function mockFetch(statuses: number[], bodies: (Record<string, unknown> | null)[] = []) {
   const calls: Call[] = [];
   const fn = (async (url: string, init: RequestInit) => {
     calls.push({ url: String(url), init });
-    const status = statuses[Math.min(calls.length - 1, statuses.length - 1)];
+    const i = Math.min(calls.length - 1, statuses.length - 1);
+    const status = statuses[i];
     if (status === 0) throw new Error("network down");
-    return new Response(null, { status });
+    const body = bodies[i] !== undefined ? bodies[i] : status === 200 ? { ok: true, outcome: "lead", reason: null, note: "added" } : null;
+    return new Response(body === null || status === 204 ? null : JSON.stringify(body), { status });
   }) as unknown as typeof fetch;
   return { calls, fn };
 }
@@ -111,6 +115,50 @@ test("TTR OS down: one retry, then false, and the lead's contact details are log
   });
 });
 
+const SECRET = "c".repeat(64);
+
+test("no form secret: the send is unsigned as before, and TTR OS's 204 still counts (it can't say more)", async () => {
+  const { calls, fn } = mockFetch([204]);
+  assert.equal(await deliverLead(LEAD, {}, fn), true);
+  assert.equal((calls[0].init.headers as Record<string, string>)["x-ttr-signature"], undefined);
+  assert.equal(new URLSearchParams(String(calls[0].init.body)).get("ttr_ts"), null);
+});
+
+test("with the form secret: the lead is signed, and only TTR OS's ok=true counts as delivered", async () => {
+  const env = { TTR_FORM_SECRET: SECRET };
+  const { calls, fn } = mockFetch([200]);
+  assert.equal(await deliverLead(LEAD, env, fn), true);
+  const h = calls[0].init.headers as Record<string, string>;
+  const raw = String(calls[0].init.body);
+  assert.equal(h["x-ttr-signature"], signature(raw, SECRET), "signed over the exact body sent");
+  const body = new URLSearchParams(raw);
+  assert.equal(body.get("ttr_ip"), LEAD.ip);
+  assert.equal(body.get("ttr_bot"), "unknown");
+  assert.equal(body.get("f_email"), "pat@example.com");
+  assert.equal(h.origin, SITE_ORIGIN);
+
+  await quiet(async (logged) => {
+    const refused = mockFetch([200], [{ ok: false, outcome: "refused", reason: "rate_limit" }]);
+    assert.equal(await deliverLead(LEAD, env, refused.fn), false, "a refusal is not a delivered lead");
+    assert.equal(refused.calls.length, 1, "a refusal is not retried");
+    assert.match(logged.join("\n"), /NOT delivered to TTR OS[\s\S]*reason rate_limit/);
+  });
+  await quiet(async () => {
+    const badSig = mockFetch([401], [{ ok: false, outcome: "refused", reason: "signature" }]);
+    assert.equal(await deliverLead(LEAD, env, badSig.fn), false, "a wrong or missing secret in TTR OS shows the visitor 'please call us'");
+    assert.equal(badSig.calls.length, 1);
+  });
+  await quiet(async () => {
+    const empty = mockFetch([204]);
+    assert.equal(await deliverLead(LEAD, env, empty.fn), false, "an empty 204 is not an answer to a signed send");
+  });
+  await quiet(async () => {
+    const flaky = mockFetch([500, 200]);
+    assert.equal(await deliverLead(LEAD, env, flaky.fn), true, "a 5xx is retried once");
+    assert.equal(String(flaky.calls[0].init.body), String(flaky.calls[1].init.body));
+  });
+});
+
 const RESUME = { name: "Pat-Example-CV.pdf", type: "application/pdf", bytes: new Blob([new Uint8Array([37, 80, 68, 70, 45])]) };
 const CAREERS: Lead = { ...LEAD, form: "careers", fields: { name: "Pat Q Example", email: "pat@example.com", phone: "(202) 555-0147", position: "Associate", consent: "yes" } };
 
@@ -161,6 +209,15 @@ test("if the file post fails, the lead still goes the plain way, saying the file
     const body = new URLSearchParams(String(calls[1].init.body));
     assert.match(body.get("f_resume_file") ?? "", /^Pat-Example-CV\.pdf \(the file did not reach TTR OS/);
     assert.match(logged.join("\n"), /resume file post failed/);
+  });
+});
+
+test("the file post's empty 204 (TTR OS ignored it) is not delivered: the lead still goes the plain way", async () => {
+  await quiet(async () => {
+    const { calls, fn } = mockFetch([204, 200]);
+    assert.equal(await deliverLeadWithFile(CAREERS, RESUME, { TTR_FORM_SECRET: SECRET }, fn), true);
+    assert.deepEqual(calls.map((c) => c.url), ["https://portal.ttrdigitalmarketing.com/api/site/form/file", "https://portal.ttrdigitalmarketing.com/api/site/form"]);
+    assert.ok((calls[1].init.headers as Record<string, string>)["x-ttr-signature"], "the plain send is signed");
   });
 });
 
