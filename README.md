@@ -179,3 +179,4 @@ Flagged and kept as written (please confirm with the client):
 - Home hero copy mentions "wealth management" and "50 years"
 - Reza's profile says "Houston, Texas"
 - Date ranges "2014 - 2024" / "10 years" in profiles
+
