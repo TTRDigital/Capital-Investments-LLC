@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { takeOver } from "@/lib/early-send";
 import { preloadRecaptcha, recaptchaToken } from "@/lib/spam-guard";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, RESUME_ACCEPT, resumeProblem, resumeTooBigToSend, type FormKind } from "@/lib/lead-options";
+import { hasAreaCode } from "@/lib/phone";
 import { leadDelivered, sendLead } from "@/lib/conversions";
 
 /*
@@ -54,11 +56,14 @@ function validate(f: FieldDef, value: string, file: File | null): string | undef
   const v = value.trim();
   if (!v) return f.required ? `Please enter your ${f.label.toLowerCase()}.` : undefined;
   if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address.";
-  if (f.type === "tel" && (!/^[0-9()#&+*\-=. ]+$/.test(v) || v.replace(/\D/g, "").length < 10)) return "Please enter a phone number with area code.";
+  if (f.type === "tel" && !hasAreaCode(v)) return "Please enter a phone number with area code.";
   if (f.type === "text" && v.length < 2) return `Please enter your ${f.label.toLowerCase()}.`;
   if (f.type === "textarea" && v.length > 2000) return "Please keep your comment under 2,000 characters.";
   return undefined;
 }
+
+/** The form shrinks to its thank-you, which can leave that off a phone's screen. As a ref it runs once, when the note appears. */
+const showNote = (note: HTMLElement | null) => note?.scrollIntoView({ block: "center" });
 
 export function LeadForm({
   kind,
@@ -88,7 +93,7 @@ export function LeadForm({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
-    startedAt.current = Date.now();
+    startedAt.current = formRef.current && takeOver(formRef.current) ? Math.round(performance.timeOrigin) : Date.now();
     preloadRecaptcha();
   }, []);
 
@@ -144,7 +149,7 @@ export function LeadForm({
       }
       if (!res.ok) throw new Error(String(res.status));
       const body = await res.json().catch(() => null);
-      // One generate_lead, only for a form TTR OS received (not the spam trap's quiet "ok"; TTR-3844).
+      // One generate_lead, only for a form TTR OS received (TTR-3844).
       if (leadDelivered(body)) sendLead({ form: kind });
       const to = THANK_YOU[kind];
       if (to) router.push(to);
@@ -165,14 +170,14 @@ export function LeadForm({
 
   if (status === "sent") {
     return (
-      <p role="status" className={`mt-6 rounded-xl border px-5 py-4 font-serif text-[22px] leading-snug ${dark ? "border-white/15 text-white" : "border-line bg-paper text-ink"}`}>
+      <p ref={showNote} role="status" className={`mt-6 rounded-xl border px-5 py-4 font-serif text-[22px] leading-snug ${dark ? "border-white/15 text-white" : "border-line bg-paper text-ink"}`}>
         {SUCCESS[kind]}
       </p>
     );
   }
 
   return (
-    <form data-ttr-skip ref={formRef} onSubmit={onSubmit} noValidate className={`mt-6 space-y-4 text-left font-sans ${dark ? "text-white" : "text-ink"}`}>
+    <form data-ttr-skip data-early="" method="post" action="/api/lead/" ref={formRef} onSubmit={onSubmit} noValidate className={`group/form mt-6 space-y-4 text-left font-sans ${dark ? "text-white" : "text-ink"}`}>
       {fields.map((f) => {
         const id = `${uid}-${f.name}`;
         const bad = !!errors[f.name];
@@ -261,10 +266,21 @@ export function LeadForm({
       </div>
 
       {status === "error" ? (
-        <p role="alert" className={`text-[14px] ${errCls}`}>
+        <p ref={showNote} role="alert" className={`text-[14px] ${errCls}`}>
           Something went wrong sending the form. Please try again, or call us at <a href="tel:+15715408688" className="font-semibold underline">(571) 540-8688</a>.
         </p>
       ) : null}
+
+      {/* For a press before the page is ready (lib/early-send.ts). */}
+      <p role="alert" className="hidden text-[14px] group-data-[early=held]/form:block">
+        Sending. One moment, please.
+      </p>
+      <p role="alert" className="hidden text-[14px] group-data-[early=late]/form:block">
+        Your message has not been sent yet. We are still trying. To reach us now, call <a href="tel:+15715408688" className="font-semibold underline">(571) 540-8688</a>.
+      </p>
+      <noscript>
+        <p className="text-[14px]">This form needs JavaScript. Please call us at (571) 540-8688.</p>
+      </noscript>
 
       <button
         type="submit"

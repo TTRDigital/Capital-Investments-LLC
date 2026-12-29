@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { getSiteSettings } from "@/lib/content";
 import { businessSchema } from "@/lib/schema";
+import { holdEarlySend } from "@/lib/early-send";
 import { revealScript } from "@/lib/reveal-script";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
@@ -21,6 +22,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   const popupOffices = settings.contactOffices.map((k) => settings.offices.find((o) => o.key === k)).filter((o) => !!o);
   return (
     <>
+      {/* First, so it is there before any form is. */}
+      <script dangerouslySetInnerHTML={{ __html: holdEarlySend }} />
       {businessSchema(settings).map((node, i) => (
         <JsonLd key={i} data={node} />
       ))}

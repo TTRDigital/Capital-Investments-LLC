@@ -4,7 +4,7 @@ import { CONTACT_TAP_SCRIPT, leadDelivered, sendLead } from "./conversions.ts";
 
 test("generate_lead only for a delivered form", () => {
   assert.equal(leadDelivered({ ok: true, delivered: true }), true);
-  assert.equal(leadDelivered({ ok: true }), false); // spam trap's quiet answer
+  assert.equal(leadDelivered({ ok: true }), false);
   assert.equal(leadDelivered({ ok: false }), false);
   assert.equal(leadDelivered(null), false);
   assert.equal(leadDelivered("delivered"), false);

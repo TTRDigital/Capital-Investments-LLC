@@ -1,6 +1,7 @@
 import { MIN_FILL_MS, RESUME_SERVER_PROBLEM, attributionKeys, resumeProblem, resumeTooBigToSend } from "@/lib/lead-options";
 import { after } from "next/server";
 import { clientIp, guardLead, rateLimited, SPAM_LABEL } from "@/lib/spam-guard";
+import { cleanPhone, hasAreaCode } from "@/lib/phone";
 import { pathOf, refusedPayload, sendRefused } from "@/lib/refused-report";
 import { deliverLead, deliverLeadWithFile, resumeNotSent, SITE_ORIGIN } from "@/lib/lead-deliver";
 
@@ -85,21 +86,23 @@ export async function POST(req: Request) {
   const lead: Record<string, string> = {};
   const errors: Record<string, string> = {};
   for (const [field, required] of Object.entries(rules)) {
-    const v = text(input[field], field === "email" ? 200 : field === "comment" ? 2000 : 120);
+    const typed = text(input[field], field === "email" ? 200 : field === "comment" ? 2000 : 120);
+    const v = field === "phone" ? cleanPhone(typed) : typed;
     lead[field] = v;
     if (!v) {
       if (required) errors[field] = "This field is required.";
       continue;
     }
     if (field === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errors[field] = "Please enter a valid email address.";
-    if (field === "phone" && (!/^[0-9()#&+*\-=. ]+$/.test(v) || v.replace(/\D/g, "").length < 10)) errors[field] = "Please enter a phone number with area code.";
+    if (field === "phone" && !hasAreaCode(v)) errors[field] = "Please enter a phone number with area code.";
     if (["full_name", "first_name", "last_name"].includes(field) && v.length < 2) errors[field] = "Please enter your name.";
   }
   if (input.consent !== true) errors.consent = "Please check the box to agree.";
   if (form === "careers" && !hasResume) errors.resume = "Please attach your resume.";
   if (Object.keys(errors).length) return reply(422, { ok: false, error: "Please check the form.", fields: errors });
 
-  // Spam (lib/spam-guard.ts): a bot gets the usual ok answer and nothing is sent; a doubtful lead is still sent, marked "Possible spam".
+  // Spam (lib/spam-guard.ts): a doubtful lead is still sent, marked "Possible spam". For a "drop" nothing is sent, and the answer is an
+  // error, never ok: it could be a person (autofill and a quick press), who is then asked to try again or call. A second press goes through.
   const verdict = await guardLead({
     trap: input.website_url,
     elapsedMs: input.elapsed_ms,
@@ -110,7 +113,7 @@ export async function POST(req: Request) {
   });
   if (verdict.action === "drop") {
     reportRefused(host, pathOf(input.page_url, "/api/lead/"), verdict.reason);
-    return reply(200, { ok: true });
+    return reply(400, { ok: false, error: "Not sent. Please try again, or call us instead." });
   }
   const spam = verdict.note;
 

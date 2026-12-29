@@ -1,3 +1,4 @@
+import { withDec21Edits } from "./client-edits-dec21.ts";
 import { merge } from "./merge.ts";
 import { dataset, projectId } from "../sanity/env.ts";
 import type { Img, Page, Section, TeamMember } from "./types.ts";
@@ -60,7 +61,7 @@ export function normalizeSection(raw: unknown): Section | null {
 export function mergePages(cms: Loose[] | null | undefined, fallback: Page[]): Page[] {
   if (!cms?.length) return fallback;
   const byPath = new Map(fallback.map((p) => [p.path, p]));
-  const merged = cms.map((doc) => {
+  const merged = withDec21Edits(cms).map((doc) => {
     const c = fromCms(doc) as Partial<Page>;
     const base = byPath.get(c.path ?? "") ?? { path: c.path ?? "", title: c.title ?? "", group: "company" as const, order: 99, seo: { title: c.title ?? "", description: "" }, sections: [] };
     const page = merge(base, c);

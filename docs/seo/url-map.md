@@ -19,7 +19,8 @@ Undo: delete the row in `lib/url-map.ts`. To undo everything, revert the PR.
 | `/locations/investments-in-miami/`, `/locations/miami/` | `/locations/miami-florida/` | 301, variants |
 | `/locations/investments-in-washington-dc/` | `/locations/washington-dc/` | 301, variant |
 | `/locations/investments-in-northern-virginia/`, `/locations/northern-virginia/` | `/locations/virginia/` | 301, variants |
-| `/commercial-real-estate-services-in-<hood>/` and `/locations/commercial-real-estate-services-in-<hood>/` for central-business-district, downtown, government-center, historic-district, miami-arts-and-entertainment-district, park-west (all `-miami`) | `/locations/miami-florida/commercial-real-estate-services-in-<hood>-miami/` | 301, every Miami neighbourhood page, Government Center included, lives inside the Miami folder |
+| `/commercial-real-estate-services-in-<hood>/` and `/locations/commercial-real-estate-services-in-<hood>/` for central-business-district, downtown, historic-district, miami-arts-and-entertainment-district, park-west (all `-miami`) | `/locations/miami-florida/commercial-real-estate-services-in-<hood>-miami/` | 301, every Miami neighbourhood page lives inside the Miami folder |
+| `/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/`, and the same page name under `/locations/` and `/` | `/locations/miami-florida/` | 301, page deleted at the client's request (Dec 21, TTR-5114) |
 | `/team/windy-parsons/` | `/our-team/` | 301, person has left the firm (Reza, TTR-1419); profile, menu, carousel, sitemap and schema entries removed; old photo URLs answer 410 |
 | `/team/nitika-dumera/` | `/our-team/` | 301, person has left the firm (Reza, TTR-1419); profile, menu, carousel, sitemap and schema entries removed; old photo URLs answer 410 |
 | `/team/john-daly/` | `/our-team/` | 301, person has left the firm (Reza, TTR-1419); profile, menu, carousel, sitemap and schema entries removed; old photo URLs answer 410 |
@@ -37,7 +38,7 @@ Undo: delete the row in `lib/url-map.ts`. To undo everything, revert the PR.
 | `/newsletter-subscribe-thank-you/` | `/contact-us/` | 301, same |
 
 The three `/investments-in-*` pages and the Miami neighbourhood pages were already merged or moved by the
-rebuild (Government Center was already at `/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/`).
+rebuild (Government Center, since deleted, was already at `/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/`).
 The variant rows only protect old links; I could not read the old WordPress sitemap from here, so please
 compare them with the Search Console "Pages" report and delete any that never existed.
 
