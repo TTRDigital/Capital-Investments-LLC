@@ -1,0 +1,720 @@
+{
+ "/": [
+  {
+   "from": "/images/heroes/night-towers.webp",
+   "file": "/images/heroes/night-towers.webp"
+  },
+  {
+   "from": "/images/home/gallery-laptop-review.webp",
+   "file": "/images/home/gallery-laptop-review.webp"
+  },
+  {
+   "from": "/images/home/gallery-team-dinner.webp",
+   "file": "/images/home/gallery-team-dinner.webp"
+  },
+  {
+   "from": "/images/home/gallery-dinner-event.webp",
+   "file": "/images/home/gallery-dinner-event.webp"
+  },
+  {
+   "from": "/images/home/gallery-dinner-table.webp",
+   "file": "/images/home/gallery-dinner-table.webp"
+  },
+  {
+   "from": "/images/home/gallery-desk-work.webp",
+   "file": "/images/home/gallery-desk-work.webp"
+  },
+  {
+   "from": "/images/home/gallery-team-logo.webp",
+   "file": "/images/home/gallery-team-logo.webp"
+  },
+  {
+   "from": "/images/home/gallery-working-lunch.webp",
+   "file": "/images/home/gallery-working-lunch.webp"
+  },
+  {
+   "from": "/images/home/service-financial-analysis.webp",
+   "file": "/images/home/service-financial-analysis.webp"
+  },
+  {
+   "from": "/images/team/group-photo-logo-tab.webp",
+   "file": "/images/team/group-photo-logo-tab.webp"
+  },
+  {
+   "from": "/images/brand/logo-mark.webp",
+   "file": "/images/brand/logo-mark.webp"
+  },
+  {
+   "from": "/images/icons/other-firms.webp",
+   "file": "/images/icons/other-firms.webp"
+  },
+  {
+   "from": "/images/team/group-photo-strip.webp",
+   "file": "/images/team/group-photo-strip.webp"
+  },
+  {
+   "from": "/images/team/carousel/reza-sabaii.webp",
+   "file": "/images/team/carousel/reza-sabaii.webp"
+  },
+  {
+   "from": "/images/team/carousel/david-krucoff.webp",
+   "file": "/images/team/carousel/david-krucoff.webp"
+  },
+  {
+   "from": "/images/team/carousel/mani-milan.webp",
+   "file": "/images/team/carousel/mani-milan.webp"
+  },
+  {
+   "from": "/images/team/carousel/brooke-fontan.webp",
+   "file": "/images/team/carousel/brooke-fontan.webp"
+  },
+  {
+   "from": "/images/team/carousel/christina-davies.webp",
+   "file": "/images/team/carousel/christina-davies.webp"
+  },
+  {
+   "from": "/images/team/carousel/boyd-lawrence.webp",
+   "file": "/images/team/carousel/boyd-lawrence.webp"
+  },
+  {
+   "from": "/images/team/carousel/yassin-kadir.webp",
+   "file": "/images/team/carousel/yassin-kadir.webp"
+  }
+ ],
+ "/services/": [
+  {
+   "from": "/images/heroes/glass-office-building.webp",
+   "file": "/images/heroes/glass-office-building.webp"
+  },
+  {
+   "from": "/images/team/conference-room.webp",
+   "file": "/images/team/conference-room.webp"
+  },
+  {
+   "from": "/images/services/business-presentation.webp",
+   "file": "/images/services/business-presentation.webp"
+  },
+  {
+   "from": "/images/services/valuation-document.webp",
+   "file": "/images/services/valuation-document.webp"
+  },
+  {
+   "from": "/images/services/handshake.webp",
+   "file": "/images/services/handshake.webp"
+  },
+  {
+   "from": "/images/services/building-facades.webp",
+   "file": "/images/services/building-facades.webp"
+  },
+  {
+   "from": "/images/services/team-laptops.webp",
+   "file": "/images/services/team-laptops.webp"
+  },
+  {
+   "from": "/images/places/south-beach-aerial.webp",
+   "file": "/images/places/south-beach-aerial.webp"
+  },
+  {
+   "from": "/images/places/us-capitol.webp",
+   "file": "/images/places/us-capitol.webp"
+  },
+  {
+   "from": "/images/places/richmond-aerial.webp",
+   "file": "/images/places/richmond-aerial.webp"
+  },
+  {
+   "from": "/images/places/annapolis.webp",
+   "file": "/images/places/annapolis.webp"
+  }
+ ],
+ "/services/investment-sales-and-acquisition-services/": [
+  {
+   "from": "/images/heroes/glass-towers.webp",
+   "file": "/images/heroes/glass-towers.webp"
+  },
+  {
+   "from": "/images/events/team-at-event.webp",
+   "file": "/images/events/team-at-event.webp"
+  },
+  {
+   "from": "/images/team/group-photo-logo.webp",
+   "file": "/images/team/group-photo-logo.webp"
+  },
+  {
+   "from": "/images/events/desk-review.webp",
+   "file": "/images/events/desk-review.webp"
+  },
+  {
+   "from": "/images/events/attendees.webp",
+   "file": "/images/events/attendees.webp"
+  },
+  {
+   "from": "/images/events/team-posing.webp",
+   "file": "/images/events/team-posing.webp"
+  },
+  {
+   "from": "/images/places/dc-office-tower.webp",
+   "file": "/images/places/dc-office-tower.webp"
+  },
+  {
+   "from": "/images/places/richmond-skyline.webp",
+   "file": "/images/places/richmond-skyline.webp"
+  },
+  {
+   "from": "/images/places/maryland-office-building.webp",
+   "file": "/images/places/maryland-office-building.webp"
+  },
+  {
+   "from": "/images/places/downtown-miami-street.webp",
+   "file": "/images/places/downtown-miami-street.webp"
+  },
+  {
+   "from": "/images/events/event-conversation.webp",
+   "file": "/images/events/event-conversation.webp"
+  }
+ ],
+ "/services/landlord-and-tenant-representation/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/miami-team.webp",
+   "file": "/images/events/miami-team.webp"
+  },
+  {
+   "from": "/images/events/two-advisors.webp",
+   "file": "/images/events/two-advisors.webp"
+  },
+  {
+   "from": "/images/events/three-professionals.webp",
+   "file": "/images/events/three-professionals.webp"
+  },
+  {
+   "from": "/images/events/networking-group-2.webp",
+   "file": "/images/events/networking-group-2.webp"
+  },
+  {
+   "from": "/images/places/dc-office-tower.webp",
+   "file": "/images/places/dc-office-tower.webp"
+  },
+  {
+   "from": "/images/places/richmond-skyline.webp",
+   "file": "/images/places/richmond-skyline.webp"
+  },
+  {
+   "from": "/images/places/maryland-office-building.webp",
+   "file": "/images/places/maryland-office-building.webp"
+  },
+  {
+   "from": "/images/places/downtown-miami-street.webp",
+   "file": "/images/places/downtown-miami-street.webp"
+  },
+  {
+   "from": "/images/services/clients-reviewing-documents.webp",
+   "file": "/images/services/clients-reviewing-documents.webp"
+  }
+ ],
+ "/services/development-services-and-project-management/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/team-at-event.webp",
+   "file": "/images/events/team-at-event.webp"
+  },
+  {
+   "from": "/images/team/conference-room.webp",
+   "file": "/images/team/conference-room.webp"
+  },
+  {
+   "from": "/images/events/advisors-talking-2.webp",
+   "file": "/images/events/advisors-talking-2.webp"
+  },
+  {
+   "from": "/images/events/networking-group.webp",
+   "file": "/images/events/networking-group.webp"
+  },
+  {
+   "from": "/images/events/desk-review-2.webp",
+   "file": "/images/events/desk-review-2.webp"
+  },
+  {
+   "from": "/images/events/networking-event-logo.webp",
+   "file": "/images/events/networking-event-logo.webp"
+  },
+  {
+   "from": "/images/icons/step-location.webp",
+   "file": "/images/icons/step-location.webp"
+  },
+  {
+   "from": "/images/icons/step-chart.webp",
+   "file": "/images/icons/step-chart.webp"
+  },
+  {
+   "from": "/images/icons/step-advisor.webp",
+   "file": "/images/icons/step-advisor.webp"
+  },
+  {
+   "from": "/images/events/advisors-talking.webp",
+   "file": "/images/events/advisors-talking.webp"
+  },
+  {
+   "from": "/images/places/us-capitol-2.webp",
+   "file": "/images/places/us-capitol-2.webp"
+  },
+  {
+   "from": "/images/places/richmond-aerial-2.webp",
+   "file": "/images/places/richmond-aerial-2.webp"
+  },
+  {
+   "from": "/images/places/annapolis-2.webp",
+   "file": "/images/places/annapolis-2.webp"
+  },
+  {
+   "from": "/images/places/miami-beach-aerial.webp",
+   "file": "/images/places/miami-beach-aerial.webp"
+  }
+ ],
+ "/services/property-management/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/events/lounge-meeting.webp",
+   "file": "/images/events/lounge-meeting.webp"
+  },
+  {
+   "from": "/images/events/conversation-2.webp",
+   "file": "/images/events/conversation-2.webp"
+  },
+  {
+   "from": "/images/places/us-capitol-3.webp",
+   "file": "/images/places/us-capitol-3.webp"
+  },
+  {
+   "from": "/images/places/richmond-aerial-2.webp",
+   "file": "/images/places/richmond-aerial-2.webp"
+  },
+  {
+   "from": "/images/places/annapolis-2.webp",
+   "file": "/images/places/annapolis-2.webp"
+  },
+  {
+   "from": "/images/places/miami-beach-aerial-2.webp",
+   "file": "/images/places/miami-beach-aerial-2.webp"
+  }
+ ],
+ "/services/valuation-consultation/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/miami-team.webp",
+   "file": "/images/events/miami-team.webp"
+  },
+  {
+   "from": "/images/events/conversation.webp",
+   "file": "/images/events/conversation.webp"
+  },
+  {
+   "from": "/images/events/man-and-woman.webp",
+   "file": "/images/events/man-and-woman.webp"
+  }
+ ],
+ "/locations/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/miami-team.webp",
+   "file": "/images/events/miami-team.webp"
+  },
+  {
+   "from": "/images/places/south-beach-aerial.webp",
+   "file": "/images/places/south-beach-aerial.webp"
+  },
+  {
+   "from": "/images/places/us-capitol.webp",
+   "file": "/images/places/us-capitol.webp"
+  },
+  {
+   "from": "/images/places/richmond-aerial.webp",
+   "file": "/images/places/richmond-aerial.webp"
+  },
+  {
+   "from": "/images/places/annapolis.webp",
+   "file": "/images/places/annapolis.webp"
+  },
+  {
+   "from": "/images/team/group-photo-logo.webp",
+   "file": "/images/team/group-photo-logo.webp"
+  }
+ ],
+ "/locations/washington-dc/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/team/group-photo-white.webp",
+   "file": "/images/team/group-photo-white.webp"
+  },
+  {
+   "from": "/images/events/lounge-meeting-2.webp",
+   "file": "/images/events/lounge-meeting-2.webp"
+  },
+  {
+   "from": "/images/events/partners-talking.webp",
+   "file": "/images/events/partners-talking.webp"
+  }
+ ],
+ "/locations/miami-florida/": [
+  {
+   "from": "/images/places/miami-dusk.webp",
+   "file": "/images/places/miami-dusk.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/team/group-photo-white.webp",
+   "file": "/images/team/group-photo-white.webp"
+  },
+  {
+   "from": "/images/events/lounge-meeting-2.webp",
+   "file": "/images/events/lounge-meeting-2.webp"
+  },
+  {
+   "from": "/images/events/partners-talking.webp",
+   "file": "/images/events/partners-talking.webp"
+  }
+ ],
+ "/locations/miami-florida/commercial-real-estate-services-in-central-business-district-miami/": [
+  {
+   "from": "/images/places/miami-cbd-night.webp",
+   "file": "/images/places/miami-cbd-night.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/downtown-miami-golden-hour.webp",
+   "file": "/images/places/downtown-miami-golden-hour.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/miami-florida/coral-gables-florida/": [
+  {
+   "from": "/images/places/coral-gables-biltmore.webp",
+   "file": "/images/places/coral-gables-biltmore.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/coral-gables-aerial.webp",
+   "file": "/images/places/coral-gables-aerial.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/miami-florida/commercial-real-estate-services-in-downtown-miami/": [
+  {
+   "from": "/images/places/downtown-miami-towers.webp",
+   "file": "/images/places/downtown-miami-towers.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/bayside-downtown-miami.webp",
+   "file": "/images/places/bayside-downtown-miami.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/": [
+  {
+   "from": "/images/places/miami-dade-courthouse.webp",
+   "file": "/images/places/miami-dade-courthouse.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/stephen-clark-center.webp",
+   "file": "/images/places/stephen-clark-center.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/miami-florida/commercial-real-estate-services-in-historic-district-miami/": [
+  {
+   "from": "/images/places/eighth-street-station.webp",
+   "file": "/images/places/eighth-street-station.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/miami-metrorail.webp",
+   "file": "/images/places/miami-metrorail.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/miami-florida/commercial-real-estate-services-in-miami-arts-and-entertainment-district/": [
+  {
+   "from": "/images/places/knight-concert-hall.webp",
+   "file": "/images/places/knight-concert-hall.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/ziff-ballet-opera-house.webp",
+   "file": "/images/places/ziff-ballet-opera-house.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/miami-florida/commercial-real-estate-services-in-park-west-miami/": [
+  {
+   "from": "/images/places/bicentennial-park.webp",
+   "file": "/images/places/bicentennial-park.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/downtown-miami-dusk.webp",
+   "file": "/images/places/downtown-miami-dusk.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/locations/virginia/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/team/group-photo-white.webp",
+   "file": "/images/team/group-photo-white.webp"
+  },
+  {
+   "from": "/images/events/partners-talking.webp",
+   "file": "/images/events/partners-talking.webp"
+  }
+ ],
+ "/locations/maryland/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/team/group-photo-white.webp",
+   "file": "/images/team/group-photo-white.webp"
+  },
+  {
+   "from": "/images/events/lounge-meeting-2.webp",
+   "file": "/images/events/lounge-meeting-2.webp"
+  },
+  {
+   "from": "/images/events/partners-talking.webp",
+   "file": "/images/events/partners-talking.webp"
+  }
+ ],
+ "/locations/brickell-miami/": [
+  {
+   "from": "/images/places/brickell-skyline.webp",
+   "file": "/images/places/brickell-skyline.webp"
+  },
+  {
+   "from": "/images/events/team-at-event.webp",
+   "file": "/images/events/team-at-event.webp"
+  },
+  {
+   "from": "/images/places/miami-night-skyline-2.webp",
+   "file": "/images/places/miami-night-skyline-2.webp"
+  }
+ ],
+ "/locations/fairfax-county/": [
+  {
+   "from": "/images/places/virginia-skyline-sunset.webp",
+   "file": "/images/places/virginia-skyline-sunset.webp"
+  },
+  {
+   "from": "/images/places/virginia-skyline-reflection.webp",
+   "file": "/images/places/virginia-skyline-reflection.webp"
+  },
+  {
+   "from": "/images/team/group-photo-wide.webp",
+   "file": "/images/team/group-photo-wide.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  }
+ ],
+ "/locations/miami-dade-county/": [
+  {
+   "from": "/images/places/brickell-skyline.webp",
+   "file": "/images/places/brickell-skyline.webp"
+  },
+  {
+   "from": "/images/places/miami-night-skyline.webp",
+   "file": "/images/places/miami-night-skyline.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  }
+ ],
+ "/locations/south-beach-florida/": [
+  {
+   "from": "/images/places/miami-beach-sunset.webp",
+   "file": "/images/places/miami-beach-sunset.webp"
+  },
+  {
+   "from": "/images/events/two-professionals.webp",
+   "file": "/images/events/two-professionals.webp"
+  },
+  {
+   "from": "/images/places/south-beach-towers.webp",
+   "file": "/images/places/south-beach-towers.webp"
+  },
+  {
+   "from": "/images/team/group-photo-2024.webp",
+   "file": "/images/team/group-photo-2024.webp"
+  }
+ ],
+ "/offices/": [
+  {
+   "from": "/images/team/group-photo-logo-small.webp",
+   "file": "/images/team/group-photo-logo-small.webp"
+  },
+  {
+   "from": "/images/team/carousel/reza-sabaii.webp",
+   "file": "/images/team/carousel/reza-sabaii.webp"
+  },
+  {
+   "from": "/images/team/carousel/david-krucoff.webp",
+   "file": "/images/team/carousel/david-krucoff.webp"
+  },
+  {
+   "from": "/images/team/carousel/mani-milan.webp",
+   "file": "/images/team/carousel/mani-milan.webp"
+  },
+  {
+   "from": "/images/team/carousel/christina-davies.webp",
+   "file": "/images/team/carousel/christina-davies.webp"
+  },
+  {
+   "from": "/images/team/carousel/boyd-lawrence.webp",
+   "file": "/images/team/carousel/boyd-lawrence.webp"
+  },
+  {
+   "from": "/images/team/carousel/yassin-kadir.webp",
+   "file": "/images/team/carousel/yassin-kadir.webp"
+  },
+  {
+   "from": "/images/team/carousel/brooke-fontan.webp",
+   "file": "/images/team/carousel/brooke-fontan.webp"
+  }
+ ],
+ "/about-us/": [
+  {
+   "from": "/images/team/group-photo-wide.webp",
+   "file": "/images/team/group-photo-wide.webp"
+  },
+  {
+   "from": "/images/events/desk-review.webp",
+   "file": "/images/events/desk-review.webp"
+  },
+  {
+   "from": "/images/team/reza-sabaii.webp",
+   "file": "/images/team/reza-sabaii.webp"
+  }
+ ],
+ "/our-team/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  }
+ ],
+ "/careers/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  }
+ ],
+ "/careers-in-miami-fl/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  }
+ ],
+ "/careers-in-washington-dc-metro/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  }
+ ],
+ "/contact-us/": [
+  {
+   "from": "/images/heroes/blue-skyline.webp",
+   "file": "/images/heroes/blue-skyline.webp"
+  }
+ ],
+ "/sitemap/": [
+  {
+   "from": "/images/team/group-photo-white-2.webp",
+   "file": "/images/team/group-photo-white-2.webp"
+  }
+ ]
+}

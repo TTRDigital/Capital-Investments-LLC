@@ -11,6 +11,7 @@ import { applyMemberTitles, fixDavidTitle } from "@/lib/title-override";
 import { withAboutLinks } from "@/lib/about-link";
 import { withAreaLinks, withTeamBanners } from "@/lib/hero-override";
 import type { Office, Page, Post, SiteSettings, TeamMember } from "@/lib/types";
+import { swapsFromCms, NO_SWAPS, type Swaps } from "@/lib/photo-swaps";
 
 /* ==========================================================================
    Content layer
@@ -32,6 +33,14 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
 export async function getOffice(key: string): Promise<Office | undefined> {
   return (await getSiteSettings()).offices.find((o) => o.key === key);
 }
+
+/* ---------- Photo and word swaps (TTR-6226) ---------- */
+
+/** A built-in page's photo and word swaps (lib/photo-swaps.ts). None when Sanity has none or can't be reached, so the page shows its built-in copy. */
+export const getSwaps = cache(async (path: string): Promise<Swaps> => {
+  const raw = await sanityFetch<Loose>(`*[_type == "photoSwaps" && path == $path][0]{swaps, textSwaps}`, { path }, ["photoSwaps"]);
+  return raw ? swapsFromCms(raw) : NO_SWAPS;
+});
 
 /* ---------- Pages ---------- */
 
