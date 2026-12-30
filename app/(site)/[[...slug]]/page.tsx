@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPage, getPages, getSiteSettings, getTeam } from "@/lib/content";
+import { getPage, getPages, getSiteSettings, getSwaps, getTeam } from "@/lib/content";
+import { applySwaps } from "@/lib/photo-swaps";
 import { pageMetadata } from "@/lib/seo";
 import { pageJsonLd, seoSchema, trail } from "@/lib/page-schema";
 import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function SitePage({ params }: { params: Promise<Params> }) {
   const path = toPath((await params).slug);
-  const [page, pages, settings, team] = await Promise.all([getPage(path), getPages(), getSiteSettings(), getTeam()]);
+  const [page, pages, settings, team, swaps] = await Promise.all([getPage(path), getPages(), getSiteSettings(), getTeam(), getSwaps(path)]);
   if (!page) notFound();
   const crumbs = trail(page, pages);
   // A page TTR OS wrote is laid out in the service pages' own sections (TTR-3659, TTR-3766: no new design).
@@ -58,7 +59,8 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
           {sections.map((s, i) => <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />)}
         </div>
       ) : (
-        page.sections.map((s, i) => <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />)
+        // A built-in page shows the client's own photo and word swaps (TTR-6226; lib/photo-swaps.ts). The metadata and JSON-LD above keep the built-in copy.
+        applySwaps(page.sections, swaps).map((s, i) => <SectionRenderer key={s._key ?? i} section={s} ctx={{ settings, team, pages, crumbs }} />)
       )}
     </>
   );

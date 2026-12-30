@@ -10,7 +10,8 @@
  * In headings only *accent* is used.
  */
 
-export type Img = { src: string; alt: string; width: number; height: number };
+/** `ttrField`: set only on a photo the client swapped (lib/photo-swaps.ts): its place in the page's photoSwaps document, for the editing bar. */
+export type Img = { src: string; alt: string; width: number; height: number; ttrField?: string };
 export type Link = { label: string; href: string };
 export type Rich = string[];
 /** `schema`: the page's own JSON-LD as text (one object or a list). When valid it replaces the JSON-LD the page builds (lib/page-schema.ts). */

@@ -29,7 +29,8 @@ export function Picture({
   if (!img?.src) return null;
   const loading = priority || eager ? ("eager" as const) : ("lazy" as const);
   // A photo with no alt text of its own takes the one seo/overrides.json holds for it, if any (lib/seo-overrides.ts).
-  const common = { src: img.src, alt: altFor(img.alt, [img.src]), sizes, className, quality: 82, ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
+  // A swapped photo (lib/photo-swaps.ts) says which swap it is, so the editing bar's next replace lands on that entry and nowhere else (TTR-6226).
+  const common = { src: img.src, alt: altFor(img.alt, [img.src]), sizes, className, quality: 82, ...(img.ttrField ? { "data-ttr-field": img.ttrField } : {}), ...(preload ? { preload: true } : { loading }), ...(priority || preload ? { fetchPriority: "high" as const } : {}) };
   if (fill || !img.width || !img.height) return <Image {...common} alt={common.alt} fill />;
   return <Image {...common} alt={common.alt} width={img.width} height={img.height} />;
 }
