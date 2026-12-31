@@ -76,6 +76,8 @@ export type AreaLinksSection = Base & { _type: "areaLinks"; eyebrow?: string; he
 /** About page: the founder's portrait, name, title, short bio and a pull quote. */
 export type FounderSection = Base & { _type: "founder"; eyebrow?: string; name: string; role: string; text: Rich; quote?: string; image?: Img; button?: Link };
 export type FaqSection = Base & { _type: "faq"; heading: string; items: { question: string; answer: Rich }[] };
+/** The firm's real Google reviews (lib/data/content-page.ts REVIEWS), shown on TTR OS content pages (TTR-6238). */
+export type ReviewsSection = Base & { _type: "reviews"; heading: string };
 export type CardGridSection = Base & { _type: "cardGrid"; heading: string; text: Rich; items: Item[]; button?: Link; columns?: number };
 export type ArticleSection = Base & { _type: "article"; heading: string; body: Rich };
 export type StepsSection = Base & { _type: "steps"; heading: string; text: Rich; items: Item[] };
@@ -142,6 +144,7 @@ export type Section =
   | FounderSection
   | AreaLinksSection
   | FaqSection
+  | ReviewsSection
   | CardGridSection
   | ArticleSection
   | StepsSection

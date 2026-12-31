@@ -1,10 +1,11 @@
-import type { FaqSection, ServiceSliderSection, SliderSection, SplitAccordionSection, TabsSection } from "@/lib/types";
+import type { FaqSection, ReviewsSection, ServiceSliderSection, SliderSection, SplitAccordionSection, TabsSection } from "@/lib/types";
 import { Picture } from "@/components/ui/Picture";
 import { Inline, Rich } from "@/components/ui/Rich";
 import { Minus, Plus } from "@/components/ui/Icons";
 import { ACCENT, Body, PillButton, Reveal, Rule, Section, SectionHeader, Title } from "@/components/sections/parts";
 import { TabsClient } from "@/components/sections/TabsClient";
 import { IndexList, ListLayout } from "@/components/sections/IndexList";
+import { ReviewCards } from "@/components/sections/ContentParts";
 
 const text = "text-[15px] leading-[1.75] text-body";
 
@@ -73,6 +74,18 @@ export function Tabs({ s }: { s: TabsSection }) {
 }
 
 /* ---------- FAQ ---------- */
+
+/** The firm's real Google reviews, word for word, on a TTR OS content page (TTR-6238; the design gate's proof item). */
+export function Reviews({ s }: { s: ReviewsSection }) {
+  return (
+    <Section tone="sand">
+      <div data-ttr-reviews className="container-box">
+        <SectionHeader eyebrow="Google reviews" heading={s.heading} />
+        <ReviewCards count={3} className="mt-10 lg:grid-cols-3" />
+      </div>
+    </Section>
+  );
+}
 
 export function Faq({ s }: { s: FaqSection }) {
   return (
