@@ -289,6 +289,8 @@ export function asServiceSections(page: Page, settings: { consultationHeading?: 
     group.rows.push({ heading: accentLast(b.heading), text, items, image: next(), imageSide: group.rows.length % 2 ? "left" : "right" });
   });
   if (split.faqs.length) out.push({ _type: "faq", _key: "ttr-faq", heading: accentLast(split.faqHeading || "Frequently asked questions"), items: split.faqs.map((f) => ({ question: f.question, answer: f.answer })), hFont: "serif" });
+  // The firm's real Google reviews before the consultation box (TTR-6238)
+  out.push({ _type: "reviews", _key: "ttr-reviews", heading: "What our clients say" });
   const cta = page.sections.find((s): s is CtaSection => s._type === "cta");
   if (cta) out.push(cta);
   else if (settings.consultationHeading) out.push({ _type: "cta", _key: "ttr-cta", heading: settings.consultationHeading, text: settings.consultationText ? [settings.consultationText] : [], button: { label: "Let's Chat", href: "#chat" } });

@@ -166,7 +166,7 @@ test("a TTR OS page becomes the service pages' own sections, every word kept (TT
     { _type: "article", heading: "Is it free?", body: ["No."] },
   ]);
   const out = asServiceSections(page, { consultationHeading: "Request a consultation", consultationText: "Leave your name." });
-  assert.deepEqual(out.map((s) => s._type), ["hero", "intro", "splitStack", "faq", "cta"]);
+  assert.deepEqual(out.map((s) => s._type), ["hero", "intro", "splitStack", "faq", "reviews", "cta"]);
   const split = out[2] as Extract<typeof out[number], { _type: "splitStack" }>;
   assert.equal(split.rows.length, 2);
   assert.deepEqual(split.rows[0].items.map((i) => i.title), ["A business.", "A tenant.", "A company."]);

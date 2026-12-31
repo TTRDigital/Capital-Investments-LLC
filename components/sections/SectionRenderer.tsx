@@ -1,6 +1,6 @@
 import type { Page, Section, SiteSettings, TeamMember } from "@/lib/types";
 import { Article, CardGrid, Cta, Hero, ImageCards, Intro, Panel, ServiceBlocks, SplitStack, Steps, WhyList } from "@/components/sections/Basic";
-import { Faq, ServiceSlider, Slider, SplitAccordion, Tabs } from "@/components/sections/Interactive";
+import { Faq, Reviews, ServiceSlider, Slider, SplitAccordion, Tabs } from "@/components/sections/Interactive";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { Founder } from "@/components/sections/Founder";
@@ -40,6 +40,8 @@ export function SectionRenderer({ section: s, ctx }: { section: Section; ctx: Re
       return <Cta s={s} />;
     case "faq":
       return <Faq s={s} />;
+    case "reviews":
+      return <Reviews s={s} />;
     case "cardGrid":
       return <CardGrid s={s} />;
     case "article":
