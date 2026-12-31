@@ -30,7 +30,6 @@ const AREAS: Record<string, AreaLinksSection> = {
       { label: "Central Business District Miami", href: "/locations/miami-florida/commercial-real-estate-services-in-central-business-district-miami/" },
       { label: "Coral Gables", href: "/locations/miami-florida/coral-gables-florida/" },
       { label: "Downtown Miami", href: "/locations/miami-florida/commercial-real-estate-services-in-downtown-miami/" },
-      { label: "Government Center Miami", href: "/locations/miami-florida/commercial-real-estate-services-in-government-center-miami/" },
       { label: "Historic District Miami", href: "/locations/miami-florida/commercial-real-estate-services-in-historic-district-miami/" },
       { label: "Miami Arts and Entertainment District", href: "/locations/miami-florida/commercial-real-estate-services-in-miami-arts-and-entertainment-district/" },
       { label: "Park West Miami", href: "/locations/miami-florida/commercial-real-estate-services-in-park-west-miami/" },
